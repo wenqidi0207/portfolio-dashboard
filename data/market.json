@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-02T18:32:29.017Z",
+  "updatedAt": "2026-12-02T19:02:39.297Z",
   "quotes": {
     "VTI": {
-      "price": 364.99,
-      "previousClose": 364.42,
-      "change": 0.5699999999999932,
+      "price": 365.0078,
+      "previousClose": 364.41999999999996,
+      "change": 0.5878000000000156,
       "changePct": 0.16,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "VXUS": {
       "price": 85.985,
@@ -25,25 +25,25 @@
       "changePct": 0.02,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "QQQM": {
-      "price": 274.8482,
+      "price": 275.05,
       "previousClose": 275.85,
-      "change": -1.001800000000003,
-      "changePct": -0.36,
+      "change": -0.8000000000000114,
+      "changePct": -0.29,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "DRAM": {
-      "price": 42.36,
+      "price": 42.42,
       "previousClose": 42.88,
-      "change": -0.5200000000000031,
-      "changePct": -1.21,
+      "change": -0.46000000000000085,
+      "changePct": -1.07,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "TQQQ": {
       "price": 81.98,
@@ -54,49 +54,49 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 152.4799,
-      "previousClose": 156.42,
-      "change": -3.940100000000001,
-      "changePct": -2.52,
+      "price": 152.8298,
+      "previousClose": 156.42000000000002,
+      "change": -3.59020000000001,
+      "changePct": -2.3,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "AAPL": {
-      "price": 351.1699,
+      "price": 351.36,
       "previousClose": 351.19,
-      "change": -0.02010000000001355,
-      "changePct": -0.01,
+      "change": 0.17000000000001592,
+      "changePct": 0.05,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "MSFT": {
-      "price": 473.8001,
-      "previousClose": 475.46,
-      "change": -1.6598999999999933,
-      "changePct": -0.35,
+      "price": 474.735,
+      "previousClose": 475.46000000000004,
+      "change": -0.7250000000000227,
+      "changePct": -0.15,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "ORCL": {
-      "price": 107.09,
+      "price": 107.64,
       "previousClose": 109.23,
-      "change": -2.1400000000000006,
-      "changePct": -1.96,
+      "change": -1.5900000000000034,
+      "changePct": -1.46,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     },
     "KO": {
-      "price": 95.495,
+      "price": 95.575,
       "previousClose": 93.98,
-      "change": 1.5150000000000006,
-      "changePct": 1.61,
+      "change": 1.5949999999999989,
+      "changePct": 1.7,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T18:32:29.016Z"
+      "fetchedAt": "2026-12-02T19:02:39.297Z"
     }
   },
   "history": {
