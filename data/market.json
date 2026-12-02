@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-02T14:32:28.279Z",
+  "updatedAt": "2026-12-02T15:02:27.315Z",
   "quotes": {
     "VTI": {
-      "price": 364.4021,
+      "price": 364.869,
       "previousClose": 364.42,
-      "change": -0.017899999999997362,
-      "changePct": 0,
+      "change": 0.4490000000000123,
+      "changePct": 0.12,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "VXUS": {
       "price": 85.985,
@@ -19,31 +19,31 @@
       "source": "Nasdaq"
     },
     "SGOV": {
-      "price": 100.42,
-      "previousClose": 100.4,
-      "change": 0.01999999999999602,
+      "price": 100.4164,
+      "previousClose": 100.39999999999999,
+      "change": 0.01640000000000441,
       "changePct": 0.02,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "QQQM": {
-      "price": 274.73,
+      "price": 274.41,
       "previousClose": 275.85,
-      "change": -1.1200000000000045,
-      "changePct": -0.41,
+      "change": -1.4399999999999977,
+      "changePct": -0.52,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "DRAM": {
-      "price": 42.23,
-      "previousClose": 42.879999999999995,
-      "change": -0.6499999999999986,
-      "changePct": -1.52,
+      "price": 42.718,
+      "previousClose": 42.88,
+      "change": -0.16199999999999903,
+      "changePct": -0.38,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "TQQQ": {
       "price": 81.98,
@@ -54,31 +54,31 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 152.854,
-      "previousClose": 156.42000000000002,
-      "change": -3.5660000000000025,
-      "changePct": -2.28,
+      "price": 149.94,
+      "previousClose": 156.42,
+      "change": -6.47999999999999,
+      "changePct": -4.14,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "AAPL": {
-      "price": 350.9519,
-      "previousClose": 351.19,
-      "change": -0.23809999999997444,
-      "changePct": -0.07,
+      "price": 350.97,
+      "previousClose": 351.19000000000005,
+      "change": -0.22000000000002728,
+      "changePct": -0.06,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "MSFT": {
-      "price": 473.425,
+      "price": 472.61,
       "previousClose": 475.46000000000004,
-      "change": -2.035000000000025,
-      "changePct": -0.43,
+      "change": -2.8500000000000227,
+      "changePct": -0.6,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "ORCL": {
       "price": 107.21,
@@ -87,16 +87,16 @@
       "changePct": -1.85,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     },
     "KO": {
-      "price": 94.685,
+      "price": 94.95,
       "previousClose": 93.98,
-      "change": 0.7049999999999983,
-      "changePct": 0.75,
+      "change": 0.9699999999999989,
+      "changePct": 1.03,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-02T14:32:28.279Z"
+      "fetchedAt": "2026-12-02T15:02:27.314Z"
     }
   },
   "history": {
@@ -2765,22 +2765,22 @@
   },
   "fx": {
     "USDCNY": {
-      "rate": 6.6646,
+      "rate": 6.6605,
       "changePct": 0,
       "source": "ECB reference rates"
     },
     "USDHKD": {
-      "rate": 7.8377,
+      "rate": 7.8364,
       "changePct": 0,
       "source": "ECB reference rates"
     },
     "EURCNY": {
-      "rate": 7.2691,
+      "rate": 7.2306,
       "changePct": 0,
       "source": "ECB reference rates"
     },
     "HKDCNY": {
-      "rate": 0.85033,
+      "rate": 0.84994,
       "changePct": 0,
       "source": "ECB reference rates"
     }
