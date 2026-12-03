@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-03T20:32:33.996Z",
+  "updatedAt": "2026-12-03T21:02:31.214Z",
   "quotes": {
     "VTI": {
-      "price": 364.74,
-      "previousClose": 364.51,
-      "change": 0.2300000000000182,
-      "changePct": 0.06,
+      "price": 364.6746,
+      "previousClose": 364.9,
+      "change": -0.22539999999997917,
+      "changePct": -0.06,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     },
     "VXUS": {
       "price": 85.985,
@@ -19,31 +19,31 @@
       "source": "Nasdaq"
     },
     "SGOV": {
-      "price": 100.4336,
-      "previousClose": 100.42,
-      "change": 0.013599999999996726,
+      "price": 100.4376,
+      "previousClose": 100.435,
+      "change": 0.002600000000001046,
+      "changePct": 0,
+      "changeAvailable": true,
+      "source": "Nasdaq",
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
+    },
+    "QQQM": {
+      "price": 276.8,
+      "previousClose": 276.76,
+      "change": 0.040000000000020464,
       "changePct": 0.01,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
-    },
-    "QQQM": {
-      "price": 276.85,
-      "previousClose": 274.35,
-      "change": 2.5,
-      "changePct": 0.91,
-      "changeAvailable": true,
-      "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     },
     "DRAM": {
-      "price": 44.475,
-      "previousClose": 41.96,
-      "change": 2.5150000000000006,
-      "changePct": 5.99,
+      "price": 44.5618,
+      "previousClose": 44.43,
+      "change": 0.13179999999999836,
+      "changePct": 0.3,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     },
     "TQQQ": {
       "price": 81.98,
@@ -54,49 +54,49 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 149.91,
-      "previousClose": 151.72,
-      "change": -1.8100000000000023,
-      "changePct": -1.19,
+      "price": 150.6514,
+      "previousClose": 150.47,
+      "change": 0.18139999999999645,
+      "changePct": 0.12,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     },
     "AAPL": {
-      "price": 346.01,
-      "previousClose": 350.95,
-      "change": -4.939999999999998,
-      "changePct": -1.41,
+      "price": 346.8983,
+      "previousClose": 346.765,
+      "change": 0.13330000000001974,
+      "changePct": 0.04,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     },
     "MSFT": {
-      "price": 467.52,
-      "previousClose": 476.53999999999996,
-      "change": -9.019999999999982,
-      "changePct": -1.89,
+      "price": 467.1,
+      "previousClose": 467.07000000000005,
+      "change": 0.029999999999972715,
+      "changePct": 0.01,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     },
     "ORCL": {
-      "price": 108.29,
-      "previousClose": 107.19000000000001,
-      "change": 1.0999999999999943,
-      "changePct": 1.03,
+      "price": 107.8,
+      "previousClose": 107.67999999999999,
+      "change": 0.12000000000000455,
+      "changePct": 0.11,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     },
     "KO": {
-      "price": 94.76,
-      "previousClose": 94.58,
-      "change": 0.18000000000000682,
-      "changePct": 0.19,
+      "price": 94.85,
+      "previousClose": 94.82,
+      "change": 0.030000000000001137,
+      "changePct": 0.03,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-03T20:32:33.996Z"
+      "fetchedAt": "2026-12-03T21:02:31.214Z"
     }
   },
   "history": {
