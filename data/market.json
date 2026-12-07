@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-07T20:32:24.631Z",
+  "updatedAt": "2026-12-07T21:02:28.356Z",
   "quotes": {
     "VTI": {
-      "price": 355.62,
-      "previousClose": 359.9,
-      "change": -4.279999999999973,
-      "changePct": -1.19,
+      "price": 356.11,
+      "previousClose": 356.175,
+      "change": -0.06499999999999773,
+      "changePct": -0.02,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "VXUS": {
       "price": 85.985,
@@ -19,31 +19,31 @@
       "source": "Nasdaq"
     },
     "SGOV": {
-      "price": 100.4765,
-      "previousClose": 100.47,
-      "change": 0.006500000000002615,
-      "changePct": 0.01,
+      "price": 100.47,
+      "previousClose": 100.475,
+      "change": -0.0049999999999954525,
+      "changePct": 0,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "QQQM": {
-      "price": 264.67,
-      "previousClose": 269.52000000000004,
-      "change": -4.850000000000023,
-      "changePct": -1.8,
+      "price": 264.93,
+      "previousClose": 265.17,
+      "change": -0.2400000000000091,
+      "changePct": -0.09,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "DRAM": {
-      "price": 39.515,
-      "previousClose": 42.230000000000004,
-      "change": -2.7150000000000034,
-      "changePct": -6.43,
+      "price": 39.498,
+      "previousClose": 39.58,
+      "change": -0.08200000000000074,
+      "changePct": -0.21,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "TQQQ": {
       "price": 81.98,
@@ -54,49 +54,49 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 129.94,
-      "previousClose": 138.81,
-      "change": -8.870000000000005,
-      "changePct": -6.39,
+      "price": 130.658,
+      "previousClose": 130.82,
+      "change": -0.16200000000000614,
+      "changePct": -0.12,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "AAPL": {
-      "price": 348.23,
-      "previousClose": 345.87,
-      "change": 2.3600000000000136,
-      "changePct": 0.68,
+      "price": 348.5311,
+      "previousClose": 349.46,
+      "change": -0.9288999999999987,
+      "changePct": -0.27,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "MSFT": {
-      "price": 455.22,
-      "previousClose": 450,
-      "change": 5.220000000000027,
-      "changePct": 1.16,
+      "price": 458.5313,
+      "previousClose": 458.71999999999997,
+      "change": -0.188699999999983,
+      "changePct": -0.04,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "ORCL": {
-      "price": 93.6,
-      "previousClose": 97.52,
-      "change": -3.9200000000000017,
-      "changePct": -4.02,
+      "price": 94.9501,
+      "previousClose": 94.81,
+      "change": 0.1401000000000039,
+      "changePct": 0.15,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     },
     "KO": {
-      "price": 96.375,
-      "previousClose": 95.72,
-      "change": 0.6550000000000011,
-      "changePct": 0.68,
+      "price": 96.507,
+      "previousClose": 96.35000000000001,
+      "change": 0.15699999999999648,
+      "changePct": 0.16,
       "changeAvailable": true,
       "source": "Nasdaq",
-      "fetchedAt": "2026-12-07T20:32:24.631Z"
+      "fetchedAt": "2026-12-07T21:02:28.356Z"
     }
   },
   "history": {
