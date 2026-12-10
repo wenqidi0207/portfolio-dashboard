@@ -4,7 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio Monitor</title>
-  <meta name="theme-color" content="#09090b">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var _cs = localStorage.getItem("color-scheme") || localStorage.getItem("portfolio-theme");
+      if (_cs === "light" || _cs === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = _cs;
+        document.documentElement.setAttribute("data-theme", _cs);
+      } else {
+        document.documentElement.setAttribute("data-theme", window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" id="themeColorMeta" content="#f4f6f9">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolyline points='50 20 33 37 23 27 14 36' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='38 20 50 20 50 32' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +25,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      color-scheme: light dark;
       --bg: #f4f6f9;
       --bg-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.08), transparent 70%);
       --card: #ffffff;
@@ -39,6 +52,34 @@
       --label-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --data-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       --ease-smooth: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #09090b;
+        --bg-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.04) 45%, transparent 75%);
+        --card: #121216;
+        --card-subtle: #18181e;
+        --header-bg: rgba(9, 9, 11, 0.78);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hover: rgba(255, 255, 255, 0.18);
+        --text: #f4f4f5;
+        --text-dim: #94a3b8;
+        --muted-surface: #1e1e26;
+        --up: #34d399;
+        --up-soft: rgba(52, 211, 153, 0.14);
+        --down: #fb7185;
+        --down-soft: rgba(251, 113, 133, 0.14);
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --neutral: #94a3b8;
+        --game-surface: #18181e;
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+        --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 14px 34px rgba(0, 0, 0, 0.52);
+      }
     }
 
     :root[data-theme="dark"] {
@@ -80,6 +121,17 @@
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     input[type=number] { -moz-appearance: textfield; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .container {
       max-width: 1280px;
@@ -1156,6 +1208,8 @@
       background: var(--card);
       box-shadow: var(--shadow-card);
       overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 320px;
     }
     .fx-market-header {
       display: flex;
@@ -1252,6 +1306,8 @@
       background: var(--card);
       box-shadow: var(--shadow-card);
       overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 80px;
     }
     .dino-game.collapsed .dino-game-body { display: none; }
     .dino-game-header {
@@ -1366,6 +1422,14 @@
       .dino-game-status { display: none; }
       .dino-game-canvas { min-height: 130px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1479,6 +1543,7 @@
         <span class="drag-hint">DRAG TO REORDER</span>
       </div>
       <div class="watchlist-search-wrap">
+        <label for="watchlistInput" class="sr-only">Add US ticker to watchlist</label>
         <input type="text" id="watchlistInput" class="watchlist-input" placeholder="Add US ticker (e.g. AAPL, NVDA)" autocomplete="off">
         <button id="watchlistStarBtn" class="star-btn" title="Add to watchlist" type="button">+</button>
         <button id="watchlistResetBtn" class="header-pill-btn" title="Restore default watchlist" type="button">Reset</button>
@@ -1509,6 +1574,7 @@
               </div>
             </div>
           </div>
+          <label for="fxFromAmount" class="sr-only">Source currency amount</label>
           <input id="fxFromAmount" class="fx-input-custom" type="number" min="0" step="any" value="1" placeholder="1.00">
         </div>
 
@@ -1529,6 +1595,7 @@
               </div>
             </div>
           </div>
+          <label for="fxToAmount" class="sr-only">Target currency amount</label>
           <input id="fxToAmount" class="fx-input-custom" type="number" min="0" step="any" value="" placeholder="0.00">
         </div>
       </div>
@@ -1818,20 +1885,66 @@ function hasQuoteChange(d) {
   return isFinite(Number(d.change)) && isFinite(Number(d.changePct)) && (Number(d.change) !== 0 || Number(d.changePct) !== 0);
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
+function systemScheme() {
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getStoredScheme() {
+  try {
+    var v = localStorage.getItem("color-scheme") || localStorage.getItem("portfolio-theme");
+    return (v === "light" || v === "dark") ? v : null;
+  } catch (e) { return null; }
+}
+
+function applyTheme(storedOverride) {
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.content = (storedOverride === "light" || storedOverride === "dark") ? storedOverride : "light dark";
+  var resolved = (storedOverride === "light" || storedOverride === "dark") ? storedOverride : systemScheme();
+  document.documentElement.setAttribute("data-theme", resolved);
+  var themeColorMeta = document.getElementById("themeColorMeta");
+  if (themeColorMeta) themeColorMeta.content = resolved === "dark" ? "#09090b" : "#f4f6f9";
   var themeButton = document.getElementById("themeBtn");
   if (themeButton) {
-    themeButton.textContent = String.fromCharCode(theme === "dark" ? 0x2600 : 0x263e);
-    themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    themeButton.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeButton.textContent = String.fromCharCode(resolved === "dark" ? 0x2600 : 0x263e);
+    themeButton.setAttribute("aria-label", resolved === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    themeButton.title = resolved === "dark" ? "Switch to light mode" : "Switch to dark mode";
   }
-  localStorage.setItem("portfolio-theme", theme);
   if (typeof redrawDinoCanvas === "function") redrawDinoCanvas();
 }
 
+function toggleTheme() {
+  var current = document.documentElement.getAttribute("data-theme") || systemScheme();
+  var target = current === "dark" ? "light" : "dark";
+  try {
+    if (target === systemScheme()) {
+      localStorage.removeItem("color-scheme");
+      localStorage.removeItem("portfolio-theme");
+      applyTheme(null);
+    } else {
+      localStorage.setItem("color-scheme", target);
+      localStorage.removeItem("portfolio-theme");
+      applyTheme(target);
+    }
+  } catch (e) {
+    applyTheme(target);
+  }
+}
+
 function initTheme() {
-  applyTheme(localStorage.getItem("portfolio-theme") || "light");
+  applyTheme(getStoredScheme());
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", function() {
+        if (!getStoredScheme()) applyTheme(null);
+      });
+    }
+  }
+  window.addEventListener("storage", function(e) {
+    if (e.key === "color-scheme" || e.key === "portfolio-theme") {
+      applyTheme(getStoredScheme());
+    }
+  });
 }
 
 async function loadPortfolio() {
@@ -2116,6 +2229,30 @@ function setupCustomSelect(wrapId, inputId, options, formatTrigger, onChange) {
     });
     searchEl.addEventListener("click", function(e) { e.stopPropagation(); });
   }
+
+  trigger.addEventListener("keydown", function(e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!wrap.classList.contains("open")) {
+        trigger.click();
+      }
+      var firstOpt = listEl.querySelector(".custom-select-option");
+      if (firstOpt) firstOpt.focus();
+    }
+  });
+
+  listEl.addEventListener("keydown", function(e) {
+    var opts = Array.prototype.slice.call(listEl.querySelectorAll(".custom-select-option"));
+    var idx = opts.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (opts.length) opts[(idx + 1) % opts.length].focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (idx <= 0 && searchEl) searchEl.focus();
+      else if (opts.length) opts[(idx - 1 + opts.length) % opts.length].focus();
+    }
+  });
 
   listEl.addEventListener("click", function(e) {
     var btn = e.target.closest(".custom-select-option");
@@ -3098,8 +3235,8 @@ function renderHoldingsTable(holdings, totalMV) {
       '<td>' + (weightPct != null ? fmt(weightPct, 1) + '%' : '--') + '</td>' +
     '</tr>';
   }).join("");
-  return '<div class="holdings-table-wrap"><table class="holdings-table"><thead><tr>' +
-    '<th>Asset</th><th>Price</th><th>Today</th><th>Shares</th><th>Avg Cost</th><th>Mkt Value</th><th>Unrealized P/L</th><th>Return</th><th>Weight</th>' +
+  return '<div class="holdings-table-wrap" tabindex="0" role="region" aria-label="Portfolio holdings table"><table class="holdings-table" aria-label="Portfolio holdings"><thead><tr>' +
+    '<th scope="col">Asset</th><th scope="col">Price</th><th scope="col">Today</th><th scope="col">Shares</th><th scope="col">Avg Cost</th><th scope="col">Mkt Value</th><th scope="col">Unrealized P/L</th><th scope="col">Return</th><th scope="col">Weight</th>' +
   '</tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 
@@ -3358,6 +3495,8 @@ function setupWatchlistControls() {
 
   input.addEventListener("keydown", function(e) {
     if (e.key === "Enter") {
+      if (e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
       var q = input.value.trim().toUpperCase();
       if (q) followStock(q);
     }
@@ -3486,9 +3625,7 @@ function syncHeaderControls() {
 }
 syncHeaderControls();
 
-document.getElementById("themeBtn").onclick = function() {
-  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-};
+document.getElementById("themeBtn").onclick = toggleTheme;
 var currBtn = document.getElementById("displayCurrencyBtn");
 if (currBtn) {
   currBtn.onclick = function() {
