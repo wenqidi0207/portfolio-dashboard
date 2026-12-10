@@ -1186,36 +1186,54 @@
     }
     .fx-market-row {
       min-width: 0;
-      padding: 18px 20px;
+      padding: 18px 20px 14px;
       border-right: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .16s var(--ease-smooth);
     }
+    .fx-market-row:hover { background: var(--card-subtle); }
     .fx-market-row:last-child { border-right: 0; }
-    .fx-market-pair { font: 13px var(--data-font); font-weight: 600; }
-    .fx-market-label { color: var(--text-dim); font-size: 11px; margin-top: 3px; }
-    .fx-market-data {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 76px;
-      gap: 8px;
+    .fx-market-top {
+      display: flex;
       align-items: center;
-      margin-top: 14px;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .fx-market-rate { font: 22px var(--data-font); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .fx-market-inverse { font: 11px var(--data-font); color: var(--text-dim); margin-top: 4px; }
+    .fx-market-pair { font: 13px var(--data-font); font-weight: 700; }
+    .fx-market-label { color: var(--text-dim); font-size: 11px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-market-rate { font: 23px var(--data-font); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; margin-top: 12px; }
+    .fx-market-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      font: 10px var(--data-font);
+      color: var(--text-dim);
+    }
     .fx-market-change {
       display: inline-block;
       font: 10px var(--data-font);
       font-weight: 600;
-      margin-top: 6px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .fx-market-change.up { color: var(--up); background: var(--up-soft); }
     .fx-market-change.down { color: var(--down); background: var(--down-soft); }
     .fx-market-change.neutral { color: var(--text-dim); background: var(--muted-surface); }
-    .fx-market-spark { width: 76px; height: 34px; overflow: visible; }
-    .fx-market-spark-line { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .fx-market-spark { display: block; width: 100%; height: 44px; margin-top: 10px; overflow: visible; }
+    .fx-market-spark-mid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+    .fx-market-spark-line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
     .fx-market-spark-line.up { stroke: var(--up); }
     .fx-market-spark-line.down { stroke: var(--down); }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .summary-card, .profit-trend-frame, .stock-card, .fx-converter-card, .fx-market-board {
+      animation: cardFadeIn .32s var(--ease-smooth) both;
+    }
     .fx-market-footer {
       display: flex;
       justify-content: space-between;
@@ -1527,7 +1545,7 @@
       </div>
       <div class="fx-market-list" id="fxMarketList"></div>
       <div class="fx-market-footer">
-        <span>Reference rates - history builds after each sync</span>
+        <span>30-day ECB trend &middot; Click any pair to convert</span>
         <span id="fxSnapshotSource">Source: --</span>
       </div>
     </section>
@@ -1580,6 +1598,13 @@ var currentPairRate = 1;
 var FX_SNAPSHOT_KEY = "portfolio-fx-snapshot-v1";
 var fxSnapshotHistory = {};
 try { fxSnapshotHistory = JSON.parse(localStorage.getItem(FX_SNAPSHOT_KEY) || "{}"); } catch (e) { fxSnapshotHistory = {}; }
+var FX_HISTORY_CACHE_KEY = "portfolio-fx-history-v2";
+var FX_HISTORY_TTL = 6 * 60 * 60 * 1000;
+var fxHistorySeries = { savedAt: 0, pairs: {} };
+try {
+  var savedFxHist = JSON.parse(localStorage.getItem(FX_HISTORY_CACHE_KEY) || "null");
+  if (savedFxHist && savedFxHist.pairs) fxHistorySeries = savedFxHist;
+} catch (e) {}
 
 var profitTrendRange = "ALL";
 var profitTrendMode = "amount";
@@ -2121,6 +2146,53 @@ function initFXSelectors() {
   }
 }
 
+async function fetchFXHistory(force) {
+  var pairs = getUnifiedFXPairs();
+  var allCovered = pairs.every(function(p) {
+    var arr = fxHistorySeries.pairs[p.from + p.to];
+    return Array.isArray(arr) && arr.length > 5;
+  });
+  if (!force && fxHistorySeries.savedAt && (Date.now() - fxHistorySeries.savedAt < FX_HISTORY_TTL) && allCovered) {
+    return fxHistorySeries;
+  }
+  var symbolsSet = {};
+  pairs.forEach(function(p) {
+    if (p.from !== "USD") symbolsSet[p.from] = true;
+    if (p.to !== "USD") symbolsSet[p.to] = true;
+  });
+  var symbols = Object.keys(symbolsSet);
+  if (!symbols.length) return fxHistorySeries;
+  var end = new Date().toISOString().slice(0, 10);
+  var start = new Date(Date.now() - 35 * 86400000).toISOString().slice(0, 10);
+  try {
+    var url = "https://api.frankfurter.dev/v1/" + start + ".." + end + "?base=USD&symbols=" + encodeURIComponent(symbols.join(","));
+    var res = await fetch(url);
+    if (!res.ok) return fxHistorySeries;
+    var data = await res.json();
+    if (!data || !data.rates) return fxHistorySeries;
+    var dates = Object.keys(data.rates).sort();
+    var nextPairs = Object.assign({}, fxHistorySeries.pairs);
+    pairs.forEach(function(pair) {
+      var points = [];
+      dates.forEach(function(d) {
+        var row = data.rates[d];
+        if (!row) return;
+        var fromRate = pair.from === "USD" ? 1 : Number(row[pair.from]);
+        var toRate = pair.to === "USD" ? 1 : Number(row[pair.to]);
+        if (isFinite(fromRate) && fromRate > 0 && isFinite(toRate) && toRate > 0) {
+          points.push({ date: d, value: toRate / fromRate });
+        }
+      });
+      if (points.length > 1) {
+        nextPairs[pair.from + pair.to] = points;
+      }
+    });
+    fxHistorySeries = { savedAt: Date.now(), pairs: nextPairs };
+    try { localStorage.setItem(FX_HISTORY_CACHE_KEY, JSON.stringify(fxHistorySeries)); } catch (e) {}
+  } catch (e) {}
+  return fxHistorySeries;
+}
+
 async function refreshFXData(force) {
   initFXSelectors();
   var fxBtn = document.getElementById("fxSnapshotRefresh");
@@ -2129,9 +2201,11 @@ async function refreshFXData(force) {
     fxBtn.textContent = "Syncing...";
   }
   try {
+    var tasks = [fetchFXHistory(Boolean(force))];
     if (force || !Object.keys(allUsdRates).length) {
-      await fetchAllLiveRates();
+      tasks.push(fetchAllLiveRates());
     }
+    await Promise.all(tasks);
     var from = document.getElementById("fxFromSelect").value || "USD";
     var to = document.getElementById("fxToSelect").value || "CNY";
     var rate = getRateBetween(from, to);
@@ -2204,51 +2278,100 @@ function recordFXSnapshot(force) {
   }
 }
 
-function fxSparkline(values, direction) {
-  if (!values.length) return '<svg class="fx-market-spark" viewBox="0 0 76 34" aria-hidden="true"><path class="fx-market-spark-line" d="M2 17 L74 17" /></svg>';
+function fxSparkline(values, direction, gradId) {
+  if (!values.length) return '<svg class="fx-market-spark" viewBox="0 0 200 44" aria-hidden="true"><line class="fx-market-spark-mid" x1="0" x2="200" y1="22" y2="22" /><path class="fx-market-spark-line" d="M2 22 L198 22" /></svg>';
   var min = Math.min.apply(Math, values), max = Math.max.apply(Math, values);
   var spread = max - min || Math.max(Math.abs(max) * 0.002, 0.0001);
-  var points = values.map(function(value, index) {
-    var x = values.length === 1 ? 38 : 2 + index * 72 / (values.length - 1);
-    var y = 29 - (value - min) * 24 / spread;
-    return x.toFixed(1) + ',' + y.toFixed(1);
-  }).join(' ');
-  return '<svg class="fx-market-spark" viewBox="0 0 76 34" aria-hidden="true"><polyline class="fx-market-spark-line ' + direction + '" points="' + points + '" /></svg>';
+  var coords = values.map(function(value, index) {
+    var x = values.length === 1 ? 100 : 3 + index * 194 / (values.length - 1);
+    var y = 37 - (value - min) * 30 / spread;
+    return { x: x, y: y };
+  });
+  var points = coords.map(function(c) { return c.x.toFixed(1) + ',' + c.y.toFixed(1); }).join(' ');
+  var area = 'M ' + coords[0].x.toFixed(1) + ' ' + coords[0].y.toFixed(1) + ' ' +
+    coords.slice(1).map(function(c) { return 'L ' + c.x.toFixed(1) + ' ' + c.y.toFixed(1); }).join(' ') +
+    ' L ' + coords[coords.length - 1].x.toFixed(1) + ' 42 L ' + coords[0].x.toFixed(1) + ' 42 Z';
+  var color = direction === 'up' ? 'var(--up)' : (direction === 'down' ? 'var(--down)' : 'var(--text)');
+  var last = coords[coords.length - 1];
+  return '<svg class="fx-market-spark" viewBox="0 0 200 44" aria-hidden="true">' +
+    '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.22"/>' +
+      '<stop offset="100%" stop-color="' + color + '" stop-opacity="0"/>' +
+    '</linearGradient></defs>' +
+    '<line class="fx-market-spark-mid" x1="0" x2="200" y1="22" y2="22" />' +
+    '<path d="' + area + '" fill="url(#' + gradId + ')" />' +
+    '<polyline class="fx-market-spark-line ' + direction + '" points="' + points + '" />' +
+    '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="5" fill="' + color + '" opacity="0.2" />' +
+    '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="2.6" fill="' + color + '" />' +
+  '</svg>';
 }
 
 function renderFXSnapshot() {
   var list = document.getElementById("fxMarketList");
   if (!list) return;
   var pairs = getUnifiedFXPairs();
-  var currencyNames = {
-    USD: "US Dollar", CNY: "Chinese Yuan", HKD: "Hong Kong Dollar", EUR: "Euro",
-    GBP: "British Pound", JPY: "Japanese Yen", KRW: "Korean Won", AUD: "Australian Dollar", CAD: "Canadian Dollar"
-  };
   var html = "";
   var hasData = false;
+  var hasRealHistory = false;
   pairs.forEach(function(pair) {
     var key = pair.from + pair.to;
-    var series = Array.isArray(fxSnapshotHistory[key]) ? fxSnapshotHistory[key] : [];
-    var values = series.map(function(point) { return Number(point.value); }).filter(function(value) { return isFinite(value); });
+    var histPoints = Array.isArray(fxHistorySeries.pairs[key]) ? fxHistorySeries.pairs[key] : [];
+    var values = histPoints.map(function(p) { return Number(p.value); }).filter(function(v) { return isFinite(v); });
+    if (values.length > 1) hasRealHistory = true;
+    else {
+      var snapSeries = Array.isArray(fxSnapshotHistory[key]) ? fxSnapshotHistory[key] : [];
+      values = snapSeries.map(function(point) { return Number(point.value); }).filter(function(value) { return isFinite(value); });
+    }
     var liveRate = getRateBetween(pair.from, pair.to);
-    var current = values.length ? values[values.length - 1] : liveRate;
-    var previous = values.length > 1 ? values[values.length - 2] : null;
-    var change = current != null && previous != null ? current - previous : null;
-    var changePct = change != null && previous ? (change / previous) * 100 : null;
+    if (liveRate != null && isFinite(liveRate) && liveRate > 0) {
+      if (!values.length || Math.abs(values[values.length - 1] - liveRate) > 1e-8) {
+        values = values.concat([liveRate]);
+      }
+    }
+    var current = liveRate != null ? liveRate : (values.length ? values[values.length - 1] : null);
+    var first = values.length > 1 ? values[0] : null;
+    var change = current != null && first != null ? current - first : null;
+    var changePct = change != null && first ? (change / first) * 100 : null;
     var direction = change == null || Math.abs(change) < 1e-12 ? "neutral" : (change > 0 ? "up" : "down");
     var sign = change != null && change >= 0 ? "+" : "";
     var inverse = current ? (1 / current) : null;
-    var pairDesc = (currencyNames[pair.from] || pair.from) + " / " + (currencyNames[pair.to] || pair.to);
+    var pairDesc = (CURRENCY_NAMES[pair.from] || pair.from) + " / " + (CURRENCY_NAMES[pair.to] || pair.to);
+    var periodMin = values.length > 1 ? Math.min.apply(Math, values) : null;
+    var periodMax = values.length > 1 ? Math.max.apply(Math, values) : null;
     if (current != null) hasData = true;
-    html += '<article class="fx-market-row"><div class="fx-market-pair">' + escapeHtml(pair.from) + ' / ' + escapeHtml(pair.to) + '</div>' +
-      '<div class="fx-market-label">' + escapeHtml(pairDesc) + '</div><div class="fx-market-data">' +
-      '<div>' +
+    html += '<article class="fx-market-row" data-from="' + escapeHtml(pair.from) + '" data-to="' + escapeHtml(pair.to) + '" title="Click to load ' + escapeHtml(pair.from) + '/' + escapeHtml(pair.to) + ' in converter">' +
+      '<div class="fx-market-top">' +
+        '<div class="fx-market-pair">' + escapeHtml(pair.from) + ' / ' + escapeHtml(pair.to) + '</div>' +
+        '<div class="fx-market-change ' + direction + '">' + (changePct != null ? sign + fmt(changePct, 2) + '% 30D' : 'LIVE') + '</div>' +
+      '</div>' +
+      '<div class="fx-market-label">' + escapeHtml(pairDesc) + '</div>' +
       '<div class="fx-market-rate">' + (current != null ? fmt(current, 4) : "--") + '</div>' +
-      '<div class="fx-market-inverse">1 ' + escapeHtml(pair.to) + ' = ' + (inverse ? fmt(inverse, 4) : '--') + ' ' + escapeHtml(pair.from) + '</div>' +
-      '<div class="fx-market-change ' + direction + '">' + (changePct != null ? sign + fmt(changePct, 2) + '% vs last sync' : 'Collecting history (' + values.length + ')') + '</div>' +
-      '</div>' + fxSparkline(values, direction) + '</div></article>';
+      '<div class="fx-market-subrow">' +
+        '<span>1 ' + escapeHtml(pair.to) + ' = ' + (inverse ? fmt(inverse, 4) : '--') + ' ' + escapeHtml(pair.from) + '</span>' +
+        (periodMin != null && periodMax != null ? '<span>L ' + fmt(periodMin, 3) + ' &middot; H ' + fmt(periodMax, 3) + '</span>' : '') +
+      '</div>' +
+      fxSparkline(values, direction, 'fxGrad_' + escapeHtml(key)) +
+    '</article>';
   });
   list.innerHTML = hasData ? html : '<div class="profit-trend-status" style="grid-column:1/-1;min-height:120px">[WAITING FOR LIVE RATES]</div>';
+  if (!list._boundClick) {
+    list._boundClick = true;
+    list.addEventListener("click", function(e) {
+      var row = e.target.closest(".fx-market-row[data-from]");
+      if (!row) return;
+      var f = row.getAttribute("data-from");
+      var t = row.getAttribute("data-to");
+      var fs = document.getElementById("fxFromSelect");
+      var ts = document.getElementById("fxToSelect");
+      if (fs && ts && f && t) {
+        fs.value = f;
+        ts.value = t;
+        if (customSelectControllers.fxFromSelect) customSelectControllers.fxFromSelect.sync();
+        if (customSelectControllers.fxToSelect) customSelectControllers.fxToSelect.sync();
+        refreshFXData(false);
+      }
+    });
+  }
   var sync = document.getElementById("fxSnapshotSync");
   var latest = Object.keys(fxSnapshotHistory).reduce(function(found, key) {
     var series = fxSnapshotHistory[key];
@@ -2256,7 +2379,12 @@ function renderFXSnapshot() {
   }, null);
   if (sync) sync.textContent = latest ? "Sync " + new Date(latest).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Sync --";
   var source = document.getElementById("fxSnapshotSource");
-  if (source) source.textContent = Object.keys(allUsdRates).length ? "Source: open.er-api.com" : "Source: cached snapshot";
+  if (source) {
+    if (hasRealHistory && Object.keys(allUsdRates).length) source.textContent = "Source: Frankfurter (ECB) & open.er-api.com";
+    else if (hasRealHistory) source.textContent = "Source: Frankfurter (ECB)";
+    else if (Object.keys(allUsdRates).length) source.textContent = "Source: open.er-api.com";
+    else source.textContent = "Source: cached snapshot";
+  }
 }
 
 function parseYahooQuote(data) {
@@ -3278,10 +3406,27 @@ async function fetchSnapshot(forceFX) {
       priceCache = Object.assign({}, priceCache, snapshot.quotes || {});
       snapshotHistory = snapshot.history || {};
       if (snapshot.fx) fxCache = snapshot.fx;
+      if (snapshot.fxHistory && typeof snapshot.fxHistory === "object") {
+        Object.keys(snapshot.fxHistory).forEach(function(k) {
+          if (Array.isArray(snapshot.fxHistory[k]) && snapshot.fxHistory[k].length > 1) {
+            if (!fxHistorySeries.pairs[k] || fxHistorySeries.pairs[k].length <= 1) {
+              fxHistorySeries.pairs[k] = snapshot.fxHistory[k];
+            }
+          }
+        });
+      }
       var snapshotDate = snapshot.updatedAt ? new Date(snapshot.updatedAt) : null;
-      document.getElementById("lastUpdate").textContent = snapshotDate && isFinite(snapshotDate.getTime())
-        ? "Updated - " + snapshotDate.toLocaleString()
-        : "Latest snapshot loaded";
+      var lastUpEl = document.getElementById("lastUpdate");
+      if (lastUpEl) {
+        if (snapshotDate && isFinite(snapshotDate.getTime())) {
+          var minsAgo = Math.max(0, Math.round((Date.now() - snapshotDate.getTime()) / 60000));
+          var rel = minsAgo < 1 ? "just now" : (minsAgo < 60 ? minsAgo + "m ago" : (minsAgo < 1440 ? Math.floor(minsAgo / 60) + "h ago" : snapshotDate.toLocaleDateString()));
+          lastUpEl.textContent = "Updated " + rel;
+          lastUpEl.title = snapshotDate.toLocaleString();
+        } else {
+          lastUpEl.textContent = "Snapshot loaded";
+        }
+      }
       setStatus("live");
       var banner = document.getElementById("errorBanner");
       if (banner) banner.style.display = "none";

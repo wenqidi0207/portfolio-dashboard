@@ -50,32 +50,13 @@ function get(url, headers, redirectsLeft = 3) {
       response.setEncoding('utf8');
       response.on('data', chunk => { body += chunk; });
       response.on('end', () => {
-        if (response.statusCode < 200 || response.statusCode >= 300) {
-          const error = new Error(`HTTP ${response.statusCode}`);
-          error.statusCode = response.statusCode;
-          return reject(error);
-        }
+        if (response.statusCode < 200 || response.statusCode >= 300) return reject(new Error(`HTTP ${response.statusCode}`));
         resolve(body);
       });
     });
     request.setTimeout(15000, () => request.destroy(new Error('timeout')));
     request.on('error', reject);
   });
-}
-
-async function getWithRetry(url, headers, attempts = 3) {
-  let lastError;
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      return await get(url, headers);
-    } catch (error) {
-      lastError = error;
-      const permanentClientError = error.statusCode >= 400 && error.statusCode < 500 && error.statusCode !== 408 && error.statusCode !== 429;
-      if (permanentClientError || attempt === attempts) break;
-      await new Promise(resolve => setTimeout(resolve, 750 * (2 ** (attempt - 1))));
-    }
-  }
-  throw lastError;
 }
 
 function yahooSymbol(item) {
@@ -148,7 +129,7 @@ async function nasdaqQuoteWithClass(symbol, assetClass) {
     Referer: 'https://www.nasdaq.com/'
   };
   const encoded = encodeURIComponent(symbol);
-  const info = JSON.parse(await getWithRetry(`https://api.nasdaq.com/api/quote/${encoded}/info?assetclass=${assetClass}`, headers));
+  const info = JSON.parse(await get(`https://api.nasdaq.com/api/quote/${encoded}/info?assetclass=${assetClass}`, headers));
   const primary = info.data?.primaryData;
   if (!primary) throw new Error(`empty Nasdaq quote ${symbol}`);
 
@@ -160,7 +141,7 @@ async function nasdaqQuoteWithClass(symbol, assetClass) {
   try {
     const fromDate = new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     const toDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    const body = await getWithRetry(`https://api.nasdaq.com/api/quote/${encoded}/historical?assetclass=${assetClass}&fromdate=${fromDate}&todate=${toDate}&limit=500`, headers);
+    const body = await get(`https://api.nasdaq.com/api/quote/${encoded}/historical?assetclass=${assetClass}&fromdate=${fromDate}&todate=${toDate}&limit=500`, headers);
     history = nasdaqHistory(JSON.parse(body));
   } catch (error) {
     console.warn(`${symbol}: Nasdaq history unavailable (${error.message})`);
@@ -199,7 +180,7 @@ async function yahooQuote(symbol, timeZone) {
   let body;
   for (const host of ['query1.finance.yahoo.com', 'query2.finance.yahoo.com']) {
     try {
-      body = await getWithRetry(`https://${host}/v8/finance/chart/${encoded}?interval=1d&range=3mo`, headers);
+      body = await get(`https://${host}/v8/finance/chart/${encoded}?interval=1d&range=3mo`, headers);
       break;
     } catch (error) {
       if (host === 'query2.finance.yahoo.com') throw error;
@@ -238,7 +219,7 @@ async function yahooQuote(symbol, timeZone) {
 
 async function sinaQuotes(cnItems) {
   const codes = cnItems.map(item => `${item.code.startsWith('6') ? 'sh' : 'sz'}${item.code}`).join(',');
-  const body = await getWithRetry(`https://hq.sinajs.cn/list=${codes}`, { 'User-Agent': 'Mozilla/5.0' });
+  const body = await get(`https://hq.sinajs.cn/list=${codes}`, { 'User-Agent': 'Mozilla/5.0' });
   const quotes = {};
   for (const line of body.split('\n')) {
     const match = line.match(/hq_str_(\w+)="([^"]*)"/);
@@ -254,7 +235,6 @@ async function sinaQuotes(cnItems) {
 
 async function main() {
   const quotes = {};
-  const holdingCodes = new Set((portfolio.holdings || []).map(item => item.code));
   const cnItems = items.filter(item => item.market === 'CN');
   if (cnItems.length) {
     try { Object.assign(quotes, await sinaQuotes(cnItems)); } catch (error) { console.warn(`A-share source: ${error.message}`); }
@@ -274,17 +254,39 @@ async function main() {
   }));
   remainingResults.forEach(([code, quote]) => { if (quote) quotes[code] = quote; });
   const fx = {};
-  for (const pair of portfolio.fx_pairs || []) {
-    const key = `${pair.from}${pair.to}`;
+  const fxHistory = {};
+  const fxPairs = portfolio.fx_pairs || [];
+  const fxSymbols = Array.from(new Set(fxPairs.flatMap(p => [p.from, p.to]).filter(c => c && c !== 'USD')));
+  if (fxSymbols.length) {
     try {
-      const body = await getWithRetry(`https://api.frankfurter.app/latest?from=${pair.from}&to=${pair.to}`);
-      const rate = Number(JSON.parse(body).rates?.[pair.to]);
-      if (rate) fx[key] = { rate, changePct: 0, source: 'ECB reference rates' };
-    } catch (error) { console.warn(`${key}: ${error.message}`); }
-  }
-  const missingHoldings = [...holdingCodes].filter(code => !quotes[code] || !(Number(quotes[code].price) > 0));
-  if (missingHoldings.length) {
-    throw new Error(`Missing valid quotes for holdings: ${missingHoldings.join(', ')}; snapshot was not updated`);
+      const end = new Date().toISOString().slice(0, 10);
+      const start = new Date(Date.now() - 35 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const body = await get(`https://api.frankfurter.dev/v1/${start}..${end}?base=USD&symbols=${encodeURIComponent(fxSymbols.join(','))}`);
+      const payload = JSON.parse(body);
+      const dates = Object.keys(payload.rates || {}).sort();
+      for (const pair of fxPairs) {
+        const key = `${pair.from}${pair.to}`;
+        const points = [];
+        for (const date of dates) {
+          const row = payload.rates[date];
+          if (!row) continue;
+          const fromRate = pair.from === 'USD' ? 1 : Number(row[pair.from]);
+          const toRate = pair.to === 'USD' ? 1 : Number(row[pair.to]);
+          if (Number.isFinite(fromRate) && fromRate > 0 && Number.isFinite(toRate) && toRate > 0) {
+            points.push({ date, value: toRate / fromRate });
+          }
+        }
+        if (points.length) {
+          fxHistory[key] = points;
+          const latest = points[points.length - 1].value;
+          const first = points[0].value;
+          const changePct = first > 0 ? ((latest - first) / first) * 100 : 0;
+          fx[key] = { rate: latest, changePct, source: 'ECB reference rates' };
+        }
+      }
+    } catch (error) {
+      console.warn(`FX history: ${error.message}`);
+    }
   }
   if (!Object.keys(quotes).length && !Object.keys(fx).length) throw new Error('No market data returned');
   if (!Object.keys(quotes).length && items.length) throw new Error('No stock quotes returned; refusing to overwrite snapshot');
@@ -292,18 +294,22 @@ async function main() {
   try { previousSnapshot = JSON.parse(fs.readFileSync('data/market.json', 'utf8')); } catch (error) {}
   const previousQuotes = previousSnapshot.quotes || {};
   const previousHistory = previousSnapshot.history || {};
+  const previousFx = previousSnapshot.fx || {};
+  const previousFxHistory = previousSnapshot.fxHistory || {};
   const newHistory = {};
   const cleanQuotes = {};
   Object.entries(quotes).forEach(([code, quote]) => {
     if (Array.isArray(quote.history) && quote.history.length) newHistory[code] = quote.history;
     const cleanQuote = Object.assign({}, quote);
     delete cleanQuote.history;
-    cleanQuotes[code] = { ...cleanQuote, fetchedAt: new Date().toISOString() };
+    cleanQuotes[code] = cleanQuote;
   });
   const mergedQuotes = Object.assign({}, previousQuotes, cleanQuotes);
   const mergedHistory = Object.assign({}, previousHistory, newHistory);
+  const mergedFx = Object.assign({}, previousFx, fx);
+  const mergedFxHistory = Object.assign({}, previousFxHistory, fxHistory);
   fs.mkdirSync('data', { recursive: true });
-  fs.writeFileSync('data/market.json', `${JSON.stringify({ updatedAt: new Date().toISOString(), quotes: mergedQuotes, history: mergedHistory, fx }, null, 2)}\n`);
+  fs.writeFileSync('data/market.json', `${JSON.stringify({ updatedAt: new Date().toISOString(), quotes: mergedQuotes, history: mergedHistory, fx: mergedFx, fxHistory: mergedFxHistory }, null, 2)}\n`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
