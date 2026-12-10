@@ -103,8 +103,30 @@
     .status-dot.error { background: var(--down); }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .refresh-btn, .theme-btn, .star-btn, .dino-game-btn, .fx-market-refresh {
+    .header-actions{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .market-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--label-font);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .market-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neutral);
+    }
+    .market-pill.open { color: var(--up); border-color: var(--up); }
+    .market-pill.open .market-pill-dot { background: var(--up); animation: pulse 2s infinite; }
+    .refresh-btn, .theme-btn, .star-btn, .dino-game-btn, .fx-market-refresh, .header-pill-btn {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -113,11 +135,16 @@
       cursor: pointer;
       transition: border-color .2s var(--ease-mechanical), color .2s var(--ease-mechanical), opacity .2s;
     }
-    .refresh-btn {
-      padding: 6px 12px;
+    .refresh-btn, .header-pill-btn {
+      padding: 6px 11px;
       font-size: 11px;
       letter-spacing: .04em;
       text-transform: uppercase;
+    }
+    .header-pill-btn[aria-pressed="true"] {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
     }
     .theme-btn {
       width: 34px;
@@ -129,6 +156,7 @@
       line-height: 1;
     }
     .refresh-btn:hover:not(:disabled),
+    .header-pill-btn:hover,
     .theme-btn:hover,
     .star-btn:hover,
     .dino-game-btn:hover,
@@ -141,6 +169,7 @@
       cursor: wait;
     }
     .refresh-btn:focus-visible,
+    .header-pill-btn:focus-visible,
     .theme-btn:focus-visible,
     .dino-game-btn:focus-visible,
     .fx-market-refresh:focus-visible,
@@ -313,8 +342,17 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 8px;
+    }
+    .profit-trend-stats {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      font: 11px var(--label-font);
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
     }
     .profit-trend-caption {
       color: var(--text-dim);
@@ -375,6 +413,66 @@
       letter-spacing: .06em;
     }
 
+    /* Allocation Bar & Holdings Controls */
+    .holdings-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .holdings-select {
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--label-font);
+      font-size: 10px;
+      letter-spacing: .04em;
+      padding: 0 8px;
+      outline: none;
+      cursor: pointer;
+    }
+    .holdings-select:focus { border-color: var(--text-dim); }
+    .allocation-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .allocation-bar {
+      display: flex;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--muted-surface);
+      gap: 2px;
+    }
+    .allocation-seg {
+      height: 100%;
+      min-width: 4px;
+      transition: width .3s var(--ease-mechanical);
+    }
+    .allocation-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 10px;
+    }
+    .allocation-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--label-font);
+      font-size: 11px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .allocation-item strong { color: var(--text); font-weight: 600; }
+    .allocation-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
     /* Holdings & Watchlist Cards */
     .holdings-grid {
       display: grid;
@@ -382,6 +480,66 @@
       gap: 14px;
       margin-bottom: 36px;
     }
+    .holdings-grid.holdings-table-mode {
+      display: block;
+    }
+    .holdings-table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    .holdings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 720px;
+    }
+    .holdings-table th {
+      text-align: right;
+      padding: 12px 14px;
+      font-family: var(--label-font);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .holdings-table th:first-child,
+    .holdings-table td:first-child { text-align: left; }
+    .holdings-table td {
+      text-align: right;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--data-font);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .holdings-table tr:last-child td { border-bottom: 0; }
+    .holdings-table tr:hover td { background: var(--muted-surface); }
+    .holdings-table .td-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+    .holdings-table .td-code { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+    .holdings-table td.up { color: var(--up); }
+    .holdings-table td.down { color: var(--down); }
+    .holding-spark-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .holding-spark-label {
+      font-family: var(--label-font);
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: .05em;
+    }
+    .holding-spark { width: 88px; height: 24px; overflow: visible; flex-shrink: 0; }
+    .holding-spark-line { fill: none; stroke: var(--text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .holding-spark-line.up { stroke: var(--up); }
+    .holding-spark-line.down { stroke: var(--down); }
     .holdings-grid-narrow {
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
     }
@@ -837,6 +995,7 @@
       margin-top: 12px;
     }
     .fx-market-rate { font: 21px var(--data-font); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .fx-market-inverse { font: 10px var(--label-font); color: var(--text-dim); margin-top: 3px; }
     .fx-market-change { font: 10px var(--data-font); margin-top: 5px; }
     .fx-market-change.up { color: var(--up); }
     .fx-market-change.down { color: var(--down); }
@@ -976,9 +1135,12 @@
     <div class="header">
       <h1>Portfolio Monitor</h1>
       <div class="header-right">
+        <span class="market-pill" id="marketStatusPill"><span class="market-pill-dot"></span><span id="marketStatusText">--</span></span>
         <span class="last-update" id="lastUpdate">--</span>
         <span class="status-dot" id="statusDot"></span>
         <div class="header-actions">
+          <button class="header-pill-btn" id="displayCurrencyBtn" type="button" title="Switch portfolio display currency">USD</button>
+          <button class="header-pill-btn" id="privacyBtn" type="button" aria-pressed="false" title="Hide or show monetary amounts">Hide</button>
           <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">&#9790;</button>
           <button class="refresh-btn" id="refreshBtn" type="button" title="Refresh market quotes and FX rates">Refresh</button>
         </div>
@@ -1017,6 +1179,10 @@
           <div class="section-title" id="profitTrendTitle" style="margin-bottom:0">Total Profit</div>
           <div class="profit-trend-controls">
             <span class="profit-trend-meta" id="profitTrendMeta">TOTAL PROFIT TREND</span>
+            <div class="range-tabs" id="profitModeTabs" role="group" aria-label="Profit trend mode">
+              <button class="range-btn active" type="button" data-mode="amount">$</button>
+              <button class="range-btn" type="button" data-mode="pct">%</button>
+            </div>
             <div class="range-tabs" id="profitRangeTabs" role="group" aria-label="Profit trend range">
               <button class="range-btn" type="button" data-range="15">15D</button>
               <button class="range-btn" type="button" data-range="30">30D</button>
@@ -1031,8 +1197,27 @@
     </div>
 
     <div class="section-heading">
-      <div class="section-title">Holdings</div>
-      <span class="section-caption" id="holdingsCaption">ACTIVE POSITIONS</span>
+      <div class="watchlist-title-wrap">
+        <div class="section-title">Holdings</div>
+        <span class="section-caption" id="holdingsCaption">ACTIVE POSITIONS</span>
+      </div>
+      <div class="holdings-controls">
+        <select id="holdingsSort" class="holdings-select" aria-label="Sort holdings">
+          <option value="default">Sort: Default</option>
+          <option value="weight">Sort: Weight</option>
+          <option value="today">Sort: Today %</option>
+          <option value="return">Sort: Return %</option>
+          <option value="pl">Sort: Unrealized P/L</option>
+        </select>
+        <div class="range-tabs" id="holdingsViewTabs" role="group" aria-label="Holdings view">
+          <button class="range-btn active" type="button" data-view="cards">Cards</button>
+          <button class="range-btn" type="button" data-view="table">Table</button>
+        </div>
+      </div>
+    </div>
+    <div class="allocation-panel" id="allocationPanel" style="display:none">
+      <div class="allocation-bar" id="allocationBar"></div>
+      <div class="allocation-legend" id="allocationLegend"></div>
     </div>
     <div class="holdings-grid" id="holdingsGrid"></div>
 
@@ -1044,6 +1229,7 @@
       <div class="watchlist-search-wrap">
         <input type="text" id="watchlistInput" class="watchlist-input" placeholder="Add US ticker (e.g. AAPL, NVDA)" autocomplete="off">
         <button id="watchlistStarBtn" class="star-btn" title="Add to watchlist" type="button">+</button>
+        <button id="watchlistResetBtn" class="header-pill-btn" title="Restore default watchlist" type="button">Reset</button>
         <div id="watchlistSuggestions" class="search-suggestions"></div>
       </div>
     </div>
@@ -1075,8 +1261,6 @@
         </div>
       </div>
     </div>
-
-    <div class="fx-grid" id="fxGrid"></div>
 
     <section class="fx-market-board" aria-labelledby="fxMarketTitle">
       <div class="fx-market-header">
@@ -1144,8 +1328,16 @@ var fxSnapshotHistory = {};
 try { fxSnapshotHistory = JSON.parse(localStorage.getItem(FX_SNAPSHOT_KEY) || "{}"); } catch (e) { fxSnapshotHistory = {}; }
 
 var profitTrendRange = "ALL";
+var profitTrendMode = "amount";
 var lastTrendData = null;
 var redrawDinoCanvas = null;
+
+var DISPLAY_CURRENCIES = ["USD", "CNY", "HKD"];
+var displayCurrency = localStorage.getItem("portfolio-display-currency") || "USD";
+if (DISPLAY_CURRENCIES.indexOf(displayCurrency) === -1) displayCurrency = "USD";
+var privacyMode = localStorage.getItem("portfolio-privacy") === "1";
+var holdingsSortMode = localStorage.getItem("portfolio-holdings-sort") || "default";
+var holdingsViewMode = localStorage.getItem("portfolio-holdings-view") || "cards";
 
 var CURRENCY_LIST = ["USD","CNY","HKD","EUR","GBP","JPY","KRW","AUD","CAD","SGD","CHF","NZD","INR","THB","MYR","PHP","IDR","VND","BRL","MXN","RUB","TRY","ZAR","SAR","AED"];
 
@@ -1246,9 +1438,64 @@ function fmt(v, d) {
   return Number(v).toFixed(d);
 }
 
-function fmtMoney(v) {
+function fmtMoney(v, curr) {
   if (v == null || isNaN(v)) return "--";
-  return (v >= 0 ? "+" : "-") + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var prefix = currencyPrefix(curr || displayCurrency);
+  return (v >= 0 ? "+" : "-") + prefix + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function currencyPrefix(curr) {
+  if (curr === "CNY") return "¥";
+  if (curr === "HKD") return "HK$";
+  return "$";
+}
+
+function holdingCurrency(item) {
+  if (item && item.market === "CN") return "CNY";
+  if (item && item.market === "HK") return "HKD";
+  return "USD";
+}
+
+function convertAmount(amount, fromCurr, toCurr) {
+  if (amount == null || isNaN(amount)) return 0;
+  if (!fromCurr || !toCurr || fromCurr === toCurr) return Number(amount);
+  var rate = getRateBetween(fromCurr, toCurr);
+  return rate ? Number(amount) * rate : Number(amount);
+}
+
+function maskVal(str) {
+  return privacyMode ? "••••" : str;
+}
+
+function updateMarketStatus() {
+  var pill = document.getElementById("marketStatusPill");
+  var text = document.getElementById("marketStatusText");
+  if (!pill || !text) return;
+  try {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function(p) { map[p.type] = p.value; });
+    var day = map.weekday;
+    var mins = (Number(map.hour) % 24) * 60 + Number(map.minute);
+    var isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].indexOf(day) !== -1;
+    var label = "CLOSED";
+    var isOpen = false;
+    if (isWeekday) {
+      if (mins >= 570 && mins < 960) { label = "MARKET OPEN"; isOpen = true; }
+      else if (mins >= 240 && mins < 570) { label = "PRE-MARKET"; }
+      else if (mins >= 960 && mins < 1200) { label = "AFTER-HOURS"; }
+    }
+    text.textContent = "US " + label;
+    pill.classList.toggle("open", isOpen);
+  } catch (e) {
+    text.textContent = "US --";
+  }
 }
 
 function pClass(v) { return v >= 0 ? "up" : "down"; }
@@ -1309,12 +1556,40 @@ async function loadPortfolio() {
 function computeTotalMarketValue(holdings) {
   var total = 0;
   for (var i = 0; i < holdings.length; i++) {
-    var d = normalizeQuote(priceCache[holdings[i].code]);
+    var item = holdings[i];
+    var d = normalizeQuote(priceCache[item.code]);
     if (d && d.price != null && isFinite(Number(d.price))) {
-      total += Number(d.price) * Number(holdings[i].quantity || 0);
+      var mv = Number(d.price) * Number(item.quantity || 0);
+      total += convertAmount(mv, holdingCurrency(item), displayCurrency);
     }
   }
   return total;
+}
+
+function getHoldingSeries(sym) {
+  var series = snapshotHistoricalSeries(sym);
+  if (series.length) return series;
+  var cached = historyCache[historySymbol(sym)];
+  return (cached && Array.isArray(cached.points)) ? cached.points : [];
+}
+
+function holdingSparkline(sym) {
+  var series = getHoldingSeries(sym);
+  var closes = series.map(function(p) { return Number(p.close); }).filter(function(v) { return isFinite(v); }).slice(-30);
+  if (closes.length < 2) return "";
+  var min = Math.min.apply(Math, closes), max = Math.max.apply(Math, closes);
+  var spread = max - min || Math.max(Math.abs(max) * 0.002, 0.0001);
+  var points = closes.map(function(v, i) {
+    var x = 2 + i * 84 / (closes.length - 1);
+    var y = 21 - (v - min) * 18 / spread;
+    return x.toFixed(1) + "," + y.toFixed(1);
+  }).join(" ");
+  var dir = closes[closes.length - 1] >= closes[0] ? "up" : "down";
+  return '<div class="holding-spark-row">' +
+    '<span class="holding-spark-label">' + closes.length + 'D TREND</span>' +
+    '<svg class="holding-spark" viewBox="0 0 88 24" aria-hidden="true">' +
+      '<polyline class="holding-spark-line ' + dir + '" points="' + points + '" />' +
+    '</svg></div>';
 }
 
 function renderStockCard(sym, isHolding, totalMarketValue) {
@@ -1325,7 +1600,8 @@ function renderStockCard(sym, isHolding, totalMarketValue) {
   var pct = changeAvailable && d.changePct != null && isFinite(Number(d.changePct)) ? Number(d.changePct) : null;
   var isUp = pct != null && pct >= 0;
   var market = String(sym.market || "US");
-  var csym = market === "CN" ? "¥" : (market === "HK" ? "HK$" : "$");
+  var nativeCurr = holdingCurrency(sym);
+  var csym = currencyPrefix(nativeCurr);
   var dec = market === "CN" ? 3 : 2;
   var safeName = escapeHtml(sym.name || sym.code);
   var safeCode = escapeHtml(sym.code);
@@ -1335,16 +1611,18 @@ function renderStockCard(sym, isHolding, totalMarketValue) {
   if (isHolding && price != null) {
     var plv = (price - sym.cost) * sym.quantity;
     var plp = sym.cost > 0 ? ((price - sym.cost) / sym.cost) * 100 : 0;
-    var mv = price * sym.quantity;
-    var weightPct = totalMarketValue > 0 ? (mv / totalMarketValue) * 100 : 0;
+    var mvNative = price * sym.quantity;
+    var mvDisplay = convertAmount(mvNative, nativeCurr, displayCurrency);
+    var weightPct = totalMarketValue > 0 ? (mvDisplay / totalMarketValue) * 100 : 0;
     plHtml =
-      '<div class="metric"><span class="metric-label">Unrealized P/L</span><span class="metric-value ' + pClass(plv) + '">' + fmtMoney(plv) + '</span></div>' +
+      '<div class="metric"><span class="metric-label">Unrealized P/L</span><span class="metric-value ' + pClass(plv) + '">' + maskVal(fmtMoney(plv, nativeCurr)) + '</span></div>' +
       '<div class="metric"><span class="metric-label">Unrealized Return</span><span class="metric-value ' + pClass(plv) + '">' + fmt(plp) + '%</span></div>' +
-      (changeAvailable ? '<div class="metric"><span class="metric-label">Today P/L</span><span class="metric-value ' + pClass(chg * sym.quantity) + '">' + fmtMoney(chg * sym.quantity) + '</span></div>' : '') +
-      '<div class="metric"><span class="metric-label">Mkt Value</span><span class="metric-value">' + csym + fmt(mv, 0) + '</span></div>' +
+      (changeAvailable ? '<div class="metric"><span class="metric-label">Today P/L</span><span class="metric-value ' + pClass(chg * sym.quantity) + '">' + maskVal(fmtMoney(chg * sym.quantity, nativeCurr)) + '</span></div>' : '') +
+      '<div class="metric"><span class="metric-label">Mkt Value</span><span class="metric-value">' + maskVal(csym + fmt(mvNative, 0)) + '</span></div>' +
       '<div class="weight-wrap">' +
         '<div class="weight-head"><span class="metric-label">Allocation</span><span class="metric-value">' + fmt(weightPct, 1) + '%</span></div>' +
         '<div class="weight-bar"><div class="weight-bar-fill" style="width:' + Math.min(100, Math.max(0, weightPct)).toFixed(1) + '%"></div></div>' +
+        holdingSparkline(sym) +
       '</div>';
   }
 
@@ -1357,8 +1635,8 @@ function renderStockCard(sym, isHolding, totalMarketValue) {
 
   var bottomHtml = isHolding
     ? '<div class="stock-divider"></div><div class="stock-metrics">' +
-        '<div class="metric"><span class="metric-label">Shares</span><span class="metric-value">' + Number(sym.quantity || 0).toLocaleString() + '</span></div>' +
-        '<div class="metric"><span class="metric-label">Avg Cost</span><span class="metric-value">' + csym + fmt(sym.cost, 3) + '</span></div>' +
+        '<div class="metric"><span class="metric-label">Shares</span><span class="metric-value">' + maskVal(Number(sym.quantity || 0).toLocaleString()) + '</span></div>' +
+        '<div class="metric"><span class="metric-label">Avg Cost</span><span class="metric-value">' + maskVal(csym + fmt(sym.cost, 3)) + '</span></div>' +
         plHtml + '</div>'
     : '<div class="stock-divider"></div><div class="stock-metrics"><div class="metric" style="grid-column:1 / -1;"><button class="unfollow-btn" type="button" data-code="' + safeCode + '">&times; Remove from watchlist</button></div></div>';
 
@@ -1379,35 +1657,40 @@ function renderSummary(holdings) {
     var item = holdings[i];
     var d = normalizeQuote(priceCache[item.code]);
     if (!d || d.price == null) continue;
-    var v = d.price * item.quantity, c = item.cost * item.quantity;
+    var curr = holdingCurrency(item);
+    var v = convertAmount(d.price * item.quantity, curr, displayCurrency);
+    var c = convertAmount(item.cost * item.quantity, curr, displayCurrency);
     tv += v; tc += c; tpl += v - c;
     if (!hasQuoteChange(d)) continue;
-    var dayDollar = Number(d.change) * item.quantity;
+    var dayVal = convertAmount(Number(d.change) * item.quantity, curr, displayCurrency);
     var pct = Number(d.changePct);
-    todayPL += dayDollar;
+    todayPL += dayVal;
     var previousClose = d.previousClose != null && isFinite(Number(d.previousClose))
       ? Number(d.previousClose)
       : Number(d.price) - Number(d.change);
-    if (isFinite(previousClose) && previousClose > 0) todayBase += previousClose * item.quantity;
+    if (isFinite(previousClose) && previousClose > 0) {
+      todayBase += convertAmount(previousClose * item.quantity, curr, displayCurrency);
+    }
     if (!bestD || pct > bestD.pct) {
-      bestD = { name: item.name, code: item.code, pct: pct, change: Number(d.change) };
+      bestD = { name: item.name, code: item.code, pct: pct, change: Number(d.change), curr: curr };
     }
   }
 
   var tplp = tc > 0 ? (tpl / tc) * 100 : 0;
   var cls = function(v) { return v >= 0 ? "up" : "down"; };
+  var dPrefix = currencyPrefix(displayCurrency);
 
-  document.getElementById("totalValue").textContent = tv > 0 ? ("$" + tv.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "--";
-  document.getElementById("totalPL").textContent = tc > 0 ? "Cost basis $" + tc.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "--";
+  document.getElementById("totalValue").textContent = tv > 0 ? maskVal(dPrefix + tv.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "--";
+  document.getElementById("totalPL").textContent = tc > 0 ? "Cost basis " + maskVal(dPrefix + tc.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "--";
   document.getElementById("totalPL").className = "sub";
 
-  document.getElementById("totalPLValue").textContent = tc > 0 ? fmtMoney(tpl) : "--";
+  document.getElementById("totalPLValue").textContent = tc > 0 ? maskVal(fmtMoney(tpl, displayCurrency)) : "--";
   document.getElementById("totalPLValue").className = tc > 0 ? ("value " + cls(tpl)) : "value";
   document.getElementById("totalPLPct").textContent = tc > 0 ? fmt(tplp) + "% total return" : "--";
   document.getElementById("totalPLPct").className = tc > 0 ? ("sub " + cls(tpl)) : "sub";
 
   var todayPct = todayBase > 0 ? (todayPL / todayBase) * 100 : 0;
-  document.getElementById("todayPLValue").textContent = bestD ? fmtMoney(todayPL) : "--";
+  document.getElementById("todayPLValue").textContent = bestD ? maskVal(fmtMoney(todayPL, displayCurrency)) : "--";
   document.getElementById("todayPLValue").className = bestD ? ("value " + cls(todayPL)) : "value";
   document.getElementById("todayPLPct").textContent = bestD ? fmt(todayPct) + "% vs previous close" : "--";
   document.getElementById("todayPLPct").className = bestD ? ("sub " + cls(todayPL)) : "sub";
@@ -1420,7 +1703,7 @@ function renderSummary(holdings) {
   if (bestPctEl) {
     if (bestD) {
       var sign = bestD.pct >= 0 ? "+" : "";
-      var ds = bestD.change >= 0 ? "+$" : "-$";
+      var ds = (bestD.change >= 0 ? "+" : "-") + currencyPrefix(bestD.curr);
       bestPctEl.textContent = ds + Math.abs(bestD.change).toFixed(2) + " (" + sign + fmt(bestD.pct) + "%)";
       bestPctEl.className = "sub " + (bestD.pct >= 0 ? "up" : "down");
     } else {
@@ -1503,9 +1786,10 @@ async function refreshFXData(force) {
     var lbl = document.getElementById("fxRateLabel");
     if (lbl) lbl.textContent = rate ? ("1 " + from + " = " + fmt(rate, 4) + " " + to) : "[UNAVAILABLE]";
     syncConversion("from");
-    renderAllFXCards();
     recordFXSnapshot(Boolean(force));
     renderFXSnapshot();
+    rerenderHoldings();
+    if (lastTrendData) renderProfitTrend(lastTrendData.holdings, lastTrendData.results);
   } finally {
     if (force && fxBtn) {
       fxBtn.disabled = false;
@@ -1529,63 +1813,35 @@ function syncConversion(source) {
   }
 }
 
-function renderAllFXCards() {
-  var grid = document.getElementById("fxGrid");
-  if (!grid) return;
-  var pairs = (portfolio && portfolio.fx_pairs && portfolio.fx_pairs.length) ? portfolio.fx_pairs : [
-    { from: "USD", to: "CNY" }, { from: "USD", to: "HKD" }, { from: "EUR", to: "CNY" }, { from: "HKD", to: "CNY" }
-  ];
-  var currencyNames = {
-    USD: "US Dollar", CNY: "Chinese Yuan", HKD: "Hong Kong Dollar", EUR: "Euro",
-    GBP: "British Pound", JPY: "Japanese Yen", KRW: "Korean Won", AUD: "Australian Dollar", CAD: "Canadian Dollar"
-  };
-  var html = "";
-  for (var i = 0; i < pairs.length; i++) {
-    var p = pairs[i];
-    var rate = getRateBetween(p.from, p.to);
-    var inverse = rate ? (1 / rate) : null;
-    var fromName = currencyNames[p.from] || p.from;
-    var toName = currencyNames[p.to] || p.to;
-    html += '<div class="fx-card-modern">' +
-      '<div class="fx-card-header">' +
-        '<div class="fx-pair-badge">' + escapeHtml(p.from) + '/' + escapeHtml(p.to) + '</div>' +
-        '<div class="fx-pair-name">' + escapeHtml(fromName) + ' / ' + escapeHtml(toName) + '</div>' +
-      '</div>' +
-      (rate != null
-        ? '<div class="fx-rate-val">' + fmt(rate, 4) + ' ' + escapeHtml(p.to) + '</div>' +
-          '<div class="fx-details-row">' +
-            '<span>Base: 1 ' + escapeHtml(p.from) + '</span>' +
-            '<span>1 ' + escapeHtml(p.to) + ' = ' + (inverse ? fmt(inverse, 4) : '--') + ' ' + escapeHtml(p.from) + '</span>' +
-          '</div>'
-        : '<div class="skeleton skeleton-price" style="margin-top:12px;height:26px;width:60%;"></div>') +
-    '</div>';
-  }
-  grid.innerHTML = html;
-}
-
-function fxSnapshotPairs() {
-  return [
-    { from: "EUR", to: "CNY", label: "1 EUR" },
-    { from: "USD", to: "CNY", label: "1 USD" },
-    { from: "JPY", to: "CNY", label: "100 JPY", multiplier: 100 },
-    { from: "KRW", to: "CNY", label: "100 KRW", multiplier: 100 }
-  ];
+function getUnifiedFXPairs() {
+  var configured = (portfolio && Array.isArray(portfolio.fx_pairs) && portfolio.fx_pairs.length)
+    ? portfolio.fx_pairs
+    : [{ from: "USD", to: "CNY" }, { from: "USD", to: "HKD" }, { from: "EUR", to: "CNY" }, { from: "HKD", to: "CNY" }];
+  var seen = {};
+  var list = [];
+  configured.forEach(function(p) {
+    if (!p || !p.from || !p.to) return;
+    var key = p.from + p.to;
+    if (seen[key]) return;
+    seen[key] = true;
+    list.push({ from: p.from, to: p.to, label: "1 " + p.from + " → " + p.to });
+  });
+  return list;
 }
 
 function recordFXSnapshot(force) {
   var now = new Date();
   var stamp = now.toISOString();
   var updated = false;
-  fxSnapshotPairs().forEach(function(pair) {
+  getUnifiedFXPairs().forEach(function(pair) {
     var rate = getRateBetween(pair.from, pair.to);
     if (!isFinite(rate) || rate <= 0) return;
-    var displayRate = rate * (pair.multiplier || 1);
     var key = pair.from + pair.to;
     var series = Array.isArray(fxSnapshotHistory[key]) ? fxSnapshotHistory[key] : [];
     var last = series.length ? series[series.length - 1] : null;
-    var rateChanged = !last || Math.abs(Number(last.value) - displayRate) > 1e-8;
+    var rateChanged = !last || Math.abs(Number(last.value) - rate) > 1e-8;
     if (force || !last || rateChanged) {
-      series.push({ t: stamp, value: displayRate });
+      series.push({ t: stamp, value: rate });
       fxSnapshotHistory[key] = series.slice(-24);
       updated = true;
     }
@@ -1610,24 +1866,32 @@ function fxSparkline(values, direction) {
 function renderFXSnapshot() {
   var list = document.getElementById("fxMarketList");
   if (!list) return;
-  var pairs = fxSnapshotPairs();
+  var pairs = getUnifiedFXPairs();
+  var currencyNames = {
+    USD: "US Dollar", CNY: "Chinese Yuan", HKD: "Hong Kong Dollar", EUR: "Euro",
+    GBP: "British Pound", JPY: "Japanese Yen", KRW: "Korean Won", AUD: "Australian Dollar", CAD: "Canadian Dollar"
+  };
   var html = "";
   var hasData = false;
   pairs.forEach(function(pair) {
     var key = pair.from + pair.to;
     var series = Array.isArray(fxSnapshotHistory[key]) ? fxSnapshotHistory[key] : [];
     var values = series.map(function(point) { return Number(point.value); }).filter(function(value) { return isFinite(value); });
-    var current = values.length ? values[values.length - 1] : null;
+    var liveRate = getRateBetween(pair.from, pair.to);
+    var current = values.length ? values[values.length - 1] : liveRate;
     var previous = values.length > 1 ? values[values.length - 2] : null;
     var change = current != null && previous != null ? current - previous : null;
     var changePct = change != null && previous ? (change / previous) * 100 : null;
     var direction = change == null || Math.abs(change) < 1e-12 ? "neutral" : (change > 0 ? "up" : "down");
     var sign = change != null && change >= 0 ? "+" : "";
+    var inverse = current ? (1 / current) : null;
+    var pairDesc = (currencyNames[pair.from] || pair.from) + " / " + (currencyNames[pair.to] || pair.to);
     if (current != null) hasData = true;
-    html += '<article class="fx-market-row"><div class="fx-market-pair">' + pair.from + ' / ' + pair.to + '</div>' +
-      '<div class="fx-market-label">' + pair.label + '</div><div class="fx-market-data">' +
+    html += '<article class="fx-market-row"><div class="fx-market-pair">' + escapeHtml(pair.from) + ' / ' + escapeHtml(pair.to) + '</div>' +
+      '<div class="fx-market-label">' + escapeHtml(pairDesc) + '</div><div class="fx-market-data">' +
       '<div>' +
       '<div class="fx-market-rate">' + (current != null ? fmt(current, 4) : "--") + '</div>' +
+      '<div class="fx-market-inverse">1 ' + escapeHtml(pair.to) + ' = ' + (inverse ? fmt(inverse, 4) : '--') + ' ' + escapeHtml(pair.from) + '</div>' +
       '<div class="fx-market-change ' + direction + '">' + (changePct != null ? sign + fmt(changePct, 2) + '% vs last sync' : 'Collecting history (' + values.length + ')') + '</div>' +
       '</div>' + fxSparkline(values, direction) + '</div></article>';
   });
@@ -1767,13 +2031,15 @@ function snapshotHistoricalSeries(item) {
 }
 
 function formatTrendValue(value) {
-  var sign = value >= 0 ? '+' : '-';
-  return sign + '$' + Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  if (profitTrendMode === "pct") return (value >= 0 ? "+" : "") + Number(value).toFixed(1) + "%";
+  var sign = value >= 0 ? "+" : "-";
+  return maskVal(sign + currencyPrefix(displayCurrency) + Math.abs(value).toLocaleString("en-US", { maximumFractionDigits: 0 }));
 }
 
 function formatTrendDetail(value) {
-  var sign = value >= 0 ? '+' : '-';
-  return sign + '$' + Math.abs(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (profitTrendMode === "pct") return (value >= 0 ? "+" : "") + Number(value).toFixed(2) + "%";
+  var sign = value >= 0 ? "+" : "-";
+  return maskVal(sign + currencyPrefix(displayCurrency) + Math.abs(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 }
 
 function renderProfitTrend(holdings, results) {
@@ -1799,22 +2065,33 @@ function renderProfitTrend(holdings, results) {
     points.forEach(function(candidate) { if (candidate.date <= date) point = candidate; });
     return point;
   };
+  var totalCostDisplay = valid.reduce(function(sum, result) {
+    return sum + convertAmount(Number(result.item.cost || 0) * Number(result.item.quantity || 0), holdingCurrency(result.item), displayCurrency);
+  }, 0);
   var values = dates.map(function(date) {
-    return valid.reduce(function(total, result) {
+    var profit = valid.reduce(function(total, result) {
       var point = closeForDate(result.points, date);
-      return point ? total + (point.close - Number(result.item.cost || 0)) * Number(result.item.quantity || 0) : total;
+      if (!point) return total;
+      var nativeProfit = (point.close - Number(result.item.cost || 0)) * Number(result.item.quantity || 0);
+      return total + convertAmount(nativeProfit, holdingCurrency(result.item), displayCurrency);
     }, 0);
+    return profitTrendMode === "pct" && totalCostDisplay > 0 ? (profit / totalCostDisplay) * 100 : profit;
   });
   var liveTotal = 0;
   var hasLiveTotal = false;
   holdings.forEach(function(item) {
     var quote = normalizeQuote(priceCache[item.code]);
     if (!quote || quote.price == null || !isFinite(Number(quote.price))) return;
-    liveTotal += (Number(quote.price) - Number(item.cost || 0)) * Number(item.quantity || 0);
+    var nativeProfit = (Number(quote.price) - Number(item.cost || 0)) * Number(item.quantity || 0);
+    liveTotal += convertAmount(nativeProfit, holdingCurrency(item), displayCurrency);
     hasLiveTotal = true;
   });
-  if (hasLiveTotal) values[values.length - 1] = liveTotal;
+  if (hasLiveTotal) {
+    values[values.length - 1] = profitTrendMode === "pct" && totalCostDisplay > 0 ? (liveTotal / totalCostDisplay) * 100 : liveTotal;
+  }
 
+  var periodHigh = Math.max.apply(Math, values);
+  var periodLow = Math.min.apply(Math, values);
   var sourceSessionCount = values.length;
   var maxVisibleSessions = 32;
   if (values.length > maxVisibleSessions) {
@@ -1870,8 +2147,12 @@ function renderProfitTrend(holdings, results) {
   var latest = values[values.length - 1];
   frame.innerHTML =
     '<div class="profit-trend-summary">' +
-      '<span class="profit-trend-caption">Latest total profit &middot; hover or focus a point</span>' +
-      '<div class="profit-trend-value ' + (latest >= 0 ? 'up' : 'down') + '">' + formatTrendValue(latest) + '</div>' +
+      '<span class="profit-trend-caption">Latest ' + (profitTrendMode === "pct" ? "return" : "total profit") + ' &middot; hover or focus a point</span>' +
+      '<div class="profit-trend-stats">' +
+        '<span>High ' + formatTrendValue(periodHigh) + '</span>' +
+        '<span>Low ' + formatTrendValue(periodLow) + '</span>' +
+        '<span class="profit-trend-value ' + (latest >= 0 ? 'up' : 'down') + '">' + formatTrendValue(latest) + '</span>' +
+      '</div>' +
     '</div>' +
     '<div class="profit-trend-tooltip" role="status" aria-live="polite"><div class="profit-trend-tooltip-date"></div><div class="profit-trend-tooltip-value"></div><div class="profit-trend-tooltip-change"></div></div>' +
     '<svg class="profit-trend-chart" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Total portfolio profit trend">' +
@@ -1905,7 +2186,7 @@ function renderProfitTrend(holdings, results) {
     var leftPos = Math.max(96, Math.min(frameRect.width - 96, clientX - frameRect.left));
     var topPos = Math.max(64, clientY - frameRect.top - 10);
     tooltipDate.textContent = dates[index];
-    tooltipValue.textContent = 'Total profit ' + formatTrendDetail(values[index]);
+    tooltipValue.textContent = (profitTrendMode === "pct" ? "Return " : "Total profit ") + formatTrendDetail(values[index]);
     tooltipChange.textContent = changes[index] == null ? 'First recorded session' : 'Change vs prior ' + formatTrendDetail(changes[index]);
     tooltip.style.left = leftPos + 'px';
     tooltip.style.top = topPos + 'px';
@@ -1932,18 +2213,33 @@ function renderProfitTrend(holdings, results) {
 
 function setupProfitRangeTabs() {
   var tabs = document.getElementById("profitRangeTabs");
-  if (!tabs) return;
-  tabs.addEventListener("click", function(e) {
-    var btn = e.target.closest(".range-btn");
-    if (!btn) return;
-    var range = btn.getAttribute("data-range") || "ALL";
-    if (range === profitTrendRange) return;
-    profitTrendRange = range;
-    tabs.querySelectorAll(".range-btn").forEach(function(b) {
-      b.classList.toggle("active", b === btn);
+  if (tabs) {
+    tabs.addEventListener("click", function(e) {
+      var btn = e.target.closest(".range-btn");
+      if (!btn) return;
+      var range = btn.getAttribute("data-range") || "ALL";
+      if (range === profitTrendRange) return;
+      profitTrendRange = range;
+      tabs.querySelectorAll(".range-btn").forEach(function(b) {
+        b.classList.toggle("active", b === btn);
+      });
+      if (lastTrendData) renderProfitTrend(lastTrendData.holdings, lastTrendData.results);
     });
-    if (lastTrendData) renderProfitTrend(lastTrendData.holdings, lastTrendData.results);
-  });
+  }
+  var modeTabs = document.getElementById("profitModeTabs");
+  if (modeTabs) {
+    modeTabs.addEventListener("click", function(e) {
+      var btn = e.target.closest(".range-btn");
+      if (!btn) return;
+      var mode = btn.getAttribute("data-mode") || "amount";
+      if (mode === profitTrendMode) return;
+      profitTrendMode = mode;
+      modeTabs.querySelectorAll(".range-btn").forEach(function(b) {
+        b.classList.toggle("active", b === btn);
+      });
+      if (lastTrendData) renderProfitTrend(lastTrendData.holdings, lastTrendData.results);
+    });
+  }
 }
 
 function initDinoGame() {
@@ -2188,11 +2484,103 @@ function getLiveQuote(symbol) {
   return liveQuotePromises[key];
 }
 
+var ALLOCATION_COLORS = ["var(--text)", "var(--up)", "#6b7280", "var(--down)", "#9ca3af", "#a3a3a3"];
+
+function renderAllocationBar(holdings, totalMV) {
+  var panel = document.getElementById("allocationPanel");
+  var bar = document.getElementById("allocationBar");
+  var legend = document.getElementById("allocationLegend");
+  if (!panel || !bar || !legend) return;
+  if (!holdings.length || totalMV <= 0) {
+    panel.style.display = "none";
+    return;
+  }
+  var slices = [];
+  holdings.forEach(function(item, idx) {
+    var d = normalizeQuote(priceCache[item.code]);
+    if (!d || d.price == null) return;
+    var mv = convertAmount(Number(d.price) * Number(item.quantity || 0), holdingCurrency(item), displayCurrency);
+    var pct = (mv / totalMV) * 100;
+    slices.push({ code: item.code, pct: pct, color: ALLOCATION_COLORS[idx % ALLOCATION_COLORS.length] });
+  });
+  if (!slices.length) { panel.style.display = "none"; return; }
+  slices.sort(function(a, b) { return b.pct - a.pct; });
+  bar.innerHTML = slices.map(function(s) {
+    return '<div class="allocation-seg" style="width:' + s.pct.toFixed(2) + '%;background:' + s.color + '" title="' + escapeHtml(s.code) + ' ' + fmt(s.pct, 1) + '%"></div>';
+  }).join("");
+  legend.innerHTML = slices.map(function(s) {
+    return '<span class="allocation-item"><span class="allocation-dot" style="background:' + s.color + '"></span><strong>' + escapeHtml(s.code) + '</strong> ' + fmt(s.pct, 1) + '%</span>';
+  }).join("");
+  panel.style.display = "block";
+}
+
+function getSortedHoldings(holdings, totalMV) {
+  var list = holdings.slice();
+  if (holdingsSortMode === "default") return list;
+  var metricFor = function(item) {
+    var d = normalizeQuote(priceCache[item.code]);
+    if (!d || d.price == null) return -Infinity;
+    var price = Number(d.price);
+    var curr = holdingCurrency(item);
+    if (holdingsSortMode === "weight") {
+      return totalMV > 0 ? convertAmount(price * item.quantity, curr, displayCurrency) / totalMV : 0;
+    }
+    if (holdingsSortMode === "today") {
+      return hasQuoteChange(d) ? Number(d.changePct) : -Infinity;
+    }
+    if (holdingsSortMode === "return") {
+      return item.cost > 0 ? (price - item.cost) / item.cost : 0;
+    }
+    if (holdingsSortMode === "pl") {
+      return convertAmount((price - item.cost) * item.quantity, curr, displayCurrency);
+    }
+    return 0;
+  };
+  return list.sort(function(a, b) { return metricFor(b) - metricFor(a); });
+}
+
+function renderHoldingsTable(holdings, totalMV) {
+  var rows = holdings.map(function(item) {
+    var d = normalizeQuote(priceCache[item.code]);
+    var price = d && d.price != null && isFinite(Number(d.price)) ? Number(d.price) : null;
+    var changeAvailable = hasQuoteChange(d);
+    var pct = changeAvailable ? Number(d.changePct) : null;
+    var curr = holdingCurrency(item);
+    var csym = currencyPrefix(curr);
+    var dec = item.market === "CN" ? 3 : 2;
+    var plv = price != null ? (price - item.cost) * item.quantity : null;
+    var plp = price != null && item.cost > 0 ? ((price - item.cost) / item.cost) * 100 : null;
+    var mv = price != null ? price * item.quantity : null;
+    var weightPct = mv != null && totalMV > 0 ? (convertAmount(mv, curr, displayCurrency) / totalMV) * 100 : null;
+    return '<tr>' +
+      '<td><div class="td-name">' + escapeHtml(item.name || item.code) + '</div><div class="td-code">' + escapeHtml(item.code) + ' &middot; ' + escapeHtml(item.market || "US") + '</div></td>' +
+      '<td>' + (price != null ? csym + fmt(price, dec) : '--') + '</td>' +
+      '<td class="' + (pct != null ? pClass(pct) : '') + '">' + (pct != null ? (pct >= 0 ? '+' : '') + fmt(pct) + '%' : '--') + '</td>' +
+      '<td>' + maskVal(Number(item.quantity || 0).toLocaleString()) + '</td>' +
+      '<td>' + maskVal(csym + fmt(item.cost, 3)) + '</td>' +
+      '<td>' + (mv != null ? maskVal(csym + fmt(mv, 0)) : '--') + '</td>' +
+      '<td class="' + (plv != null ? pClass(plv) : '') + '">' + (plv != null ? maskVal(fmtMoney(plv, curr)) : '--') + '</td>' +
+      '<td class="' + (plp != null ? pClass(plp) : '') + '">' + (plp != null ? (plp >= 0 ? '+' : '') + fmt(plp) + '%' : '--') + '</td>' +
+      '<td>' + (weightPct != null ? fmt(weightPct, 1) + '%' : '--') + '</td>' +
+    '</tr>';
+  }).join("");
+  return '<div class="holdings-table-wrap"><table class="holdings-table"><thead><tr>' +
+    '<th>Asset</th><th>Price</th><th>Today</th><th>Shares</th><th>Avg Cost</th><th>Mkt Value</th><th>Unrealized P/L</th><th>Return</th><th>Weight</th>' +
+  '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
 function rerenderHoldings() {
   var holdings = (portfolio && portfolio.holdings) || [];
   var grid = document.getElementById("holdingsGrid");
   var totalMV = computeTotalMarketValue(holdings);
-  if (grid) grid.innerHTML = holdings.map(function(item) { return renderStockCard(item, true, totalMV); }).join("");
+  renderAllocationBar(holdings, totalMV);
+  var sorted = getSortedHoldings(holdings, totalMV);
+  if (grid) {
+    grid.classList.toggle("holdings-table-mode", holdingsViewMode === "table");
+    grid.innerHTML = holdingsViewMode === "table"
+      ? renderHoldingsTable(sorted, totalMV)
+      : sorted.map(function(item) { return renderStockCard(item, true, totalMV); }).join("");
+  }
   renderSummary(holdings);
 }
 
@@ -2439,6 +2827,15 @@ function setupWatchlistControls() {
     }
   };
 
+  var resetBtn = document.getElementById("watchlistResetBtn");
+  if (resetBtn) {
+    resetBtn.onclick = function() {
+      localStorage.removeItem("user_watchlist");
+      renderWatchlistSection();
+      ensureWatchlistQuotes();
+    };
+  }
+
   document.addEventListener("click", function(e) {
     if (!e.target.closest(".watchlist-search-wrap")) {
       sugg.style.display = "none";
@@ -2506,9 +2903,73 @@ async function fetchSnapshot(forceFX) {
 }
 
 initTheme();
+updateMarketStatus();
+setInterval(updateMarketStatus, 60 * 1000);
+
+function syncHeaderControls() {
+  var currBtn = document.getElementById("displayCurrencyBtn");
+  if (currBtn) currBtn.textContent = displayCurrency;
+  var privBtn = document.getElementById("privacyBtn");
+  if (privBtn) {
+    privBtn.textContent = privacyMode ? "Show" : "Hide";
+    privBtn.setAttribute("aria-pressed", privacyMode ? "true" : "false");
+  }
+  var sortSel = document.getElementById("holdingsSort");
+  if (sortSel) sortSel.value = holdingsSortMode;
+  var viewTabs = document.getElementById("holdingsViewTabs");
+  if (viewTabs) {
+    viewTabs.querySelectorAll(".range-btn").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-view") === holdingsViewMode);
+    });
+  }
+}
+syncHeaderControls();
+
 document.getElementById("themeBtn").onclick = function() {
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
 };
+var currBtn = document.getElementById("displayCurrencyBtn");
+if (currBtn) {
+  currBtn.onclick = function() {
+    var idx = DISPLAY_CURRENCIES.indexOf(displayCurrency);
+    displayCurrency = DISPLAY_CURRENCIES[(idx + 1) % DISPLAY_CURRENCIES.length];
+    localStorage.setItem("portfolio-display-currency", displayCurrency);
+    syncHeaderControls();
+    rerenderHoldings();
+    if (lastTrendData) renderProfitTrend(lastTrendData.holdings, lastTrendData.results);
+  };
+}
+var privBtn = document.getElementById("privacyBtn");
+if (privBtn) {
+  privBtn.onclick = function() {
+    privacyMode = !privacyMode;
+    localStorage.setItem("portfolio-privacy", privacyMode ? "1" : "0");
+    syncHeaderControls();
+    rerenderHoldings();
+    if (lastTrendData) renderProfitTrend(lastTrendData.holdings, lastTrendData.results);
+  };
+}
+var sortSel = document.getElementById("holdingsSort");
+if (sortSel) {
+  sortSel.onchange = function() {
+    holdingsSortMode = sortSel.value || "default";
+    localStorage.setItem("portfolio-holdings-sort", holdingsSortMode);
+    rerenderHoldings();
+  };
+}
+var viewTabs = document.getElementById("holdingsViewTabs");
+if (viewTabs) {
+  viewTabs.addEventListener("click", function(e) {
+    var btn = e.target.closest(".range-btn");
+    if (!btn) return;
+    var view = btn.getAttribute("data-view") || "cards";
+    if (view === holdingsViewMode) return;
+    holdingsViewMode = view;
+    localStorage.setItem("portfolio-holdings-view", holdingsViewMode);
+    syncHeaderControls();
+    rerenderHoldings();
+  });
+}
 initFXSelectors();
 setupWatchlistControls();
 setupProfitRangeTabs();
