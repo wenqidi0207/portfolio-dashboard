@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio Monitor</title>
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolyline points='50 20 33 37 23 27 14 36' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='38 20 50 20 50 32' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -529,20 +531,148 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .holdings-select {
-      height: 32px;
+    /* Custom Popover Select */
+    .custom-select {
+      position: relative;
+      display: inline-block;
+    }
+    .custom-select-trigger {
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       background: var(--card);
       color: var(--text);
-      font-family: inherit;
+      font-family: var(--data-font);
       font-size: 12px;
       font-weight: 600;
-      padding: 0 10px;
-      outline: none;
       cursor: pointer;
+      white-space: nowrap;
+      transition: border-color .18s, background .18s, box-shadow .18s;
     }
-    .holdings-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .custom-select-trigger:hover {
+      border-color: var(--border-hover);
+      background: var(--card-subtle);
+    }
+    .custom-select.open .custom-select-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .custom-select-chevron {
+      color: var(--text-dim);
+      transition: transform .2s var(--ease-smooth);
+      flex-shrink: 0;
+    }
+    .custom-select.open .custom-select-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .custom-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 220px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hover);
+      z-index: 120;
+      padding: 6px;
+      display: none;
+    }
+    .custom-select.open .custom-select-menu {
+      display: block;
+      animation: menuPop .14s var(--ease-smooth);
+    }
+    @keyframes menuPop {
+      from { opacity: 0; transform: translateY(-4px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .custom-select-search {
+      width: 100%;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      padding: 0 10px;
+      margin-bottom: 6px;
+      outline: none;
+    }
+    .custom-select-search:focus {
+      border-color: var(--accent);
+    }
+    .custom-select-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-hover) transparent;
+    }
+    .custom-select-list::-webkit-scrollbar { width: 5px; }
+    .custom-select-list::-webkit-scrollbar-track { background: transparent; }
+    .custom-select-list::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 999px; }
+    .custom-select-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background .12s, color .12s;
+    }
+    .custom-select-option:hover {
+      background: var(--muted-surface);
+    }
+    .custom-select-option.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .custom-select-opt-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .custom-select-opt-code {
+      font-family: var(--data-font);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .custom-select-opt-name {
+      color: var(--text-dim);
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .custom-select-option.selected .custom-select-opt-name { color: var(--accent); opacity: .85; }
+    .custom-select-check { font-size: 12px; flex-shrink: 0; }
+    .custom-select-empty {
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .holdings-sort-wrap .custom-select-trigger { height: 32px; font-family: inherit; }
+    .holdings-sort-wrap .custom-select-menu { min-width: 185px; }
     .allocation-panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -887,17 +1017,23 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .watchlist-footer-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
     .unfollow-btn {
       background: none;
       border: 0;
       color: var(--text-dim);
       cursor: pointer;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
       padding: 4px 8px;
       border-radius: 6px;
-      text-align: left;
       transition: color .15s, background .15s;
     }
     .unfollow-btn:hover { color: var(--down); background: var(--down-soft); }
@@ -1297,13 +1433,16 @@
         <span class="section-caption" id="holdingsCaption">ACTIVE POSITIONS</span>
       </div>
       <div class="holdings-controls">
-        <select id="holdingsSort" class="holdings-select" aria-label="Sort holdings">
-          <option value="default">Sort: Default</option>
-          <option value="weight">Sort: Weight</option>
-          <option value="today">Sort: Today %</option>
-          <option value="return">Sort: Return %</option>
-          <option value="pl">Sort: Unrealized P/L</option>
-        </select>
+        <div class="custom-select holdings-sort-wrap" id="holdingsSortSelect">
+          <input type="hidden" id="holdingsSort" value="default">
+          <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="custom-select-label">Sort: Default</span>
+            <svg class="custom-select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="custom-select-menu" role="listbox">
+            <div class="custom-select-list"></div>
+          </div>
+        </div>
         <div class="range-tabs" id="holdingsViewTabs" role="group" aria-label="Holdings view">
           <button class="range-btn active" type="button" data-view="cards">Cards</button>
           <button class="range-btn" type="button" data-view="table">Table</button>
@@ -1340,7 +1479,17 @@
         <div class="fx-box">
           <div class="fx-box-top">
             <span class="fx-box-label">FROM</span>
-            <select id="fxFromSelect" class="fx-select-custom"></select>
+            <div class="custom-select" id="fxFromWrap">
+              <input type="hidden" id="fxFromSelect" value="USD">
+              <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="custom-select-label">USD</span>
+                <svg class="custom-select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="custom-select-menu" role="listbox">
+                <input type="text" class="custom-select-search" placeholder="Search currency..." autocomplete="off">
+                <div class="custom-select-list"></div>
+              </div>
+            </div>
           </div>
           <input id="fxFromAmount" class="fx-input-custom" type="number" min="0" step="any" value="1" placeholder="1.00">
         </div>
@@ -1350,7 +1499,17 @@
         <div class="fx-box">
           <div class="fx-box-top">
             <span class="fx-box-label">TO</span>
-            <select id="fxToSelect" class="fx-select-custom"></select>
+            <div class="custom-select" id="fxToWrap">
+              <input type="hidden" id="fxToSelect" value="CNY">
+              <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="custom-select-label">CNY</span>
+                <svg class="custom-select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="custom-select-menu" role="listbox">
+                <input type="text" class="custom-select-search" placeholder="Search currency..." autocomplete="off">
+                <div class="custom-select-list"></div>
+              </div>
+            </div>
           </div>
           <input id="fxToAmount" class="fx-input-custom" type="number" min="0" step="any" value="" placeholder="0.00">
         </div>
@@ -1435,6 +1594,14 @@ var holdingsSortMode = localStorage.getItem("portfolio-holdings-sort") || "defau
 var holdingsViewMode = localStorage.getItem("portfolio-holdings-view") || "cards";
 
 var CURRENCY_LIST = ["USD","CNY","HKD","EUR","GBP","JPY","KRW","AUD","CAD","SGD","CHF","NZD","INR","THB","MYR","PHP","IDR","VND","BRL","MXN","RUB","TRY","ZAR","SAR","AED"];
+var CURRENCY_NAMES = {
+  USD:"US Dollar", CNY:"Chinese Yuan", HKD:"Hong Kong Dollar", EUR:"Euro", GBP:"British Pound",
+  JPY:"Japanese Yen", KRW:"Korean Won", AUD:"Australian Dollar", CAD:"Canadian Dollar", SGD:"Singapore Dollar",
+  CHF:"Swiss Franc", NZD:"New Zealand Dollar", INR:"Indian Rupee", THB:"Thai Baht", MYR:"Malaysian Ringgit",
+  PHP:"Philippine Peso", IDR:"Indonesian Rupiah", VND:"Vietnamese Dong", BRL:"Brazilian Real", MXN:"Mexican Peso",
+  RUB:"Russian Ruble", TRY:"Turkish Lira", ZAR:"South African Rand", SAR:"Saudi Riyal", AED:"UAE Dirham"
+};
+var customSelectControllers = {};
 
 var POPULAR_US_STOCKS = [
   {symbol:"AAPL",name:"Apple Inc."},{symbol:"MSFT",name:"Microsoft Corporation"},
@@ -1733,7 +1900,7 @@ function renderStockCard(sym, isHolding, totalMarketValue) {
         '<div class="metric"><span class="metric-label">Shares</span><span class="metric-value">' + maskVal(Number(sym.quantity || 0).toLocaleString()) + '</span></div>' +
         '<div class="metric"><span class="metric-label">Avg Cost</span><span class="metric-value">' + maskVal(csym + fmt(sym.cost, 3)) + '</span></div>' +
         plHtml + '</div>'
-    : '<div class="stock-divider"></div><div class="stock-metrics"><div class="metric" style="grid-column:1 / -1;"><button class="unfollow-btn" type="button" data-code="' + safeCode + '">&times; Remove from watchlist</button></div></div>';
+    : '<div class="watchlist-footer-row"><button class="unfollow-btn" type="button" data-code="' + safeCode + '">&times; Remove from watchlist</button></div>';
 
   return '<div class="stock-card">' +
     '<div class="stock-card-header">' +
@@ -1853,14 +2020,105 @@ function getRateBetween(from, to) {
   return null;
 }
 
+function closeAllCustomSelects(exceptWrap) {
+  Object.keys(customSelectControllers).forEach(function(id) {
+    var ctrl = customSelectControllers[id];
+    if (ctrl && ctrl.wrap !== exceptWrap) {
+      ctrl.wrap.classList.remove("open");
+      if (ctrl.trigger) ctrl.trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+function setupCustomSelect(wrapId, inputId, options, formatTrigger, onChange) {
+  var wrap = document.getElementById(wrapId);
+  var hidden = document.getElementById(inputId);
+  if (!wrap || !hidden) return;
+  var trigger = wrap.querySelector(".custom-select-trigger");
+  var labelEl = wrap.querySelector(".custom-select-label");
+  var searchEl = wrap.querySelector(".custom-select-search");
+  var listEl = wrap.querySelector(".custom-select-list");
+  if (!trigger || !labelEl || !listEl) return;
+
+  function renderOptions(query) {
+    var q = (query || "").trim().toLowerCase();
+    var filtered = options.filter(function(opt) {
+      if (!q) return true;
+      return opt.value.toLowerCase().indexOf(q) !== -1 ||
+        opt.label.toLowerCase().indexOf(q) !== -1 ||
+        (opt.sub && opt.sub.toLowerCase().indexOf(q) !== -1);
+    });
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="custom-select-empty">No matches</div>';
+      return;
+    }
+    var cur = hidden.value;
+    listEl.innerHTML = filtered.map(function(opt) {
+      var isSel = opt.value === cur;
+      return '<button type="button" class="custom-select-option' + (isSel ? ' selected' : '') + '" data-value="' + escapeHtml(opt.value) + '" role="option" aria-selected="' + (isSel ? 'true' : 'false') + '">' +
+        '<span class="custom-select-opt-main">' +
+          '<span class="custom-select-opt-code">' + escapeHtml(opt.label) + '</span>' +
+          (opt.sub ? '<span class="custom-select-opt-name">' + escapeHtml(opt.sub) + '</span>' : '') +
+        '</span>' +
+        (isSel ? '<span class="custom-select-check">&#10003;</span>' : '') +
+      '</button>';
+    }).join("");
+  }
+
+  function syncUI() {
+    var cur = hidden.value;
+    var found = options.find(function(o) { return o.value === cur; });
+    labelEl.textContent = formatTrigger ? formatTrigger(found || { value: cur, label: cur }) : (found ? found.label : cur);
+    renderOptions(searchEl ? searchEl.value : "");
+  }
+
+  trigger.addEventListener("click", function(e) {
+    e.stopPropagation();
+    var willOpen = !wrap.classList.contains("open");
+    closeAllCustomSelects(wrap);
+    wrap.classList.toggle("open", willOpen);
+    trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    if (willOpen) {
+      if (searchEl) { searchEl.value = ""; }
+      renderOptions("");
+      if (searchEl) setTimeout(function() { searchEl.focus(); }, 10);
+    }
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener("input", function() {
+      renderOptions(searchEl.value);
+    });
+    searchEl.addEventListener("click", function(e) { e.stopPropagation(); });
+  }
+
+  listEl.addEventListener("click", function(e) {
+    var btn = e.target.closest(".custom-select-option");
+    if (!btn) return;
+    var val = btn.getAttribute("data-value");
+    if (val != null && val !== hidden.value) {
+      hidden.value = val;
+      syncUI();
+      if (typeof onChange === "function") onChange(val);
+    }
+    wrap.classList.remove("open");
+    trigger.setAttribute("aria-expanded", "false");
+  });
+
+  customSelectControllers[inputId] = { wrap: wrap, trigger: trigger, sync: syncUI };
+  syncUI();
+}
+
 function initFXSelectors() {
-  var fromSel = document.getElementById("fxFromSelect");
-  var toSel = document.getElementById("fxToSelect");
-  if (!fromSel || !toSel || fromSel.options.length > 0) return;
-  fromSel.innerHTML = CURRENCY_LIST.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
-  toSel.innerHTML = CURRENCY_LIST.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
-  fromSel.value = "USD";
-  toSel.value = "CNY";
+  var currOpts = CURRENCY_LIST.map(function(c) {
+    return { value: c, label: c, sub: CURRENCY_NAMES[c] || "" };
+  });
+  if (!customSelectControllers.fxFromSelect) {
+    setupCustomSelect("fxFromWrap", "fxFromSelect", currOpts, function(o) { return o.label; }, function() { refreshFXData(false); });
+  }
+  if (!customSelectControllers.fxToSelect) {
+    setupCustomSelect("fxToWrap", "fxToSelect", currOpts, function(o) { return o.label; }, function() { refreshFXData(false); });
+  }
 }
 
 async function refreshFXData(force) {
@@ -2033,8 +2291,56 @@ function fetchQuoteEndpoint(url) {
     .finally(function() { clearTimeout(timer); });
 }
 
+function toTencentSymbol(symbol) {
+  var clean = (symbol || "").trim().toUpperCase();
+  if (!clean) return "";
+  if (clean.endsWith(".HK")) {
+    var hkCode = clean.slice(0, -3).replace(/\D/g, "").padStart(5, "0");
+    return "hk" + hkCode;
+  }
+  if (clean.endsWith(".SS")) return "sh" + clean.slice(0, -3);
+  if (clean.endsWith(".SZ")) return "sz" + clean.slice(0, -3);
+  return "us" + clean;
+}
+
+function fetchTencentQuote(symbol) {
+  var tSym = toTencentSymbol(symbol);
+  if (!tSym) return Promise.resolve(null);
+  var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timer = setTimeout(function() { if (controller) controller.abort(); }, 4500);
+  return fetch("https://qt.gtimg.cn/q=" + encodeURIComponent(tSym) + "&_=" + Date.now(), {
+    cache: "no-store",
+    signal: controller ? controller.signal : undefined
+  })
+    .then(function(res) { return res.ok ? res.text() : ""; })
+    .then(function(text) {
+      var m = text && text.match(/="([^"]+)"/);
+      if (!m) return null;
+      var f = m[1].split("~");
+      var price = Number(f[3]);
+      var prev = Number(f[4]);
+      if (!isFinite(price) || price <= 0) return null;
+      var chg = isFinite(Number(f[31])) ? Number(f[31]) : (isFinite(prev) && prev > 0 ? price - prev : 0);
+      var pct = isFinite(Number(f[32])) ? Number(f[32]) : (isFinite(prev) && prev > 0 ? (chg / prev) * 100 : 0);
+      var enName = (f[46] || "").trim();
+      return {
+        price: price,
+        previousClose: isFinite(prev) && prev > 0 ? prev : null,
+        change: chg,
+        changePct: pct,
+        changeAvailable: isFinite(prev) && prev > 0,
+        englishName: enName || null,
+        source: "Tencent"
+      };
+    })
+    .catch(function() { return null; })
+    .finally(function() { clearTimeout(timer); });
+}
+
 async function fetchLiveStockQuote(symbol) {
   if (!symbol) return null;
+  var tQuote = await fetchTencentQuote(symbol);
+  if (tQuote) return tQuote;
   var cleanSym = symbol.trim().toUpperCase();
   var targetUrl = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(cleanSym) + "?interval=1d&range=5d";
   var backupTargetUrl = "https://query2.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(cleanSym) + "?interval=1d&range=5d";
@@ -2838,16 +3144,26 @@ async function ensureWatchlistQuotes(force) {
   watchlistQuotesInFlight = Promise.all(missing.map(function(item) {
     return getLiveQuote(historySymbol(item)).then(function(q) { return { item: item, quote: q }; });
   })).then(function(results) {
+    var listUpdated = false;
+    var currentList = getUserWatchlist();
     results.forEach(function(result) {
       if (result.quote) {
         var quote = normalizeQuote(result.quote);
         priceCache[result.item.code] = quote;
         cacheWatchlistQuote(result.item.code, quote);
         delete watchlistQuoteStatus[result.item.code];
+        if (result.quote.englishName) {
+          var targetItem = currentList.find(function(x) { return x.code === result.item.code; });
+          if (targetItem && targetItem.name === targetItem.code) {
+            targetItem.name = result.quote.englishName;
+            listUpdated = true;
+          }
+        }
       } else {
         watchlistQuoteStatus[result.item.code] = '[UNAVAILABLE]';
       }
     });
+    if (listUpdated) saveUserWatchlist(currentList);
     renderWatchlistSection();
     rerenderHoldings();
     return results;
@@ -3049,14 +3365,22 @@ if (privBtn) {
     if (lastTrendData) renderProfitTrend(lastTrendData.holdings, lastTrendData.results);
   };
 }
-var sortSel = document.getElementById("holdingsSort");
-if (sortSel) {
-  sortSel.onchange = function() {
-    holdingsSortMode = sortSel.value || "default";
-    localStorage.setItem("portfolio-holdings-sort", holdingsSortMode);
-    rerenderHoldings();
-  };
-}
+var sortOptions = [
+  { value: "default", label: "Sort: Default" },
+  { value: "weight", label: "Sort: Weight" },
+  { value: "today", label: "Sort: Today %" },
+  { value: "return", label: "Sort: Return %" },
+  { value: "pl", label: "Sort: Unrealized P/L" }
+];
+setupCustomSelect("holdingsSortSelect", "holdingsSort", sortOptions, function(o) { return o.label; }, function(val) {
+  holdingsSortMode = val || "default";
+  localStorage.setItem("portfolio-holdings-sort", holdingsSortMode);
+  rerenderHoldings();
+});
+document.addEventListener("click", function() { closeAllCustomSelects(null); });
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeAllCustomSelects(null);
+});
 var viewTabs = document.getElementById("holdingsViewTabs");
 if (viewTabs) {
   viewTabs.addEventListener("click", function(e) {
@@ -3076,8 +3400,8 @@ setupProfitRangeTabs();
 
 var fa = document.getElementById("fxFromAmount"); if (fa) fa.oninput = function() { syncConversion("from"); };
 var ta = document.getElementById("fxToAmount"); if (ta) ta.oninput = function() { syncConversion("to"); };
-var fsel = document.getElementById("fxFromSelect"); if (fsel) fsel.onchange = function() { refreshFXData(false); };
-var tsel = document.getElementById("fxToSelect"); if (tsel) tsel.onchange = function() { refreshFXData(false); };
+var fsel = document.getElementById("fxFromSelect");
+var tsel = document.getElementById("fxToSelect");
 var fxSnapshotRefresh = document.getElementById("fxSnapshotRefresh");
 if (fxSnapshotRefresh) fxSnapshotRefresh.onclick = function() { refreshFXData(true); };
 var swapBtn = document.getElementById("fxSwapBtn");
@@ -3086,6 +3410,8 @@ if (swapBtn) {
     var t = fsel.value;
     fsel.value = tsel.value;
     tsel.value = t;
+    if (customSelectControllers.fxFromSelect) customSelectControllers.fxFromSelect.sync();
+    if (customSelectControllers.fxToSelect) customSelectControllers.fxToSelect.sync();
     refreshFXData(false);
   };
 }
