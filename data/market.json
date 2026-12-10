@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-10T16:48:49.334Z",
+  "updatedAt": "2026-12-10T18:13:17.292Z",
   "quotes": {
     "VTI": {
-      "price": 350.61,
+      "price": 349.18,
       "previousClose": 357.97,
-      "change": -7.360000000000014,
-      "changePct": -2.06,
+      "change": -8.79000000000002,
+      "changePct": -2.46,
       "changeAvailable": true,
       "source": "Nasdaq"
     },
@@ -26,18 +26,18 @@
       "source": "Nasdaq"
     },
     "QQQM": {
-      "price": 263.41,
+      "price": 261.94,
       "previousClose": 269.17,
-      "change": -5.759999999999991,
-      "changePct": -2.14,
+      "change": -7.230000000000018,
+      "changePct": -2.69,
       "changeAvailable": true,
       "source": "Nasdaq"
     },
     "DRAM": {
-      "price": 40.62,
+      "price": 40.26,
       "previousClose": 42.08,
-      "change": -1.4600000000000009,
-      "changePct": -3.47,
+      "change": -1.8200000000000003,
+      "changePct": -4.33,
       "changeAvailable": true,
       "source": "Nasdaq"
     },
@@ -50,34 +50,34 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 126.8028,
+      "price": 126,
       "previousClose": 132.82,
-      "change": -6.017199999999988,
-      "changePct": -4.53,
+      "change": -6.819999999999993,
+      "changePct": -5.13,
       "changeAvailable": true,
       "source": "Nasdaq"
     },
     "AAPL": {
-      "price": 344.72,
-      "previousClose": 352.27000000000004,
-      "change": -7.550000000000011,
-      "changePct": -2.14,
+      "price": 342.89,
+      "previousClose": 352.27,
+      "change": -9.379999999999995,
+      "changePct": -2.66,
       "changeAvailable": true,
       "source": "Nasdaq"
     },
     "MSFT": {
-      "price": 449.415,
-      "previousClose": 457.89000000000004,
-      "change": -8.475000000000023,
-      "changePct": -1.85,
+      "price": 444.1619,
+      "previousClose": 457.89,
+      "change": -13.728099999999984,
+      "changePct": -3,
       "changeAvailable": true,
       "source": "Nasdaq"
     },
     "ORCL": {
-      "price": 98.6879,
-      "previousClose": 99.35,
-      "change": -0.6620999999999952,
-      "changePct": -0.67,
+      "price": 97.06,
+      "previousClose": 99.35000000000001,
+      "change": -2.2900000000000063,
+      "changePct": -2.3,
       "changeAvailable": true,
       "source": "Nasdaq"
     }
