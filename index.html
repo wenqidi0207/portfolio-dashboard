@@ -1098,6 +1098,8 @@
 
     /* Exchange Section */
     .fx-converter-card {
+      position: relative;
+      z-index: 20;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -1192,7 +1194,7 @@
       cursor: pointer;
       font-size: 16px;
       box-shadow: var(--shadow-card);
-      transition: all .22s var(--ease-smooth);
+      transition: transform .28s var(--ease-smooth), border-color .2s, color .2s;
       margin: 0 auto;
     }
     .fx-swap-btn:hover {
@@ -1202,6 +1204,8 @@
     }
 
     .fx-market-board {
+      position: relative;
+      z-index: 1;
       margin-bottom: 36px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -1286,7 +1290,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .summary-card, .profit-trend-frame, .stock-card, .fx-converter-card, .fx-market-board {
-      animation: cardFadeIn .32s var(--ease-smooth) both;
+      animation: cardFadeIn .32s var(--ease-smooth) backwards;
     }
     .fx-market-footer {
       display: flex;
@@ -1424,10 +1428,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      .status-dot, .market-pill-dot,
+      .summary-card, .profit-trend-frame, .stock-card, .fx-converter-card, .fx-market-board {
+        animation: none !important;
       }
     }
   </style>
