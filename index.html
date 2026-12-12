@@ -766,10 +766,125 @@
     .allocation-item strong { color: var(--text); font-weight: 600; }
     .allocation-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 
-    /* Holdings & Watchlist Cards */
+    /* Holdings Stacked Cards & Watchlist Grid */
+    .holdings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .holdings-stack.holdings-table-mode { display: block; }
+    .holding-stack-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(190px, 1.55fr) 104px minmax(92px, .9fr) minmax(120px, 1.15fr) minmax(92px, .85fr) minmax(115px, 1fr) minmax(125px, 1fr);
+      gap: 16px;
+      align-items: center;
+      animation: cardFadeIn .32s var(--ease-smooth) backwards;
+      transition: border-color .2s, transform .2s var(--ease-smooth), box-shadow .2s var(--ease-smooth);
+    }
+    .holding-stack-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+    .hs-identity { min-width: 0; }
+    .hs-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hs-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .hs-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .hs-code {
+      font-family: var(--data-font);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+    .hs-spark-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .hs-spark-caption {
+      font-family: var(--data-font);
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: .04em;
+    }
+    .hs-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .hs-cell-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .hs-cell-val {
+      font-family: var(--data-font);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hs-cell-sub {
+      font-family: var(--data-font);
+      font-size: 11px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hs-cell-val.up, .hs-cell-sub.up { color: var(--up); }
+    .hs-cell-val.down, .hs-cell-sub.down { color: var(--down); }
+    .hs-weight-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--muted-surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .hs-weight-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+      border-radius: 999px;
+      transition: width .35s var(--ease-smooth);
+    }
+    .hs-price-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
     .holdings-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
       margin-bottom: 36px;
     }
@@ -836,26 +951,15 @@
     .holding-spark-line.down { stroke: var(--down); }
 
     .holdings-grid-narrow {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     }
     .stock-card {
-      container-type: inline-size;
-      grid-column: span 3;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow-card);
       transition: border-color .2s, transform .2s var(--ease-smooth), box-shadow .2s var(--ease-smooth), opacity .18s;
-    }
-    .stock-card.span-12 { grid-column: span 12; }
-    .stock-card.span-6 { grid-column: span 6; }
-    .stock-card.span-4 { grid-column: span 4; }
-    .stock-card.span-3 { grid-column: span 3; }
-    @container (min-width: 440px) {
-      .stock-metrics {
-        grid-template-columns: repeat(3, 1fr);
-      }
     }
     .stock-card:hover {
       border-color: var(--border-hover);
@@ -1392,10 +1496,29 @@
     .dino-leaderboard-empty { color: var(--text-dim); font-size: 11px; line-height: 1.5; }
 
     /* Responsive Breakpoints (descending order) */
-    @media (max-width: 1080px) {
-      .holdings-grid, .holdings-grid-narrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .holdings-grid .stock-card { grid-column: auto !important; }
-      .holdings-grid .stock-card:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+    @media (max-width: 1024px) {
+      .holding-stack-card {
+        grid-template-columns: minmax(0, 1fr) 96px max-content;
+        gap: 12px 14px;
+      }
+      .holding-stack-card .hs-identity { grid-column: 1; }
+      .holding-stack-card .hs-spark-wrap { grid-column: 2; }
+      .holding-stack-card .hs-price-cell { grid-column: 3; }
+      .holding-stack-card .hs-metrics-wrap {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        background: var(--card-subtle);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+      }
+    }
+    @media (min-width: 1025px) {
+      .holding-stack-card .hs-metrics-wrap {
+        display: contents;
+      }
     }
 
     @media (max-width: 980px) {
@@ -1428,7 +1551,16 @@
       .summary-card .value, .summary-card.hero .value { font-size: 21px; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
       .holdings-grid, .holdings-grid-narrow { grid-template-columns: 1fr; }
-      .holdings-grid .stock-card, .holdings-grid .stock-card:last-child:nth-child(odd) { grid-column: auto !important; }
+      .holding-stack-card {
+        grid-template-columns: minmax(0, 1fr) max-content;
+        padding: 16px;
+      }
+      .holding-stack-card .hs-spark-wrap { display: none; }
+      .holding-stack-card .hs-price-cell { grid-column: 2; }
+      .holding-stack-card .hs-metrics-wrap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 14px;
+      }
       .stock-card { padding: 16px; }
       .stock-card-header { gap: 10px; }
       .stock-price { font-size: 19px; }
@@ -1447,7 +1579,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .status-dot, .market-pill-dot,
-      .summary-card, .profit-trend-frame, .stock-card, .fx-converter-card, .fx-market-board {
+      .summary-card, .profit-trend-frame, .stock-card, .holding-stack-card, .fx-converter-card, .fx-market-board {
         animation: none !important;
       }
     }
@@ -1556,7 +1688,7 @@
       <div class="allocation-bar" id="allocationBar"></div>
       <div class="allocation-legend" id="allocationLegend"></div>
     </div>
-    <div class="holdings-grid" id="holdingsGrid"></div>
+    <div class="holdings-stack" id="holdingsGrid"></div>
 
     <div class="watchlist-header">
       <div class="watchlist-title-wrap">
@@ -2013,26 +2145,90 @@ function holdingSparkline(sym) {
     '</svg></div>';
 }
 
-function computeBalancedSpans(count, maxCols) {
-  maxCols = maxCols || 4;
-  if (count <= 0) return [];
-  if (count <= maxCols) {
-    var singleSpan = 12 / count;
-    return Array.from({ length: count }, function() { return singleSpan; });
-  }
-  var rows = Math.ceil(count / maxCols);
-  var base = Math.floor(count / rows);
-  var extra = count % rows;
-  var spans = [];
-  for (var r = 0; r < rows; r++) {
-    var colsInRow = r < extra ? base + 1 : base;
-    var span = 12 / colsInRow;
-    for (var c = 0; c < colsInRow; c++) spans.push(span);
-  }
-  return spans;
+function holdingSparkSvg(sym) {
+  var series = getHoldingSeries(sym);
+  var closes = series.map(function(p) { return Number(p.close); }).filter(function(v) { return isFinite(v); }).slice(-30);
+  if (closes.length < 2) return null;
+  var min = Math.min.apply(Math, closes), max = Math.max.apply(Math, closes);
+  var spread = max - min || Math.max(Math.abs(max) * 0.002, 0.0001);
+  var points = closes.map(function(v, i) {
+    var x = 2 + i * 84 / (closes.length - 1);
+    var y = 21 - (v - min) * 18 / spread;
+    return x.toFixed(1) + "," + y.toFixed(1);
+  }).join(" ");
+  var dir = closes[closes.length - 1] >= closes[0] ? "up" : "down";
+  return {
+    count: closes.length,
+    svg: '<svg class="holding-spark" viewBox="0 0 88 24" aria-hidden="true"><polyline class="holding-spark-line ' + dir + '" points="' + points + '" /></svg>'
+  };
 }
 
-function renderStockCard(sym, isHolding, totalMarketValue, spanClass) {
+function renderHoldingStackCard(sym, totalMarketValue) {
+  var d = normalizeQuote(priceCache[sym.code]);
+  var price = d && d.price != null && isFinite(Number(d.price)) ? Number(d.price) : null;
+  var changeAvailable = hasQuoteChange(d);
+  var chg = changeAvailable && d.change != null && isFinite(Number(d.change)) ? Number(d.change) : null;
+  var pct = changeAvailable && d.changePct != null && isFinite(Number(d.changePct)) ? Number(d.changePct) : null;
+  var isUp = pct != null && pct >= 0;
+  var market = String(sym.market || "US");
+  var nativeCurr = holdingCurrency(sym);
+  var csym = currencyPrefix(nativeCurr);
+  var dec = market === "CN" ? 3 : 2;
+  var safeName = escapeHtml(sym.name || sym.code);
+  var safeCode = escapeHtml(sym.code);
+  var safeMarket = escapeHtml(market);
+
+  var plv = price != null ? (price - sym.cost) * sym.quantity : null;
+  var plp = price != null && sym.cost > 0 ? ((price - sym.cost) / sym.cost) * 100 : null;
+  var mvNative = price != null ? price * sym.quantity : null;
+  var mvDisplay = mvNative != null ? convertAmount(mvNative, nativeCurr, displayCurrency) : 0;
+  var weightPct = mvNative != null && totalMarketValue > 0 ? (mvDisplay / totalMarketValue) * 100 : null;
+  var todayVal = chg != null ? chg * sym.quantity : null;
+  var spark = holdingSparkSvg(sym);
+
+  var priceHtml = price == null
+    ? '<div class="skeleton skeleton-price"></div>'
+    : '<div class="stock-price">' + csym + fmt(price, dec) + '</div>' +
+      (pct == null
+        ? '<div class="stock-change neutral">Daily --</div>'
+        : '<div class="stock-change ' + (isUp ? 'up' : 'down') + '">' + (isUp ? '+' : '') + fmt(chg) + ' (' + (isUp ? '+' : '') + fmt(pct) + '%)</div>');
+
+  return '<article class="holding-stack-card">' +
+    '<div class="hs-identity">' +
+      '<div class="hs-title-row"><div class="hs-name" title="' + safeName + '">' + safeName + '</div></div>' +
+      '<div class="hs-sub-row"><span class="hs-code">' + safeCode + '</span><span class="market-tag">' + safeMarket + '</span></div>' +
+    '</div>' +
+    '<div class="hs-spark-wrap">' +
+      (spark ? spark.svg + '<span class="hs-spark-caption">' + spark.count + 'D TREND</span>' : '<span class="hs-spark-caption">--</span>') +
+    '</div>' +
+    '<div class="hs-metrics-wrap">' +
+      '<div class="hs-cell">' +
+        '<span class="hs-cell-label">Shares / Cost</span>' +
+        '<span class="hs-cell-val">' + maskVal(Number(sym.quantity || 0).toLocaleString()) + '</span>' +
+        '<span class="hs-cell-sub">' + maskVal(csym + fmt(sym.cost, 3)) + '</span>' +
+      '</div>' +
+      '<div class="hs-cell">' +
+        '<span class="hs-cell-label">Mkt Value</span>' +
+        '<span class="hs-cell-val">' + (mvNative != null ? maskVal(csym + fmt(mvNative, 0)) : '--') + '</span>' +
+        '<span class="hs-cell-sub">' + (weightPct != null ? fmt(weightPct, 1) + '% weight' : '--') + '</span>' +
+        (weightPct != null ? '<div class="hs-weight-bar"><div class="hs-weight-fill" style="width:' + Math.min(100, Math.max(0, weightPct)).toFixed(1) + '%"></div></div>' : '') +
+      '</div>' +
+      '<div class="hs-cell">' +
+        '<span class="hs-cell-label">Today P/L</span>' +
+        '<span class="hs-cell-val ' + (todayVal != null ? pClass(todayVal) : '') + '">' + (todayVal != null ? maskVal(fmtMoney(todayVal, nativeCurr)) : '--') + '</span>' +
+        '<span class="hs-cell-sub">' + (pct != null ? (pct >= 0 ? '+' : '') + fmt(pct) + '%' : '--') + '</span>' +
+      '</div>' +
+      '<div class="hs-cell">' +
+        '<span class="hs-cell-label">Unrealized P/L</span>' +
+        '<span class="hs-cell-val ' + (plv != null ? pClass(plv) : '') + '">' + (plv != null ? maskVal(fmtMoney(plv, nativeCurr)) : '--') + '</span>' +
+        '<span class="hs-cell-sub ' + (plp != null ? pClass(plp) : '') + '">' + (plp != null ? (plp >= 0 ? '+' : '') + fmt(plp) + '%' : '--') + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="hs-price-cell">' + priceHtml + '</div>' +
+  '</article>';
+}
+
+function renderStockCard(sym, isHolding, totalMarketValue) {
   var d = normalizeQuote(priceCache[sym.code]);
   var price = d && d.price != null && isFinite(Number(d.price)) ? Number(d.price) : null;
   var changeAvailable = hasQuoteChange(d);
@@ -2080,7 +2276,7 @@ function renderStockCard(sym, isHolding, totalMarketValue, spanClass) {
         plHtml + '</div>'
     : '<div class="watchlist-footer-row"><button class="unfollow-btn" type="button" data-code="' + safeCode + '">&times; Remove from watchlist</button></div>';
 
-  return '<div class="stock-card' + (spanClass ? ' ' + spanClass : '') + '">' +
+  return '<div class="stock-card">' +
     '<div class="stock-card-header">' +
       '<div><div class="stock-name">' + safeName + '</div><div class="stock-code">' + safeCode + '</div></div>' +
       '<div class="stock-price-wrap">' +
@@ -3286,12 +3482,11 @@ function rerenderHoldings() {
   var totalMV = computeTotalMarketValue(holdings);
   renderAllocationBar(holdings, totalMV);
   var sorted = getSortedHoldings(holdings, totalMV);
-  var spans = computeBalancedSpans(sorted.length, 4);
   if (grid) {
     grid.classList.toggle("holdings-table-mode", holdingsViewMode === "table");
     grid.innerHTML = holdingsViewMode === "table"
       ? renderHoldingsTable(sorted, totalMV)
-      : sorted.map(function(item, idx) { return renderStockCard(item, true, totalMV, "span-" + spans[idx]); }).join("");
+      : sorted.map(function(item) { return renderHoldingStackCard(item, totalMV); }).join("");
   }
   renderSummary(holdings);
 }
@@ -3374,10 +3569,9 @@ function renderWatchlistSection() {
     grid.innerHTML = '<div style="color:var(--text-dim);font-size:12px;padding:8px 2px;">No stocks in watchlist. Add a US ticker above.</div>';
     return;
   }
-  var spans = computeBalancedSpans(list.length, 4);
   grid.innerHTML = list.map(function(s, idx) {
-    var card = renderStockCard(s, false, 0, "span-" + spans[idx]);
-    return card.replace('class="stock-card', 'draggable="true" data-idx="' + idx + '" class="stock-card');
+    var card = renderStockCard(s, false, 0);
+    return card.replace('class="stock-card"', 'class="stock-card" draggable="true" data-idx="' + idx + '"');
   }).join("");
 
   list.forEach(function(s) {
