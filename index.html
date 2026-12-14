@@ -3811,7 +3811,7 @@ async function fetchSnapshot(forceFX) {
       var banner2 = document.getElementById("errorBanner");
       if (banner2) {
         banner2.style.display = "block";
-        banner2.textContent = "Market data snapshot loading or waiting for GitHub Actions workflow to run.";
+        banner2.textContent = "Market data snapshot loading or waiting for the server update to run.";
       }
     }
     restoreWatchlistQuoteCache();
@@ -3826,7 +3826,8 @@ async function fetchSnapshot(forceFX) {
       if (needsLiveHoldings) refreshHoldingQuotes(holdings);
       refreshProfitTrend(holdings);
       await refreshFXData(Boolean(forceFX));
-      ensureWatchlistQuotes(true);
+      var snapshotFresh = typeof snapshotDate !== "undefined" && snapshotDate && isFinite(snapshotDate.getTime()) && (Date.now() - snapshotDate.getTime() < 20 * 60 * 1000);
+      ensureWatchlistQuotes(!snapshotFresh);
     } catch (e) {
       console.error("Render error:", e);
     }

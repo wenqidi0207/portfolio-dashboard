@@ -1,9 +1,45 @@
 const fs = require('fs');
 const http = require('http');
 const https = require('https');
+const path = require('path');
+
+function firstExisting(candidates) {
+  for (const candidate of candidates) {
+    if (candidate && fs.existsSync(candidate)) return candidate;
+  }
+  return candidates[0];
+}
+
+// Deployment layout on lxi.be: this script lives in ~/portfolio-update/,
+// the site in ~/public_html/, and the Finnhub key in ~/.finnhub-api-key
+// (outside the web root, never in index.html or portfolio.json).
+const portfolioFile = process.env.PORTFOLIO_FILE || firstExisting([
+  path.join(__dirname, '..', 'public_html', 'portfolio.json'),
+  path.join(__dirname, 'portfolio.json'),
+  'portfolio.json'
+]);
+const marketFile = process.env.MARKET_FILE || (fs.existsSync(path.join(__dirname, '..', 'public_html'))
+  ? path.join(__dirname, '..', 'public_html', 'data', 'market.json')
+  : path.join(__dirname, 'data', 'market.json'));
+
+function finnhubApiKey() {
+  if (process.env.FINNHUB_API_KEY) return process.env.FINNHUB_API_KEY.trim();
+  const candidates = [
+    process.env.FINNHUB_KEY_FILE,
+    path.join(__dirname, '..', '.finnhub-api-key'),
+    path.join(__dirname, '.finnhub-api-key')
+  ];
+  for (const candidate of candidates) {
+    if (candidate && fs.existsSync(candidate)) {
+      const key = fs.readFileSync(candidate, 'utf8').trim();
+      if (key) return key;
+    }
+  }
+  return '';
+}
 
 function readPortfolio() {
-  const raw = fs.readFileSync('portfolio.json', 'utf8').replace(/^\uFEFF/, '');
+  const raw = fs.readFileSync(portfolioFile, 'utf8').replace(/^\uFEFF/, '');
   let clean = '';
   let inString = false;
   let escaped = false;
@@ -54,7 +90,7 @@ function get(url, headers, redirectsLeft = 3) {
         resolve(body);
       });
     });
-    request.setTimeout(15000, () => request.destroy(new Error('timeout')));
+    request.setTimeout(8000, () => request.destroy(new Error('timeout')));
     request.on('error', reject);
   });
 }
@@ -233,6 +269,72 @@ async function sinaQuotes(cnItems) {
   return quotes;
 }
 
+function tencentSymbol(item) {
+  const code = String(item.code || '').trim().toUpperCase();
+  if (item.market === 'HK') return `hk${code.replace(/\D/g, '').padStart(5, '0')}`;
+  if (item.market === 'CN') return `${code.startsWith('6') ? 'sh' : 'sz'}${code}`;
+  return `us${code}`;
+}
+
+async function tencentQuote(item) {
+  const tSym = tencentSymbol(item);
+  const headers = { 'User-Agent': 'Mozilla/5.0' };
+  const body = await get(`https://qt.gtimg.cn/q=${encodeURIComponent(tSym)}`, headers);
+  const match = body.match(/="([^"]+)"/);
+  if (!match) throw new Error(`empty Tencent quote ${item.code}`);
+  const f = match[1].split('~');
+  const price = Number(f[3]);
+  const previous = Number(f[4]);
+  if (!Number.isFinite(price) || price <= 0) throw new Error(`invalid Tencent quote ${item.code}`);
+  const changeAvailable = Number.isFinite(previous) && previous > 0;
+  const change = Number.isFinite(Number(f[31])) ? Number(f[31]) : (changeAvailable ? price - previous : null);
+  const changePct = Number.isFinite(Number(f[32])) ? Number(f[32]) : (changeAvailable && change != null ? (change / previous) * 100 : null);
+  let history = [];
+  if (item.market === 'US') {
+    try {
+      const kBody = await get(`https://web.ifzq.gtimg.cn/appstock/app/usfqkline/get?param=${encodeURIComponent(tSym)},day,,,60,qfq`, headers);
+      const parsed = JSON.parse(kBody);
+      const rows = parsed?.data?.[tSym]?.qfqday || parsed?.data?.[tSym]?.day || [];
+      history = rows.map(r => ({ date: r[0], close: Number(r[2]) }))
+        .filter(p => p.date && Number.isFinite(p.close))
+        .slice(-60);
+    } catch (error) {
+      console.warn(`${item.code}: Tencent history unavailable (${error.message})`);
+    }
+  }
+  return {
+    price,
+    previousClose: changeAvailable ? previous : null,
+    change,
+    changePct,
+    changeAvailable,
+    source: 'Tencent',
+    history
+  };
+}
+
+async function finnhubQuote(symbol, apiKey) {
+  const body = await get(
+    `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}`,
+    { 'X-Finnhub-Token': apiKey }
+  );
+  const payload = JSON.parse(body);
+  const price = Number(payload.c);
+  const previous = Number(payload.pc);
+  if (!(Number.isFinite(price) && price > 0)) throw new Error('no current price');
+  const change = Number.isFinite(Number(payload.d)) ? Number(payload.d) : (previous > 0 ? price - previous : 0);
+  const changePct = Number.isFinite(Number(payload.dp)) ? Number(payload.dp) : (previous > 0 ? (change / previous) * 100 : 0);
+  return {
+    price,
+    previousClose: Number.isFinite(previous) && previous > 0 ? previous : null,
+    change,
+    changePct,
+    changeAvailable: Number.isFinite(previous) && previous > 0,
+    source: 'Finnhub',
+    quoteTime: Number(payload.t) > 0 ? new Date(Number(payload.t) * 1000).toISOString() : null
+  };
+}
+
 async function main() {
   const quotes = {};
   const cnItems = items.filter(item => item.market === 'CN');
@@ -246,13 +348,33 @@ async function main() {
       catch (error) { errors.push(`Nasdaq: ${error.message}`); }
     }
     try { return [item.code, await yahooQuote(yahooSymbol(item), marketTimeZone(item.market))]; }
+    catch (error) { errors.push(`Yahoo: ${error.message}`); }
+    try { return [item.code, await tencentQuote(item)]; }
     catch (error) {
-      errors.push(`Yahoo: ${error.message}`);
+      errors.push(`Tencent: ${error.message}`);
       console.warn(`${item.code}: ${errors.join('; ')}`);
       return [item.code, null];
     }
   }));
   remainingResults.forEach(([code, quote]) => { if (quote) quotes[code] = quote; });
+  // Finnhub is the authoritative live quote for US symbols when a key is
+  // configured; Nasdaq/Yahoo/Tencent above still supply history and act as
+  // fallback if Finnhub fails for a symbol.
+  const apiKey = finnhubApiKey();
+  if (apiKey) {
+    const usItems = items.filter(item => item.market === 'US');
+    const finnhubResults = await Promise.all(usItems.map(async item => {
+      try { return [item.code, await finnhubQuote(item.code, apiKey)]; }
+      catch (error) { console.warn(`${item.code}: Finnhub: ${error.message}`); return [item.code, null]; }
+    }));
+    finnhubResults.forEach(([code, quote]) => {
+      if (!quote) return;
+      const history = quotes[code] && Array.isArray(quotes[code].history) ? quotes[code].history : [];
+      quotes[code] = Object.assign({}, quote, { history });
+    });
+  } else {
+    console.warn('FINNHUB_API_KEY not configured; using Nasdaq/Yahoo/Tencent quotes only');
+  }
   const fx = {};
   const fxHistory = {};
   const fxPairs = portfolio.fx_pairs || [];
@@ -291,7 +413,7 @@ async function main() {
   if (!Object.keys(quotes).length && !Object.keys(fx).length) throw new Error('No market data returned');
   if (!Object.keys(quotes).length && items.length) throw new Error('No stock quotes returned; refusing to overwrite snapshot');
   let previousSnapshot = {};
-  try { previousSnapshot = JSON.parse(fs.readFileSync('data/market.json', 'utf8')); } catch (error) {}
+  try { previousSnapshot = JSON.parse(fs.readFileSync(marketFile, 'utf8')); } catch (error) {}
   const previousQuotes = previousSnapshot.quotes || {};
   const previousHistory = previousSnapshot.history || {};
   const previousFx = previousSnapshot.fx || {};
@@ -308,8 +430,8 @@ async function main() {
   const mergedHistory = Object.assign({}, previousHistory, newHistory);
   const mergedFx = Object.assign({}, previousFx, fx);
   const mergedFxHistory = Object.assign({}, previousFxHistory, fxHistory);
-  fs.mkdirSync('data', { recursive: true });
-  fs.writeFileSync('data/market.json', `${JSON.stringify({ updatedAt: new Date().toISOString(), quotes: mergedQuotes, history: mergedHistory, fx: mergedFx, fxHistory: mergedFxHistory }, null, 2)}\n`);
+  fs.mkdirSync(path.dirname(marketFile), { recursive: true });
+  fs.writeFileSync(marketFile, `${JSON.stringify({ updatedAt: new Date().toISOString(), quotes: mergedQuotes, history: mergedHistory, fx: mergedFx, fxHistory: mergedFxHistory }, null, 2)}\n`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
