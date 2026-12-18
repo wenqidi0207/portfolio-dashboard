@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-18T18:19:00.754Z",
+  "updatedAt": "2026-12-18T18:43:56.452Z",
   "quotes": {
     "VTI": {
-      "price": 359.25,
+      "price": 359.36,
       "previousClose": 354.71,
-      "change": 4.54,
-      "changePct": 1.2799,
+      "change": 4.65,
+      "changePct": 1.3109,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:31.000Z"
+      "quoteTime": "2026-12-18T18:43:36.000Z"
     },
     "VXUS": {
       "price": 85.985,
@@ -19,31 +19,31 @@
       "source": "Nasdaq"
     },
     "SGOV": {
-      "price": 100.3,
+      "price": 100.2998,
       "previousClose": 100.58,
-      "change": -0.28,
-      "changePct": -0.2784,
+      "change": -0.2802,
+      "changePct": -0.2786,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:32.000Z"
+      "quoteTime": "2026-12-18T18:43:35.000Z"
     },
     "QQQM": {
-      "price": 278.17,
+      "price": 278.3,
       "previousClose": 274.84,
-      "change": 3.33,
-      "changePct": 1.2116,
+      "change": 3.46,
+      "changePct": 1.2589,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:31.000Z"
+      "quoteTime": "2026-12-18T18:43:28.000Z"
     },
     "DRAM": {
-      "price": 41.91,
+      "price": 42.04,
       "previousClose": 44.4,
-      "change": -2.49,
-      "changePct": -5.6081,
+      "change": -2.36,
+      "changePct": -5.3153,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:28.000Z"
+      "quoteTime": "2026-12-18T18:43:34.000Z"
     },
     "TQQQ": {
       "price": 81.98,
@@ -54,49 +54,49 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 139.26,
+      "price": 139.1,
       "previousClose": 137.77,
-      "change": 1.49,
-      "changePct": 1.0815,
+      "change": 1.33,
+      "changePct": 0.9654,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:32.000Z"
+      "quoteTime": "2026-12-18T18:43:37.000Z"
     },
     "AAPL": {
-      "price": 337.48,
+      "price": 337.9,
       "previousClose": 328.73,
-      "change": 8.75,
-      "changePct": 2.6618,
+      "change": 9.17,
+      "changePct": 2.7895,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:32.000Z"
+      "quoteTime": "2026-12-18T18:43:37.000Z"
     },
     "MSFT": {
-      "price": 448.01,
+      "price": 448.72,
       "previousClose": 439.2,
-      "change": 8.81,
-      "changePct": 2.0059,
+      "change": 9.52,
+      "changePct": 2.1676,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:32.000Z"
+      "quoteTime": "2026-12-18T18:43:37.000Z"
     },
     "ORCL": {
-      "price": 119.93,
+      "price": 119.8,
       "previousClose": 120.01,
-      "change": -0.08,
-      "changePct": -0.0667,
+      "change": -0.21,
+      "changePct": -0.175,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:32.000Z"
+      "quoteTime": "2026-12-18T18:43:36.000Z"
     },
     "KO": {
-      "price": 93.5,
+      "price": 93.4,
       "previousClose": 92.79,
-      "change": 0.71,
-      "changePct": 0.7652,
+      "change": 0.61,
+      "changePct": 0.6574,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T18:18:31.000Z"
+      "quoteTime": "2026-12-18T18:43:34.000Z"
     }
   },
   "history": {
@@ -339,7 +339,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 359.2200012207031
+        "close": 359.2850036621094
       }
     ],
     "VXUS": [
@@ -1065,7 +1065,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 278.07000732421875
+        "close": 278.2049865722656
       }
     ],
     "DRAM": [
@@ -1307,7 +1307,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 41.850101470947266
+        "close": 42.01499938964844
       }
     ],
     "TQQQ": [
@@ -1791,7 +1791,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 139.22000122070312
+        "close": 138.9232940673828
       }
     ],
     "AAPL": [
@@ -2033,7 +2033,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 337.5400085449219
+        "close": 337.80999755859375
       }
     ],
     "MSFT": [
@@ -2275,7 +2275,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 447.92999267578125
+        "close": 449.0199890136719
       }
     ],
     "ORCL": [
@@ -2517,7 +2517,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 119.86000061035156
+        "close": 119.7300033569336
       }
     ],
     "KO": [
@@ -2759,7 +2759,7 @@
       },
       {
         "date": "2026-12-18",
-        "close": 93.48500061035156
+        "close": 93.375
       }
     ]
   },
