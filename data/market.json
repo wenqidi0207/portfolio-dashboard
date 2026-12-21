@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-18T23:28:17.069Z",
+  "updatedAt": "2026-12-21T21:48:32.034Z",
   "quotes": {
     "VTI": {
-      "price": 359.8,
-      "previousClose": 354.71,
-      "change": 5.09,
-      "changePct": 1.435,
+      "price": 361.91,
+      "previousClose": 359.8,
+      "change": 2.11,
+      "changePct": 0.5864,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "VXUS": {
       "price": 85.985,
@@ -19,31 +19,31 @@
       "source": "Nasdaq"
     },
     "SGOV": {
-      "price": 100.29,
-      "previousClose": 100.58,
-      "change": -0.29,
-      "changePct": -0.2883,
+      "price": 100.3,
+      "previousClose": 100.29,
+      "change": 0.01,
+      "changePct": 0.01,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "QQQM": {
-      "price": 279.05,
-      "previousClose": 274.84,
-      "change": 4.21,
-      "changePct": 1.5318,
+      "price": 279.21,
+      "previousClose": 279.05,
+      "change": 0.16,
+      "changePct": 0.0573,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "DRAM": {
-      "price": 41.96,
-      "previousClose": 44.4,
-      "change": -2.44,
-      "changePct": -5.4955,
+      "price": 42.06,
+      "previousClose": 41.96,
+      "change": 0.1,
+      "changePct": 0.2383,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "TQQQ": {
       "price": 81.98,
@@ -54,57 +54,53 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 141.22,
-      "previousClose": 137.77,
-      "change": 3.45,
-      "changePct": 2.5042,
+      "price": 141.44,
+      "previousClose": 141.22,
+      "change": 0.22,
+      "changePct": 0.1558,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "AAPL": {
-      "price": 337.76,
-      "previousClose": 328.73,
-      "change": 9.03,
-      "changePct": 2.7469,
+      "price": 342.01,
+      "previousClose": 337.76,
+      "change": 4.25,
+      "changePct": 1.2583,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "MSFT": {
-      "price": 452.15,
-      "previousClose": 439.2,
-      "change": 12.95,
-      "changePct": 2.9485,
+      "price": 458.76,
+      "previousClose": 452.15,
+      "change": 6.61,
+      "changePct": 1.4619,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "ORCL": {
-      "price": 120.46,
-      "previousClose": 120.01,
-      "change": 0.45,
-      "changePct": 0.375,
+      "price": 120.98,
+      "previousClose": 120.46,
+      "change": 0.52,
+      "changePct": 0.4317,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     },
     "KO": {
-      "price": 93.38,
-      "previousClose": 92.79,
-      "change": 0.59,
-      "changePct": 0.6358,
+      "price": 92.78,
+      "previousClose": 93.38,
+      "change": -0.6,
+      "changePct": -0.6425,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-18T21:00:00.000Z"
+      "quoteTime": "2026-12-21T21:00:00.000Z"
     }
   },
   "history": {
     "VTI": [
-      {
-        "date": "2026-09-25",
-        "close": 379.7699890136719
-      },
       {
         "date": "2026-09-28",
         "close": 375.8399963378906
@@ -340,6 +336,10 @@
       {
         "date": "2026-12-18",
         "close": 359.79998779296875
+      },
+      {
+        "date": "2026-12-21",
+        "close": 361.9100036621094
       }
     ],
     "VXUS": [
@@ -586,10 +586,6 @@
     ],
     "SGOV": [
       {
-        "date": "2026-09-25",
-        "close": 100.66000366210938
-      },
-      {
         "date": "2026-09-28",
         "close": 100.66999816894531
       },
@@ -824,13 +820,13 @@
       {
         "date": "2026-12-18",
         "close": 100.29000091552734
+      },
+      {
+        "date": "2026-12-21",
+        "close": 100.30000305175781
       }
     ],
     "QQQM": [
-      {
-        "date": "2026-09-25",
-        "close": 306.5400085449219
-      },
       {
         "date": "2026-09-28",
         "close": 303.2900085449219
@@ -1066,13 +1062,13 @@
       {
         "date": "2026-12-18",
         "close": 279.04998779296875
+      },
+      {
+        "date": "2026-12-21",
+        "close": 279.2099914550781
       }
     ],
     "DRAM": [
-      {
-        "date": "2026-09-25",
-        "close": 61.90999984741211
-      },
       {
         "date": "2026-09-28",
         "close": 59.70000076293945
@@ -1308,6 +1304,10 @@
       {
         "date": "2026-12-18",
         "close": 41.959999084472656
+      },
+      {
+        "date": "2026-12-21",
+        "close": 42.060001373291016
       }
     ],
     "TQQQ": [
@@ -1554,10 +1554,6 @@
     ],
     "NVDA": [
       {
-        "date": "2026-09-25",
-        "close": 225.07000732421875
-      },
-      {
         "date": "2026-09-28",
         "close": 228.86000061035156
       },
@@ -1792,13 +1788,13 @@
       {
         "date": "2026-12-18",
         "close": 141.22000122070312
+      },
+      {
+        "date": "2026-12-21",
+        "close": 141.44000244140625
       }
     ],
     "AAPL": [
-      {
-        "date": "2026-09-25",
-        "close": 341.07000732421875
-      },
       {
         "date": "2026-09-28",
         "close": 338.3999938964844
@@ -2034,13 +2030,13 @@
       {
         "date": "2026-12-18",
         "close": 337.760009765625
+      },
+      {
+        "date": "2026-12-21",
+        "close": 342.010009765625
       }
     ],
     "MSFT": [
-      {
-        "date": "2026-09-25",
-        "close": 516.1699829101562
-      },
       {
         "date": "2026-09-28",
         "close": 509.2200012207031
@@ -2276,13 +2272,13 @@
       {
         "date": "2026-12-18",
         "close": 452.1499938964844
+      },
+      {
+        "date": "2026-12-21",
+        "close": 458.760009765625
       }
     ],
     "ORCL": [
-      {
-        "date": "2026-09-25",
-        "close": 137.10000610351562
-      },
       {
         "date": "2026-09-28",
         "close": 132.60000610351562
@@ -2518,13 +2514,13 @@
       {
         "date": "2026-12-18",
         "close": 120.45999908447266
+      },
+      {
+        "date": "2026-12-21",
+        "close": 120.9800033569336
       }
     ],
     "KO": [
-      {
-        "date": "2026-09-25",
-        "close": 87.80999755859375
-      },
       {
         "date": "2026-09-28",
         "close": 87.18000030517578
@@ -2760,37 +2756,37 @@
       {
         "date": "2026-12-18",
         "close": 93.37999725341797
+      },
+      {
+        "date": "2026-12-21",
+        "close": 92.77999877929688
       }
     ]
   },
   "fx": {
     "USDCNY": {
-      "rate": 6.7038,
-      "changePct": 0.47812467213238,
+      "rate": 6.7042,
+      "changePct": 0.5655141378534474,
       "source": "ECB reference rates"
     },
     "USDHKD": {
-      "rate": 7.8352,
-      "changePct": -0.13764975783838515,
+      "rate": 7.8304,
+      "changePct": -0.21154581368676423,
       "source": "ECB reference rates"
     },
     "EURCNY": {
-      "rate": 7.175749012555795,
-      "changePct": -2.6860494903909093,
+      "rate": 7.178174887844364,
+      "changePct": -2.2372743168167535,
       "source": "ECB reference rates"
     },
     "HKDCNY": {
-      "rate": 0.8556003675719829,
-      "changePct": 0.6166232103265569,
+      "rate": 0.8561759297098488,
+      "changePct": 0.7787072741796051,
       "source": "ECB reference rates"
     }
   },
   "fxHistory": {
     "USDCNY": [
-      {
-        "date": "2026-11-13",
-        "value": 6.6719
-      },
       {
         "date": "2026-11-16",
         "value": 6.6665
@@ -2890,13 +2886,13 @@
       {
         "date": "2026-12-18",
         "value": 6.7038
+      },
+      {
+        "date": "2026-12-21",
+        "value": 6.7042
       }
     ],
     "USDHKD": [
-      {
-        "date": "2026-11-13",
-        "value": 7.846
-      },
       {
         "date": "2026-11-16",
         "value": 7.847
@@ -2996,13 +2992,13 @@
       {
         "date": "2026-12-18",
         "value": 7.8352
+      },
+      {
+        "date": "2026-12-21",
+        "value": 7.8304
       }
     ],
     "EURCNY": [
-      {
-        "date": "2026-11-13",
-        "value": 7.373813286767388
-      },
       {
         "date": "2026-11-16",
         "value": 7.342445536048638
@@ -3102,13 +3098,13 @@
       {
         "date": "2026-12-18",
         "value": 7.175749012555795
+      },
+      {
+        "date": "2026-12-21",
+        "value": 7.178174887844364
       }
     ],
     "HKDCNY": [
-      {
-        "date": "2026-11-13",
-        "value": 0.850356869742544
-      },
       {
         "date": "2026-11-16",
         "value": 0.8495603415317956
@@ -3208,6 +3204,10 @@
       {
         "date": "2026-12-18",
         "value": 0.8556003675719829
+      },
+      {
+        "date": "2026-12-21",
+        "value": 0.8561759297098488
       }
     ]
   }
