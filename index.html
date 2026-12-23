@@ -32,7 +32,7 @@
       --aurora-2: radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.38), transparent 46%);
       --aurora-3: radial-gradient(circle at 52% 96%, rgba(125, 211, 252, 0.32), transparent 50%);
       --glass: rgba(255, 255, 255, 0.64);
-      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.80);
       --glass-subtle: rgba(255, 255, 255, 0.44);
       --glass-pill: rgba(255, 255, 255, 0.58);
       --glass-border: rgba(15, 23, 42, 0.08);
@@ -48,6 +48,8 @@
       --up-soft: rgba(16, 185, 129, 0.16);
       --up-pill-bg: #bef264;
       --up-pill-fg: #0b0e14;
+      --warn: #b45309;
+      --warn-soft: rgba(245, 158, 11, 0.16);
       --down: #e11d48;
       --down-soft: rgba(244, 63, 94, 0.14);
       --down-pill-bg: #fda4af;
@@ -72,7 +74,7 @@
         --aurora-2: radial-gradient(circle at 86% 14%, rgba(139, 92, 246, 0.30), transparent 48%);
         --aurora-3: radial-gradient(circle at 52% 94%, rgba(56, 189, 248, 0.18), transparent 52%);
         --glass: rgba(22, 24, 34, 0.56);
-        --glass-strong: rgba(28, 30, 44, 0.72);
+        --glass-strong: rgba(28, 30, 44, 0.78);
         --glass-subtle: rgba(255, 255, 255, 0.045);
         --glass-pill: rgba(255, 255, 255, 0.065);
         --glass-border: rgba(255, 255, 255, 0.10);
@@ -88,6 +90,8 @@
         --up-soft: rgba(110, 231, 183, 0.15);
         --up-pill-bg: #c4f27a;
         --up-pill-fg: #0b0d12;
+        --warn: #fcd34d;
+        --warn-soft: rgba(251, 191, 36, 0.16);
         --down: #fda4af;
         --down-soft: rgba(251, 113, 133, 0.16);
         --down-pill-bg: #f87171;
@@ -103,7 +107,7 @@
       --aurora-2: radial-gradient(circle at 86% 14%, rgba(139, 92, 246, 0.30), transparent 48%);
       --aurora-3: radial-gradient(circle at 52% 94%, rgba(56, 189, 248, 0.18), transparent 52%);
       --glass: rgba(22, 24, 34, 0.56);
-      --glass-strong: rgba(28, 30, 44, 0.72);
+      --glass-strong: rgba(28, 30, 44, 0.78);
       --glass-subtle: rgba(255, 255, 255, 0.045);
       --glass-pill: rgba(255, 255, 255, 0.065);
       --glass-border: rgba(255, 255, 255, 0.10);
@@ -119,6 +123,8 @@
       --up-soft: rgba(110, 231, 183, 0.15);
       --up-pill-bg: #c4f27a;
       --up-pill-fg: #0b0d12;
+      --warn: #fcd34d;
+      --warn-soft: rgba(251, 191, 36, 0.16);
       --down: #fda4af;
       --down-soft: rgba(251, 113, 133, 0.16);
       --down-pill-bg: #f87171;
@@ -140,7 +146,6 @@
       transition: background-color .25s, color .25s;
     }
 
-    /* Ambient Aurora Glass Backlight */
     body::before {
       content: "";
       position: fixed;
@@ -151,6 +156,8 @@
       filter: blur(42px);
       transform: scale(1.06);
     }
+
+    [hidden] { display: none !important; }
 
     .sr-only {
       position: absolute;
@@ -166,9 +173,9 @@
 
     /* Floating Glass Shell */
     .wb-container {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 18px 26px 52px;
+      padding: 18px 26px 56px;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
@@ -199,6 +206,7 @@
       -webkit-backdrop-filter: blur(22px) saturate(155%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-rim);
+      user-select: none;
     }
     .wb-brand-icon {
       width: 30px;
@@ -227,14 +235,18 @@
       -webkit-backdrop-filter: blur(24px) saturate(165%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .wb-pill-nav::-webkit-scrollbar { display: none; }
     .wb-nav-tab {
       position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       height: 36px;
-      padding: 0 18px;
+      padding: 0 16px;
       border: 0;
       border-radius: 999px;
       background: transparent;
@@ -287,19 +299,14 @@
       white-space: nowrap;
     }
     .wb-clock-pill strong { color: var(--text); font-weight: 600; }
-    .wb-market-dot {
+    .wb-ambient-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--text-dim);
+      background: #4ade80;
+      box-shadow: 0 0 9px rgba(74, 222, 128, 0.72);
       flex-shrink: 0;
     }
-    .wb-market-dot.open {
-      background: #4ade80;
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
     .wb-circle-btn {
       width: 40px;
@@ -328,7 +335,6 @@
     /* Views */
     .wb-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .wb-view { width: 100%; }
-    .wb-view[hidden] { display: none !important; }
 
     /* Reusable Glass Surface */
     .glass-card {
@@ -385,13 +391,7 @@
       gap: 20px;
       align-items: start;
     }
-    .ethereal-left {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0;
-    }
-    .ethereal-right {
+    .ethereal-left, .ethereal-right {
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -458,10 +458,13 @@
     }
     .hero-sub {
       font-size: 13px;
-      font-weight: 500;
-      opacity: .7;
-      margin-top: 8px;
-      font-family: var(--data-font);
+      font-weight: 600;
+      opacity: .75;
+      margin-top: 10px;
+      max-width: 92%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .hero-actions {
       position: relative;
@@ -485,10 +488,14 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
+      text-decoration: none;
       transition: transform .16s var(--ease-smooth), opacity .16s;
+      white-space: nowrap;
     }
     .hero-btn-dark:hover { opacity: .88; transform: translateY(-1px); }
+    .hero-btn-dark:disabled { opacity: .45; cursor: not-allowed; transform: none; }
     .hero-btn-glass {
       height: 42px;
       padding: 0 18px;
@@ -501,7 +508,13 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
       transition: transform .16s var(--ease-smooth), background .16s;
+      white-space: nowrap;
     }
     .hero-btn-glass:hover { background: rgba(255, 255, 255, 0.82); transform: translateY(-1px); }
 
@@ -523,6 +536,17 @@
       -webkit-backdrop-filter: blur(26px) saturate(160%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color .2s, transform .2s var(--ease-smooth), box-shadow .2s;
+    }
+    .kpi-glass-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-2px);
     }
     .kpi-glass-card.tint-mint {
       background: radial-gradient(circle at 100% 0%, rgba(110, 231, 183, 0.16), transparent 60%), var(--glass);
@@ -557,7 +581,7 @@
     }
     .kpi-badge.up { background: var(--up-pill-bg); color: var(--up-pill-fg); }
     .kpi-badge.down { background: var(--down-pill-bg); color: var(--down-pill-fg); }
-    .kpi-badge.neutral { background: var(--glass-subtle); color: var(--text-dim); }
+    .kpi-badge.neutral { background: var(--glass-subtle); color: var(--text-dim); border: 1px solid var(--glass-border); }
 
     /* Middle Analytics Duo */
     .analytics-duo {
@@ -569,8 +593,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
     }
     .card-title {
       font-size: 16px;
@@ -586,6 +611,11 @@
       font-weight: 500;
       color: var(--text-dim);
     }
+    .card-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .card-pill-btn {
       height: 30px;
       padding: 0 12px;
@@ -600,75 +630,68 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      text-decoration: none;
       transition: all .15s;
+      white-space: nowrap;
     }
     .card-pill-btn:hover {
       background: var(--pill-active-bg);
       color: var(--pill-active-fg);
       border-color: transparent;
     }
+    .card-pill-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
+      border-color: transparent;
+    }
 
-    /* Bar Chart (Purple Glass Flow) */
+    /* Violet Card + PDF Quick Tiles */
     .violet-card {
       background: radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.22), transparent 55%), var(--glass);
     }
-    .bar-chart {
+    .pdf-quick-grid {
       display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      gap: 10px;
-      align-items: end;
-      height: 178px;
-      padding-top: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
     }
-    .bar-col {
+    .pdf-quick-tile {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      height: 100%;
-      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 15px 15px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s var(--ease-smooth), border-color .18s, background .18s;
     }
-    .bar-track {
-      position: relative;
-      width: 100%;
-      flex: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+    .pdf-quick-tile:hover {
+      transform: translateY(-2px);
+      background: var(--glass-strong);
+      border-color: var(--glass-border-hover);
     }
-    .bar-fill {
-      position: relative;
-      width: 100%;
-      max-width: 58px;
-      min-height: 22px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(167, 139, 250, 0.72), rgba(124, 58, 237, 0.34));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 6px;
-      transition: height .45s var(--ease-smooth), transform .18s;
-    }
-    .bar-fill.top {
-      background: linear-gradient(180deg, #e9d5ff 0%, #c084fc 48%, #a855f7 100%);
-      box-shadow: 0 10px 26px rgba(192, 132, 252, 0.38);
+    .pdf-tile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--data-font);
+      font-size: 10px;
+      font-weight: 700;
       color: #0b0d12;
     }
-    .bar-fill:hover { transform: translateY(-3px); }
-    .bar-val {
-      font-family: var(--data-font);
-      font-size: 9.5px;
-      font-weight: 700;
-      opacity: .88;
-      white-space: nowrap;
-    }
-    .bar-label {
-      font-family: var(--data-font);
+    .pdf-tile-name { font-size: 13px; font-weight: 700; }
+    .pdf-tile-desc { font-size: 11px; color: var(--text-dim); }
+    .pdf-quick-foot {
+      margin-top: 12px;
       font-size: 11px;
-      font-weight: 600;
       color: var(--text-dim);
+      font-family: var(--data-font);
     }
 
     /* Donut Split */
@@ -695,7 +718,7 @@
       pointer-events: none;
     }
     .donut-center-label { font-size: 11px; color: var(--text-dim); }
-    .donut-center-val { font-family: var(--data-font); font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .donut-center-val { font-family: var(--data-font); font-size: 18px; font-weight: 700; margin-top: 2px; }
     .donut-legend {
       flex: 1;
       display: grid;
@@ -732,56 +755,74 @@
       flex-shrink: 0;
     }
 
-    /* Recent Holdings Strip */
-    .mini-rows {
+    /* Home RSS Mini Strip */
+    .rss-mini-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .mini-row {
+    .rss-mini-row {
       display: grid;
-      grid-template-columns: minmax(140px, 1.5fr) auto auto auto;
-      gap: 14px;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      padding: 12px 16px;
+      gap: 12px;
+      padding: 12px 15px;
       border-radius: var(--radius-md);
       background: var(--glass-subtle);
       border: 1px solid var(--glass-border);
-      transition: background .16s, border-color .16s;
+      text-decoration: none;
+      color: var(--text);
+      transition: background .16s, border-color .16s, transform .16s;
     }
-    .mini-row:hover {
+    .rss-mini-row:hover {
       background: var(--glass-strong);
       border-color: var(--glass-border-hover);
+      transform: translateX(2px);
     }
-    .mini-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .mini-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-family: var(--data-font);
-      font-size: 10px;
+    .rss-src-pill {
+      font-size: 10.5px;
       font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
       color: #0b0d12;
-      flex-shrink: 0;
+      white-space: nowrap;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .mini-code { font-family: var(--data-font); font-size: 13px; font-weight: 700; }
-    .mini-name { font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mini-weight { font-family: var(--data-font); font-size: 12px; color: var(--text-dim); }
-    .mini-price { font-family: var(--data-font); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .mini-pill {
+    .rss-mini-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rss-mini-time {
       font-family: var(--data-font);
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      min-width: 72px;
-      text-align: center;
+      color: var(--text-dim);
+      white-space: nowrap;
     }
-    .mini-pill.up { background: var(--up-pill-bg); color: var(--up-pill-fg); }
-    .mini-pill.down { background: var(--down-pill-bg); color: var(--down-pill-fg); }
-    .mini-pill.neutral { background: var(--glass-subtle); color: var(--text-dim); }
+
+    /* Owner-only hidden portfolio strip */
+    .owner-strip {
+      background: radial-gradient(circle at 0% 50%, rgba(110, 231, 183, 0.14), transparent 50%), var(--glass);
+    }
+    .owner-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .owner-stat {
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+    }
+    .owner-stat-label { font-size: 11px; color: var(--text-dim); }
+    .owner-stat-val { font-family: var(--data-font); font-size: 18px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .owner-stat-val.up { color: var(--up); }
+    .owner-stat-val.down { color: var(--down); }
 
     /* Right Column: Layered Card Deck + Bookmarks + Quick Note */
     .deck-visual {
@@ -917,19 +958,397 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .slot-strip {
+    /* Section Header for Sub-modules */
+    .module-head {
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 0 2px;
+    }
+    .module-title { font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
+    .module-sub { font-size: 13px; color: var(--text-dim); margin-top: 3px; }
+
+    /* Shared Inputs / Controls */
+    .wb-input, .wb-select {
+      height: 40px;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      background: var(--glass-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 0 13px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .wb-select option { background: #161822; color: #f5f7ff; }
+    :root[data-theme="light"] .wb-select option { background: #ffffff; color: #0b0e14; }
+    .wb-input:focus, .wb-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Todo Module */
+    .todo-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px 100px 146px auto;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .todo-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .todo-progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .todo-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6ee7b7, #bef264, #c084fc);
+      transition: width .35s var(--ease-smooth);
+    }
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .todo-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      transition: border-color .16s, background .16s, opacity .16s;
+    }
+    .todo-row:hover {
+      background: var(--glass-strong);
+      border-color: var(--glass-border-hover);
+    }
+    .todo-row.done { opacity: .62; }
+    .todo-check {
+      width: 20px;
+      height: 20px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+    .todo-main { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .todo-text {
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .todo-row.done .todo-text { text-decoration: line-through; color: var(--text-dim); }
+    .todo-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .tag-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-dim);
+    }
+    .tag-pill.prio-high { background: var(--down-soft); border-color: rgba(244, 63, 94, 0.3); color: var(--down); }
+    .tag-pill.prio-medium { background: var(--warn-soft); border-color: rgba(245, 158, 11, 0.3); color: var(--warn); }
+    .tag-pill.prio-low { background: var(--up-soft); border-color: rgba(16, 185, 129, 0.3); color: var(--up); }
+    .tag-pill.overdue { background: var(--down-soft); border-color: rgba(244, 63, 94, 0.35); color: var(--down); }
+
+    /* RSS Module */
+    .rss-add-form {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .rss-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .rss-feed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .rss-feed-pill:hover { border-color: var(--glass-border-hover); }
+    .rss-feed-pill.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
+      border-color: transparent;
+    }
+    .rss-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .rss-unsub {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      opacity: .6;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .rss-unsub:hover { opacity: 1; color: var(--down); }
+    .rss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .rss-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--text);
+      min-height: 148px;
+    }
+    .rss-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rss-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rss-card-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rss-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--data-font);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* PDF Toolkit Module */
+    .pdf-subtabs {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass-pill);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 18px;
+    }
+    .pdf-panel { display: flex; flex-direction: column; gap: 18px; }
+    .pdf-dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 16px;
-      border-radius: var(--radius-lg);
-      border: 1px dashed var(--glass-border-hover);
+      padding: 40px 24px;
+      border-radius: var(--radius-xl);
+      border: 2px dashed var(--glass-border-hover);
       background: var(--glass-subtle);
-      color: var(--text-dim);
-      font-size: 12px;
-      font-weight: 500;
       text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .pdf-dropzone:hover, .pdf-dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .pdf-drop-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(110, 231, 183, 0.25), rgba(192, 132, 252, 0.3));
+      border: 1px solid var(--glass-border-hover);
+      display: grid;
+      place-items: center;
+      font-family: var(--data-font);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pdf-drop-title { font-size: 15px; font-weight: 700; }
+    .pdf-drop-hint { font-size: 12px; color: var(--text-dim); }
+    .pdf-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pdf-preset-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all .16s;
+    }
+    .pdf-preset-card:hover { border-color: var(--glass-border-hover); }
+    .pdf-preset-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .pdf-preset-name { font-size: 14px; font-weight: 700; }
+    .pdf-preset-desc { font-size: 11.5px; color: var(--text-dim); }
+    .pdf-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pdf-file-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+      font-family: var(--data-font);
+      max-width: 100%;
+    }
+    .pdf-result-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(125deg, rgba(110, 231, 183, 0.14), rgba(192, 132, 252, 0.14));
+      border: 1px solid var(--glass-border-hover);
+    }
+    .pdf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pdf-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+    }
+    .pdf-list-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .pdf-thumb-mini {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--glass-border);
+      flex-shrink: 0;
+    }
+    .pdf-list-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-list-size { font-family: var(--data-font); font-size: 11px; color: var(--text-dim); }
+    .pdf-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .pdf-page-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+    }
+    .pdf-page-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .pdf-page-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--data-font);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .pdf-status-text {
+      font-family: var(--data-font);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .pdf-options-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pdf-opt-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-dim);
     }
 
     /* Embedded Portfolio View */
@@ -948,6 +1367,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       padding: 12px 20px;
       border-bottom: 1px solid var(--glass-border);
@@ -955,6 +1375,7 @@
       font-size: 12px;
       color: var(--text-dim);
     }
+    .wb-iframe-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .wb-iframe-link {
       color: var(--accent);
       text-decoration: none;
@@ -1061,21 +1482,6 @@
       gap: 10px;
       margin-bottom: 18px;
     }
-    .wb-input {
-      height: 40px;
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-sm);
-      background: var(--glass-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      padding: 0 13px;
-      outline: none;
-    }
-    .wb-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
     .links-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -1115,12 +1521,23 @@
       cursor: pointer;
       font-size: 16px;
       line-height: 1;
-      padding: 2px 6px;
+      padding: 3px 6px;
       border-radius: 6px;
     }
     .link-del-btn:hover { color: var(--down); background: var(--down-soft); }
 
-    /* Command Palette (<dialog>) */
+    /* Empty State */
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px dashed var(--glass-border-hover);
+    }
+
+    /* Dialogs (Command Palette & Vault) */
     .cmd-dialog {
       width: min(560px, calc(100vw - 32px));
       margin: 12vh auto auto;
@@ -1135,7 +1552,7 @@
       overflow: hidden;
     }
     .cmd-dialog::backdrop {
-      background: rgba(5, 6, 12, 0.52);
+      background: rgba(5, 6, 12, 0.54);
       backdrop-filter: blur(6px);
     }
     .cmd-search-wrap {
@@ -1193,11 +1610,45 @@
     }
     .cmd-item-sub { font-size: 11px; color: var(--text-dim); }
 
+    /* Vault Dialog */
+    .vault-dialog { width: min(420px, calc(100vw - 32px)); }
+    .vault-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .vault-head h2 { font-size: 16px; font-weight: 700; }
+    .vault-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .vault-hint { font-size: 12.5px; color: var(--text-dim); }
+    .vault-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      cursor: pointer;
+    }
+    .vault-error {
+      font-size: 12px;
+      color: var(--down);
+      font-weight: 600;
+      min-height: 18px;
+    }
+    .vault-field { display: flex; flex-direction: column; gap: 5px; }
+    .vault-field label { font-size: 12px; color: var(--text-dim); font-weight: 600; }
+
     /* Responsive */
     @media (max-width: 1120px) {
       .ethereal-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .wb-topbar {
         grid-template-columns: 1fr auto;
         position: static;
@@ -1206,12 +1657,16 @@
         grid-column: 1 / -1;
         order: 3;
         width: 100%;
-        overflow-x: auto;
         justify-content: flex-start;
       }
       .kpi-trio, .analytics-duo { grid-template-columns: 1fr; }
+      .todo-form { grid-template-columns: 1fr 1fr; }
+      .todo-form input[type="text"] { grid-column: 1 / -1; }
+      .rss-add-form { grid-template-columns: 1fr; }
+      .pdf-preset-grid { grid-template-columns: 1fr; }
       .notes-layout { grid-template-columns: 1fr; }
       .links-form { grid-template-columns: 1fr; }
+      .owner-strip-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       .wb-container { padding: 14px 14px 40px; }
@@ -1219,18 +1674,15 @@
       .wb-greeting { font-size: 26px; }
       .hero-value { font-size: 32px; }
       .donut-layout { flex-direction: column; align-items: flex-start; }
-      .mini-row { grid-template-columns: 1fr auto auto; }
-      .mini-weight { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .wb-market-dot { animation: none !important; }
+      .rss-mini-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .rss-src-pill { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="wb-container">
     <header class="wb-topbar">
-      <a href="#home" class="wb-brand" data-go="home">
+      <a href="#home" class="wb-brand" id="brandTrigger" data-go="home">
         <span class="wb-brand-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
@@ -1245,11 +1697,14 @@
       <nav class="wb-pill-nav" id="wbPillNav" aria-label="主导航"></nav>
 
       <div class="wb-topbar-right">
-        <div class="wb-clock-pill" id="dualClock" title="北京时间 / 纽约时间与美股状态">
-          <span class="wb-market-dot" id="clockMarketDot"></span>
+        <div class="wb-clock-pill" id="dualClock" title="北京时间 / 纽约时间">
+          <span class="wb-ambient-dot" aria-hidden="true"></span>
           <span>BJ <strong id="clockBJ">--:--</strong></span>
           <span>NY <strong id="clockNY">--:--</strong></span>
         </div>
+        <button type="button" class="wb-circle-btn" id="lockVaultBtn" hidden title="锁定并隐藏投资监控" aria-label="锁定并隐藏投资监控">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </button>
         <button type="button" class="wb-circle-btn" id="topbarSearchBtn" title="命令面板 (Ctrl+K)" aria-label="打开命令面板">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
@@ -1258,14 +1713,14 @@
     </header>
 
     <main class="wb-stage">
-      <!-- Home Overview -->
-      <section class="wb-view" id="view-home" aria-label="工作台概览">
+      <!-- Public Home Overview -->
+      <section class="wb-view" id="view-home" aria-label="工作台总览">
         <div class="wb-hero-head">
           <div>
             <h1 class="wb-greeting" id="heroGreeting">My Workbench</h1>
             <div class="wb-date" id="heroDate">--</div>
           </div>
-          <div class="wb-status-chip" id="pfWidgetUpdated">正在读取快照...</div>
+          <div class="wb-status-chip" id="homeStatusChip">准备就绪</div>
         </div>
 
         <div class="ethereal-grid">
@@ -1274,33 +1729,33 @@
             <div class="kpi-trio">
               <article class="hero-aurora-card">
                 <div class="hero-top">
-                  <div class="hero-label">Total balance &middot; 投资总市值</div>
-                  <div class="hero-value" id="pfTotalVal">--</div>
-                  <div class="hero-sub" id="pfTotalCost">成本 --</div>
+                  <div class="hero-label">Today's Focus &middot; 今日待办</div>
+                  <div class="hero-value" id="homeTodoHero">0 / 0</div>
+                  <div class="hero-sub" id="homeTodoSub">暂无待办任务，点击下方开始记录</div>
                 </div>
                 <div class="hero-actions">
-                  <button type="button" class="hero-btn-dark" data-go="portfolio">打开完整看板 &rarr;</button>
-                  <button type="button" class="hero-btn-glass" id="pfPrivacyBtn" aria-pressed="false">隐藏金额</button>
+                  <button type="button" class="hero-btn-dark" data-go="todo">+ 管理待办 &rarr;</button>
+                  <button type="button" class="hero-btn-glass" data-go="pdf">PDF 压缩 / 转换</button>
                 </div>
               </article>
 
               <div class="kpi-stack">
-                <article class="kpi-glass-card tint-mint">
-                  <div class="kpi-label">未实现盈亏</div>
-                  <div class="kpi-val" id="pfTotalPL">--</div>
+                <button type="button" class="kpi-glass-card tint-mint" data-go="todo">
+                  <div class="kpi-label">待办完成率</div>
+                  <div class="kpi-val" id="homeTodoRate">0%</div>
                   <div class="kpi-foot">
-                    <span class="kpi-foot-note">累计收益</span>
-                    <span class="kpi-badge neutral" id="pfTotalPLPct">--</span>
+                    <span class="kpi-foot-note" id="homeTodoPending">0 项待完成</span>
+                    <span class="kpi-badge up" id="homeTodoBadge">今日进度</span>
                   </div>
-                </article>
-                <article class="kpi-glass-card tint-violet">
-                  <div class="kpi-label">今日盈亏</div>
-                  <div class="kpi-val" id="pfTodayPL">--</div>
+                </button>
+                <button type="button" class="kpi-glass-card tint-violet" data-go="rss">
+                  <div class="kpi-label">RSS 资讯</div>
+                  <div class="kpi-val" id="homeRssCount">--</div>
                   <div class="kpi-foot">
-                    <span class="kpi-foot-note">较昨收</span>
-                    <span class="kpi-badge neutral" id="pfTodayPLPct">--</span>
+                    <span class="kpi-foot-note" id="homeRssFeeds">4 个订阅源</span>
+                    <span class="kpi-badge neutral" id="homeRssBadge">阅读资讯</span>
                   </div>
-                </article>
+                </button>
               </div>
             </div>
 
@@ -1308,31 +1763,84 @@
             <div class="analytics-duo">
               <article class="glass-card violet-card">
                 <div class="card-head">
-                  <div class="card-title">持仓分布</div>
-                  <button type="button" class="card-pill-btn" data-go="portfolio">详情 &nearr;</button>
+                  <div class="card-title">PDF 工具箱</div>
+                  <button type="button" class="card-pill-btn" data-go="pdf">打开工具 &nearr;</button>
                 </div>
-                <div class="bar-chart" id="pfBarChart"></div>
+                <div class="pdf-quick-grid">
+                  <button type="button" class="pdf-quick-tile" data-pdf-tab="compress">
+                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#fda4af,#fdba74)">ZIP</span>
+                    <span class="pdf-tile-name">PDF 压缩</span>
+                    <span class="pdf-tile-desc">体积瘦身 · 保留清晰</span>
+                  </button>
+                  <button type="button" class="pdf-quick-tile" data-pdf-tab="img2pdf">
+                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#6ee7b7,#bef264)">IMG</span>
+                    <span class="pdf-tile-name">图片转 PDF</span>
+                    <span class="pdf-tile-desc">多图一键合成</span>
+                  </button>
+                  <button type="button" class="pdf-quick-tile" data-pdf-tab="pdf2img">
+                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#93c5fd,#c4b5fd)">PNG</span>
+                    <span class="pdf-tile-name">PDF 转图片</span>
+                    <span class="pdf-tile-desc">逐页导出图集</span>
+                  </button>
+                  <button type="button" class="pdf-quick-tile" data-pdf-tab="merge">
+                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#f0abfc,#818cf8)">ALL</span>
+                    <span class="pdf-tile-name">PDF 合并</span>
+                    <span class="pdf-tile-desc">多文档无损拼接</span>
+                  </button>
+                </div>
+                <div class="pdf-quick-foot">100% 本地浏览器处理 · 文件不上传服务器</div>
               </article>
 
               <article class="glass-card">
                 <div class="card-head">
-                  <div class="card-title">资产占比</div>
-                  <span class="card-count" id="pfHoldingsCount">--</span>
+                  <div class="card-title">待办分布</div>
+                  <span class="card-count" id="homeTodoTotalBadge">0 项</span>
                 </div>
                 <div class="donut-layout">
-                  <div class="donut-wrap" id="pfDonutWrap"></div>
-                  <div class="donut-legend" id="pfDonutLegend"></div>
+                  <div class="donut-wrap" id="todoDonutWrap"></div>
+                  <div class="donut-legend" id="todoDonutLegend"></div>
                 </div>
               </article>
             </div>
 
-            <!-- Bottom Recent Holdings Strip -->
+            <!-- Bottom RSS Strip -->
             <article class="glass-card">
               <div class="card-head">
-                <div class="card-title">持仓行情 <span class="card-count" id="pfListCount"></span></div>
-                <button type="button" class="card-pill-btn" data-go="portfolio">全部 &rsaquo;</button>
+                <div class="card-title">最新资讯 <span class="card-count" id="homeRssStripCount"></span></div>
+                <div class="card-head-actions">
+                  <button type="button" class="card-pill-btn" id="homeRssRefreshBtn">刷新</button>
+                  <button type="button" class="card-pill-btn" data-go="rss">全部 &rsaquo;</button>
+                </div>
               </div>
-              <div class="mini-rows" id="pfMiniList"></div>
+              <div class="rss-mini-list" id="homeRssList">
+                <div class="empty-state">正在加载订阅源...</div>
+              </div>
+            </article>
+
+            <!-- Owner-Only Hidden Portfolio Summary Strip -->
+            <article class="glass-card owner-strip" id="ownerPortfolioStrip" hidden>
+              <div class="card-head">
+                <div class="card-title">投资监控（仅本人可见） <span class="card-count" id="pfMiniUpdated">--</span></div>
+                <div class="card-head-actions">
+                  <button type="button" class="card-pill-btn" id="pfPrivacyBtn">隐藏金额</button>
+                  <button type="button" class="card-pill-btn" data-go="portfolio">完整看板 &rarr;</button>
+                  <button type="button" class="card-pill-btn" id="stripLockBtn">立即锁定</button>
+                </div>
+              </div>
+              <div class="owner-strip-grid">
+                <div class="owner-stat">
+                  <div class="owner-stat-label">投资总市值</div>
+                  <div class="owner-stat-val" id="pfMiniTotal">--</div>
+                </div>
+                <div class="owner-stat">
+                  <div class="owner-stat-label">累计未实现盈亏</div>
+                  <div class="owner-stat-val" id="pfMiniPL">--</div>
+                </div>
+                <div class="owner-stat">
+                  <div class="owner-stat-label">今日盈亏</div>
+                  <div class="owner-stat-val" id="pfMiniToday">--</div>
+                </div>
+              </div>
             </article>
           </div>
 
@@ -1344,12 +1852,12 @@
                 <button type="button" class="card-pill-btn" data-go="links">管理 +</button>
               </div>
               <div class="deck-visual" aria-hidden="true">
-                <div class="deck-layer l1"><span>WORKBENCH</span><span>v2</span></div>
-                <div class="deck-layer l2"><span>PORTFOLIO</span><span>LIVE</span></div>
-                <div class="deck-layer l3"><span>MY TOOLS</span><span>READY</span></div>
+                <div class="deck-layer l1"><span>TODO</span><span>SYNC</span></div>
+                <div class="deck-layer l2"><span>RSS FEED</span><span>LIVE</span></div>
+                <div class="deck-layer l3"><span>PDF TOOLS</span><span>LOCAL</span></div>
                 <div class="deck-frost">
                   <div class="deck-frost-top" id="deckClockText">--:-- BJ &middot; --:-- NY</div>
-                  <div class="deck-frost-bot"><span>PERSONAL SPACE</span><span id="deckMarketLabel">US --</span></div>
+                  <div class="deck-frost-bot"><span>PERSONAL SPACE</span><span id="deckDateLabel">LOCAL &middot; PRIVATE</span></div>
                 </div>
               </div>
               <div class="sub-list" id="homeLinksGrid"></div>
@@ -1361,23 +1869,237 @@
                 <button type="button" class="card-pill-btn" data-go="notes">全部 &rsaquo;</button>
               </div>
               <label for="quickNoteInput" class="sr-only">快速便签</label>
-              <textarea id="quickNoteInput" class="quick-note-area" placeholder="记下想法或待办，自动同步到「随手便签」模块..."></textarea>
+              <textarea id="quickNoteInput" class="quick-note-area" placeholder="记下想法或灵感，自动同步到「随手便签」模块..."></textarea>
               <div style="margin-top:8px;font-size:11px;color:var(--text-dim);font-family:var(--data-font);" id="quickNoteStatus">本地自动保存</div>
             </article>
-
-            <div class="slot-strip">+ 预留模块插槽 &middot; 随时告诉我添加新工具</div>
           </div>
         </div>
       </section>
 
-      <!-- Embedded Portfolio View -->
-      <section class="wb-view" id="view-portfolio" hidden aria-label="投资监控模块">
-        <div class="wb-iframe-wrap">
-          <div class="wb-iframe-bar">
-            <span>独立模块：<code>portfolio.html</code>（完整投资与汇率监控）</span>
-            <a href="portfolio.html" target="_blank" rel="noopener" class="wb-iframe-link">新窗口独立打开 &nearr;</a>
+      <!-- Todo List Module -->
+      <section class="wb-view" id="view-todo" hidden aria-label="待办清单模块">
+        <div class="module-head">
+          <div>
+            <h1 class="module-title">待办清单</h1>
+            <div class="module-sub">数据保存在当前浏览器本地，实时同步至首页概览</div>
           </div>
-          <div id="portfolioMount" style="display:flex;flex:1;"></div>
+          <div class="wb-status-chip" id="todoStatsText">0 / 0 已完成</div>
+        </div>
+
+        <div class="glass-card">
+          <form class="todo-form" id="addTodoForm">
+            <label for="todoTitleInput" class="sr-only">任务内容</label>
+            <input type="text" id="todoTitleInput" class="wb-input" placeholder="输入新的待办事项，按回车添加..." required>
+            <label for="todoCatSelect" class="sr-only">分类</label>
+            <select id="todoCatSelect" class="wb-select">
+              <option value="工作">工作</option>
+              <option value="个人">个人</option>
+              <option value="学习">学习</option>
+            </select>
+            <label for="todoPrioSelect" class="sr-only">优先级</label>
+            <select id="todoPrioSelect" class="wb-select">
+              <option value="high">高优先级</option>
+              <option value="medium" selected>中优先级</option>
+              <option value="low">低优先级</option>
+            </select>
+            <label for="todoDueInput" class="sr-only">截止日期</label>
+            <input type="date" id="todoDueInput" class="wb-input">
+            <button type="submit" class="hero-btn-dark" style="height:40px;">+ 添加</button>
+          </form>
+
+          <div class="todo-progress-track" aria-hidden="true">
+            <div class="todo-progress-fill" id="todoProgressFill"></div>
+          </div>
+
+          <div class="todo-toolbar">
+            <div class="pill-group" id="todoFilterBar">
+              <button type="button" class="card-pill-btn active" data-todo-filter="all">全部</button>
+              <button type="button" class="card-pill-btn" data-todo-filter="active">进行中</button>
+              <button type="button" class="card-pill-btn" data-todo-filter="done">已完成</button>
+            </div>
+            <div class="pill-group">
+              <label for="todoSortSelect" class="sr-only">排序方式</label>
+              <select id="todoSortSelect" class="wb-select" style="height:32px;font-size:12px;">
+                <option value="priority">按优先级排序</option>
+                <option value="newest">按添加时间排序</option>
+              </select>
+              <button type="button" class="card-pill-btn" id="clearDoneTodosBtn">清除已完成</button>
+            </div>
+          </div>
+
+          <div class="todo-list" id="todoList"></div>
+        </div>
+      </section>
+
+      <!-- RSS Feed Reader Module -->
+      <section class="wb-view" id="view-rss" hidden aria-label="RSS 资讯阅读器">
+        <div class="module-head">
+          <div>
+            <h1 class="module-title">RSS 资讯</h1>
+            <div class="module-sub">自定义聚合订阅源，15 分钟本地缓存，随时一键刷新</div>
+          </div>
+          <div class="wb-status-chip" id="rssSyncStatus">准备就绪</div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom:18px;">
+          <form class="rss-add-form" id="addRssForm">
+            <label for="rssNameInput" class="sr-only">订阅源名称</label>
+            <input type="text" id="rssNameInput" class="wb-input" placeholder="名称（选填，如 少数派）">
+            <label for="rssUrlInput" class="sr-only">RSS 地址</label>
+            <input type="url" id="rssUrlInput" class="wb-input" placeholder="RSS / Atom 地址（如 https://sspai.com/feed）" required>
+            <button type="submit" class="hero-btn-dark" style="height:40px;">+ 添加订阅</button>
+          </form>
+
+          <div class="rss-controls">
+            <div class="pill-group" id="rssFeedBar"></div>
+            <div class="pill-group">
+              <label for="rssSearchInput" class="sr-only">搜索资讯</label>
+              <input type="search" id="rssSearchInput" class="wb-input" style="height:32px;width:190px;font-size:12px;" placeholder="筛选标题关键词...">
+              <button type="button" class="card-pill-btn" id="rssRefreshBtn">立即刷新</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rss-grid" id="rssGrid">
+          <div class="empty-state" style="grid-column:1 / -1;">正在加载订阅资讯...</div>
+        </div>
+      </section>
+
+      <!-- PDF Toolkit Module -->
+      <section class="wb-view" id="view-pdf" hidden aria-label="PDF 工具箱">
+        <div class="module-head">
+          <div>
+            <h1 class="module-title">PDF 工具箱</h1>
+            <div class="module-sub">100% 浏览器本地处理，文件不会上传到任何服务器</div>
+          </div>
+          <div class="wb-status-chip" id="pdfEngineStatus">引擎按需加载</div>
+        </div>
+
+        <div class="pdf-subtabs" id="pdfSubTabs" role="tablist" aria-label="PDF 工具切换">
+          <button type="button" class="wb-nav-tab active" data-pdf-sub="compress" role="tab" aria-selected="true">PDF 压缩</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="img2pdf" role="tab" aria-selected="false">图片转 PDF</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="pdf2img" role="tab" aria-selected="false">PDF 转图片</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="merge" role="tab" aria-selected="false">PDF 合并</button>
+        </div>
+
+        <!-- Compress PDF Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-compress">
+          <label class="pdf-dropzone" id="pdfCompDrop">
+            <input type="file" id="pdfCompInput" accept="application/pdf,.pdf" class="sr-only">
+            <span class="pdf-drop-icon">PDF</span>
+            <span class="pdf-drop-title">点击或拖拽 PDF 文件到此处</span>
+            <span class="pdf-drop-hint">类似 iLovePDF 的压缩模式，本地重采样后重新打包为 PDF</span>
+          </label>
+          <div id="pdfCompFileInfo" hidden></div>
+
+          <div class="pdf-preset-grid" id="pdfCompPresets">
+            <button type="button" class="pdf-preset-card" data-preset="extreme">
+              <span class="pdf-preset-name">极限压缩</span>
+              <span class="pdf-preset-desc">体积最小 · 清晰度较低（1.0x / Q48）</span>
+            </button>
+            <button type="button" class="pdf-preset-card active" data-preset="recommended">
+              <span class="pdf-preset-name">推荐压缩</span>
+              <span class="pdf-preset-desc">画质与体积平衡（1.35x / Q68）</span>
+            </button>
+            <button type="button" class="pdf-preset-card" data-preset="light">
+              <span class="pdf-preset-name">轻度压缩</span>
+              <span class="pdf-preset-desc">较高清晰度 · 适中瘦身（1.75x / Q84）</span>
+            </button>
+          </div>
+
+          <div class="pdf-action-bar">
+            <span class="pdf-status-text" id="pdfCompStatus">请选择需要压缩的 PDF 文件</span>
+            <button type="button" class="hero-btn-dark" id="pdfCompStartBtn" disabled>开始压缩</button>
+          </div>
+          <div class="todo-progress-track" style="margin-bottom:0;" hidden id="pdfCompProgressWrap">
+            <div class="todo-progress-fill" id="pdfCompProgressBar"></div>
+          </div>
+          <div class="pdf-result-box" id="pdfCompResult" hidden></div>
+        </div>
+
+        <!-- Images to PDF Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-img2pdf" hidden>
+          <label class="pdf-dropzone" id="pdfImgDrop">
+            <input type="file" id="pdfImgInput" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">
+            <span class="pdf-drop-icon">IMG</span>
+            <span class="pdf-drop-title">点击或拖入多张图片（JPG / PNG / WebP）</span>
+            <span class="pdf-drop-hint">支持调整先后顺序，一键合成单个 PDF 文档</span>
+          </label>
+
+          <div class="pdf-list" id="pdfImgList"></div>
+
+          <div class="pdf-action-bar">
+            <div class="pdf-options-row">
+              <label class="pdf-opt-label">页面模式
+                <select id="pdfImgPageMode" class="wb-select" style="height:34px;">
+                  <option value="fit">自适应图片尺寸</option>
+                  <option value="a4">A4 居中留白</option>
+                </select>
+              </label>
+              <button type="button" class="card-pill-btn" id="pdfImgClearBtn">清空列表</button>
+            </div>
+            <button type="button" class="hero-btn-dark" id="pdfImgStartBtn" disabled>生成 PDF</button>
+          </div>
+          <span class="pdf-status-text" id="pdfImgStatus">尚未添加图片</span>
+          <div class="pdf-result-box" id="pdfImgResult" hidden></div>
+        </div>
+
+        <!-- PDF to Images Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-pdf2img" hidden>
+          <label class="pdf-dropzone" id="pdfToImgDrop">
+            <input type="file" id="pdfToImgInput" accept="application/pdf,.pdf" class="sr-only">
+            <span class="pdf-drop-icon">PNG</span>
+            <span class="pdf-drop-title">点击或拖入 PDF 文件</span>
+            <span class="pdf-drop-hint">将指定页或全部页面导出为高清 JPG / PNG 图片</span>
+          </label>
+          <div id="pdfToImgFileInfo" hidden></div>
+
+          <div class="pdf-action-bar">
+            <div class="pdf-options-row">
+              <label class="pdf-opt-label">格式
+                <select id="pdfToImgFormat" class="wb-select" style="height:34px;">
+                  <option value="image/jpeg">JPG</option>
+                  <option value="image/png">PNG</option>
+                </select>
+              </label>
+              <label class="pdf-opt-label">清晰度
+                <select id="pdfToImgScale" class="wb-select" style="height:34px;">
+                  <option value="1.5">标准 1.5x</option>
+                  <option value="2">高清 2.0x</option>
+                </select>
+              </label>
+              <label class="pdf-opt-label">页码范围
+                <input type="text" id="pdfToImgRange" class="wb-input" style="height:34px;width:130px;" placeholder="留空为全部，如 1-3">
+              </label>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="card-pill-btn" id="pdfToImgDownloadAllBtn" hidden>批量下载全部</button>
+              <button type="button" class="hero-btn-dark" id="pdfToImgStartBtn" disabled>开始转换</button>
+            </div>
+          </div>
+          <span class="pdf-status-text" id="pdfToImgStatus">请选择需要转换的 PDF 文件</span>
+          <div class="pdf-thumb-grid" id="pdfToImgGrid"></div>
+        </div>
+
+        <!-- Merge PDF Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-merge" hidden>
+          <label class="pdf-dropzone" id="pdfMergeDrop">
+            <input type="file" id="pdfMergeInput" accept="application/pdf,.pdf" multiple class="sr-only">
+            <span class="pdf-drop-icon">ALL</span>
+            <span class="pdf-drop-title">点击或拖入多个 PDF 文件</span>
+            <span class="pdf-drop-hint">无损拼接，完整保留原有矢量文字与清晰度</span>
+          </label>
+
+          <div class="pdf-list" id="pdfMergeList"></div>
+
+          <div class="pdf-action-bar">
+            <div class="pdf-options-row">
+              <span class="pdf-status-text" id="pdfMergeStatus">请至少添加 2 个 PDF 文件</span>
+              <button type="button" class="card-pill-btn" id="pdfMergeClearBtn">清空列表</button>
+            </div>
+            <button type="button" class="hero-btn-dark" id="pdfMergeStartBtn" disabled>合并 PDF</button>
+          </div>
+          <div class="pdf-result-box" id="pdfMergeResult" hidden></div>
         </div>
       </section>
 
@@ -1417,6 +2139,21 @@
         </form>
         <div class="links-grid" id="linksManageGrid"></div>
       </section>
+
+      <!-- Owner-Only Embedded Portfolio View -->
+      <section class="wb-view" id="view-portfolio" hidden aria-label="投资监控模块">
+        <div class="wb-iframe-wrap">
+          <div class="wb-iframe-bar">
+            <span>私有模块：<code>portfolio.html</code>（仅在解锁后加载）</span>
+            <div class="wb-iframe-actions">
+              <button type="button" class="card-pill-btn" id="changeVaultPassBtn">修改口令</button>
+              <button type="button" class="card-pill-btn" id="portfolioLockBtn">锁定隐藏</button>
+              <a href="portfolio.html" target="_blank" rel="noopener" class="wb-iframe-link">新窗口独立打开 &nearr;</a>
+            </div>
+          </div>
+          <div id="portfolioMount" style="display:flex;flex:1;"></div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1426,32 +2163,89 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-dim)"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <label for="cmdInput" class="sr-only">搜索模块或操作</label>
       <input type="text" id="cmdInput" class="cmd-input" placeholder="搜索模块或操作..." autocomplete="off">
-      <kbd class="wb-kbd">ESC</kbd>
+      <button type="button" class="link-del-btn" id="cmdCloseBtn" commandfor="cmdDialog" command="close" aria-label="关闭命令面板">&times;</button>
     </div>
     <div class="cmd-list" id="cmdList"></div>
   </dialog>
 
+  <!-- Hidden Owner Vault Dialog -->
+  <dialog class="cmd-dialog vault-dialog" id="vaultDialog" closedby="any" aria-labelledby="vaultTitle">
+    <div class="vault-head">
+      <h2 id="vaultTitle">私有空间验证</h2>
+      <button type="button" class="link-del-btn" id="vaultCloseBtn" commandfor="vaultDialog" command="close" aria-label="关闭验证窗口">&times;</button>
+    </div>
+
+    <form class="vault-body" id="vaultUnlockForm">
+      <p class="vault-hint">请输入访问口令以解锁私有模块。</p>
+      <div class="vault-field">
+        <label for="vaultPassInput">访问口令</label>
+        <input type="password" id="vaultPassInput" class="wb-input" placeholder="输入口令..." autocomplete="current-password" required>
+      </div>
+      <label class="vault-remember">
+        <input type="checkbox" id="vaultRemember">
+        <span>本设备保持解锁状态</span>
+      </label>
+      <div class="vault-error" id="vaultError" role="alert"></div>
+      <button type="submit" class="hero-btn-dark" style="width:100%;">解锁进入</button>
+    </form>
+
+    <form class="vault-body" id="vaultChangeForm" hidden>
+      <p class="vault-hint">修改后的口令哈希仅保存在当前浏览器本地。</p>
+      <div class="vault-field">
+        <label for="vaultOldPass">当前口令</label>
+        <input type="password" id="vaultOldPass" class="wb-input" autocomplete="current-password" required>
+      </div>
+      <div class="vault-field">
+        <label for="vaultNewPass">新口令（至少 4 位）</label>
+        <input type="password" id="vaultNewPass" class="wb-input" minlength="4" autocomplete="new-password" required>
+      </div>
+      <div class="vault-field">
+        <label for="vaultConfirmPass">确认新口令</label>
+        <input type="password" id="vaultConfirmPass" class="wb-input" minlength="4" autocomplete="new-password" required>
+      </div>
+      <div class="vault-error" id="vaultChangeError" role="alert"></div>
+      <button type="submit" class="hero-btn-dark" style="width:100%;">保存新口令</button>
+    </form>
+  </dialog>
+
   <script>
-// --- Extensible Module Registry -------------------------------------------
+// --- Module Registry ------------------------------------------------------
 var WORKBENCH_APPS = [
-  { id: "home", name: "概览", group: "工作台", type: "builtin" },
-  { id: "portfolio", name: "投资监控", group: "工作台", type: "iframe", src: "portfolio.html?embed=1", live: true },
+  { id: "home", name: "总览", group: "工作台", type: "builtin" },
+  { id: "todo", name: "待办清单", group: "工具", type: "builtin" },
+  { id: "rss", name: "RSS 资讯", group: "工具", type: "builtin" },
+  { id: "pdf", name: "PDF 工具", group: "工具", type: "builtin" },
   { id: "notes", name: "随手便签", group: "工具", type: "builtin" },
-  { id: "links", name: "常用导航", group: "工具", type: "builtin" }
+  { id: "links", name: "常用导航", group: "工具", type: "builtin" },
+  { id: "portfolio", name: "投资监控", group: "私有", type: "iframe", src: "portfolio.html?embed=1", live: true, ownerOnly: true }
 ];
 
-var PALETTE = ["#facc15", "#c084fc", "#f97316", "#38bdf8", "#6ee7b7", "#fb7185"];
+var PALETTE = ["#6ee7b7", "#c084fc", "#fb7185", "#38bdf8", "#facc15", "#fdba74"];
 var NOTES_KEY = "workbench-notes-v1";
 var LINKS_KEY = "workbench-links-v1";
+var TODOS_KEY = "workbench-todos-v1";
+var RSS_FEEDS_KEY = "workbench-rss-feeds-v1";
+var RSS_CACHE_KEY = "workbench-rss-cache-v1";
+var RSS_CACHE_TTL = 15 * 60 * 1000;
 var PRIVACY_KEY = "portfolio-privacy";
+var VAULT_HASH_KEY = "workbench-vault-hash-v1";
+var VAULT_UNLOCK_KEY = "workbench-vault-unlocked-v1";
+var DEFAULT_VAULT_HASH = "158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab"; // SHA-256("2026")
 
 var activeAppId = "home";
+var ownerUnlocked = false;
 var privacyMode = false;
-try { privacyMode = localStorage.getItem(PRIVACY_KEY) === "1"; } catch (e) {}
 var portfolioMounted = false;
+var portfolioPollTimer = null;
 var cachedPortfolioData = null;
 var cachedMarketData = null;
 
+try { privacyMode = localStorage.getItem(PRIVACY_KEY) === "1"; } catch (e) {}
+try {
+  ownerUnlocked = localStorage.getItem(VAULT_UNLOCK_KEY) === "1" || sessionStorage.getItem(VAULT_UNLOCK_KEY) === "1";
+} catch (e) {}
+
+// --- Helpers --------------------------------------------------------------
 function escapeHtml(str) {
   return String(str == null ? "" : str)
     .replace(/&/g, "&amp;")
@@ -1468,7 +2262,132 @@ function safeUrl(url) {
   } catch (e) { return "#"; }
 }
 
-// --- Theme Management (Modern Web Guidance dark-mode-toggle) --------------
+function formatBytes(bytes) {
+  if (!isFinite(bytes) || bytes < 0) return "0 B";
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function relativeTime(dateStr) {
+  var d = new Date(String(dateStr || "").replace(" ", "T"));
+  if (!isFinite(d.getTime())) d = new Date(dateStr);
+  if (!isFinite(d.getTime())) return "";
+  var diff = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
+  if (diff < 1) return "刚刚";
+  if (diff < 60) return diff + " 分钟前";
+  if (diff < 1440) return Math.floor(diff / 60) + " 小时前";
+  return Math.floor(diff / 1440) + " 天前";
+}
+
+function stripHtmlToText(raw, maxLen) {
+  var s = String(raw || "");
+  var text = "";
+  try {
+    var doc = null;
+    if (typeof Document !== "undefined" && typeof Document.parseHTML === "function") {
+      doc = Document.parseHTML(s);
+    } else if (typeof DOMParser !== "undefined") {
+      doc = new DOMParser().parseFromString(s, "text/html");
+    }
+    text = doc && doc.body ? (doc.body.textContent || "") : s;
+  } catch (e) {
+    text = s;
+  }
+  text = text.replace(/\s+/g, " ").trim();
+  var limit = maxLen || 130;
+  return text.length > limit ? text.slice(0, limit) + "…" : text;
+}
+
+// Pure-JS SHA-256 (FIPS 180-4) so vault works on HTTPS, HTTP, and file://
+function sha256Hex(ascii) {
+  var utf8 = unescape(encodeURIComponent(String(ascii)));
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+  var mathPow = Math.pow;
+  var maxWord = mathPow(2, 32);
+  var i, j;
+  var result = "";
+  var words = [];
+  var asciiBitLength = utf8.length * 8;
+  var hash = [];
+  var k = [];
+  var primeCounter = 0;
+  var isComposite = {};
+  for (var candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  hash = hash.slice(0, 8);
+  utf8 += "\x80";
+  while (utf8.length % 64 - 56) utf8 += "\x00";
+  for (i = 0; i < utf8.length; i++) {
+    j = utf8.charCodeAt(i);
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = ((asciiBitLength / maxWord) | 0);
+  words[words.length] = asciiBitLength;
+  for (j = 0; j < words.length;) {
+    var w = words.slice(j, j += 16);
+    var oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2];
+      var a = hash[0], e = hash[4];
+      var temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+          w[i - 16]
+          + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+          + w[i - 7]
+          + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+        ) | 0);
+      var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      var b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? "0" : "") + b.toString(16);
+    }
+  }
+  return result;
+}
+
+function getVaultHash() {
+  try {
+    var saved = localStorage.getItem(VAULT_HASH_KEY);
+    if (saved && /^[0-9a-f]{64}$/i.test(saved)) return saved.toLowerCase();
+  } catch (e) {}
+  return DEFAULT_VAULT_HASH;
+}
+
+function getVisibleApps() {
+  return WORKBENCH_APPS.filter(function(a) { return !a.ownerOnly || ownerUnlocked; });
+}
+
+function enableDialogBackdropFallback(dialog) {
+  if (!dialog || ("closedBy" in HTMLDialogElement.prototype)) return;
+  dialog.addEventListener("click", function(event) {
+    if (event.target !== dialog) return;
+    var rect = dialog.getBoundingClientRect();
+    var inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height
+      && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+    if (!inside) dialog.close();
+  });
+}
+
+// --- Theme Management -----------------------------------------------------
 function systemScheme() {
   return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
@@ -1529,15 +2448,15 @@ function initTheme() {
   }
   window.addEventListener("storage", function(e) {
     if (e.key === "color-scheme" || e.key === "portfolio-theme") applyTheme(getStoredScheme());
-    if (e.key === PRIVACY_KEY) { privacyMode = e.newValue === "1"; renderPortfolioWidget(); }
+    if (e.key === PRIVACY_KEY) { privacyMode = e.newValue === "1"; if (ownerUnlocked) renderOwnerPortfolioStrip(); }
   });
 }
 
-// --- Navigation -----------------------------------------------------------
+// --- Navigation & Clock ---------------------------------------------------
 function renderPillNav() {
   var nav = document.getElementById("wbPillNav");
   if (!nav) return;
-  nav.innerHTML = WORKBENCH_APPS.map(function(app) {
+  nav.innerHTML = getVisibleApps().map(function(app) {
     var active = app.id === activeAppId ? " active" : "";
     var dot = app.live ? '<span class="wb-nav-live-dot" aria-hidden="true"></span>' : '';
     return '<button type="button" class="wb-nav-tab' + active + '" data-app="' + escapeHtml(app.id) + '">' +
@@ -1547,7 +2466,7 @@ function renderPillNav() {
 }
 
 function mountPortfolioIfNeeded() {
-  if (portfolioMounted) return;
+  if (!ownerUnlocked || portfolioMounted) return;
   var mount = document.getElementById("portfolioMount");
   if (!mount) return;
   var frame = document.createElement("iframe");
@@ -1561,12 +2480,17 @@ function mountPortfolioIfNeeded() {
 }
 
 function navigateTo(appId, updateHash) {
-  var app = WORKBENCH_APPS.find(function(a) { return a.id === appId; }) || WORKBENCH_APPS[0];
+  if (appId === "portfolio" && !ownerUnlocked) {
+    openVaultDialog("unlock");
+    appId = "home";
+  }
+  var visible = getVisibleApps();
+  var app = visible.find(function(a) { return a.id === appId; }) || visible[0];
   activeAppId = app.id;
   document.querySelectorAll(".wb-view").forEach(function(sec) {
     sec.hidden = (sec.id !== "view-" + app.id);
   });
-  if (app.id === "portfolio") mountPortfolioIfNeeded();
+  if (app.id === "portfolio" && ownerUnlocked) mountPortfolioIfNeeded();
   renderPillNav();
   if (updateHash !== false) {
     try { history.replaceState(null, "", "#" + app.id); } catch (e) {}
@@ -1588,19 +2512,6 @@ function updateClockAndGreeting() {
   if (ny) ny.textContent = nyStr;
   if (deckClock) deckClock.textContent = bjStr + " BJ · " + nyStr + " NY";
 
-  var isOpen = false;
-  try {
-    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
-    var map = {};
-    parts.forEach(function(p) { map[p.type] = p.value; });
-    var mins = (Number(map.hour) % 24) * 60 + Number(map.minute);
-    isOpen = ["Sat", "Sun"].indexOf(map.weekday) === -1 && mins >= 570 && mins < 960;
-  } catch (e) {}
-  var dot = document.getElementById("clockMarketDot");
-  var deckLbl = document.getElementById("deckMarketLabel");
-  if (dot) dot.classList.toggle("open", isOpen);
-  if (deckLbl) deckLbl.textContent = isOpen ? "US OPEN" : "US CLOSED";
-
   var greeting = document.getElementById("heroGreeting");
   var dateEl = document.getElementById("heroDate");
   var hr = now.getHours();
@@ -1613,165 +2524,1122 @@ function updateClockAndGreeting() {
   }
 }
 
-// --- Portfolio Analytics & Widgets ----------------------------------------
-function mask(s) { return privacyMode ? "••••" : s; }
+function updateHomeStatusChip() {
+  var chip = document.getElementById("homeStatusChip");
+  if (!chip) return;
+  var pending = todos.filter(function(t) { return !t.done; }).length;
+  var rssN = rssItems.length;
+  chip.textContent = "待办 " + pending + " 进行中 · RSS " + (rssN ? rssN + " 篇" : "待刷新");
+}
+
+// --- Hidden Owner Vault ---------------------------------------------------
 function fmtSigned(v) {
   if (!isFinite(v)) return "--";
   return (v >= 0 ? "+" : "-") + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
-function fmtShort(v) {
-  if (v >= 1000) return "$" + (v / 1000).toFixed(1) + "K";
-  return "$" + v.toFixed(0);
-}
+function maskVal(s) { return privacyMode ? "••••" : s; }
 
-function renderDonut(sorted, tv) {
-  var wrap = document.getElementById("pfDonutWrap");
-  var legend = document.getElementById("pfDonutLegend");
-  if (!wrap || !legend || tv <= 0) return;
-  var r = 56, cx = 74, cy = 74, sw = 18;
-  var circ = 2 * Math.PI * r;
-  var offset = 0;
-  var segs = sorted.map(function(item) {
-    var frac = item.mv / tv;
-    var len = Math.max(0, frac * circ - 3);
-    var html = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + item.color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + len.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" />';
-    offset += frac * circ;
-    return html;
-  }).join("");
-  wrap.innerHTML = '<svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="资产占比环形图">' +
-    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="' + sw + '" />' +
-    segs + '</svg>' +
-    '<div class="donut-center"><span class="donut-center-label">总市值</span><span class="donut-center-val">' + mask(fmtShort(tv)) + '</span></div>';
+function renderOwnerPortfolioStrip() {
+  var strip = document.getElementById("ownerPortfolioStrip");
+  var lockBtn = document.getElementById("lockVaultBtn");
+  if (strip) strip.hidden = !ownerUnlocked;
+  if (lockBtn) lockBtn.hidden = !ownerUnlocked;
+  if (!ownerUnlocked) return;
 
-  legend.innerHTML = sorted.map(function(item) {
-    var pct = (item.mv / tv) * 100;
-    return '<div class="legend-item">' +
-      '<span class="legend-name">' + escapeHtml(item.code) + '</span>' +
-      '<span class="legend-val"><span class="legend-tick" style="background:' + item.color + '"></span>' + pct.toFixed(1) + '%</span>' +
-    '</div>';
-  }).join("");
-}
-
-function renderBarChart(sorted) {
-  var el = document.getElementById("pfBarChart");
-  if (!el || !sorted.length) return;
-  var maxMv = Math.max.apply(Math, sorted.map(function(r) { return r.mv; })) || 1;
-  el.innerHTML = sorted.map(function(r, idx) {
-    var hPct = Math.max(18, Math.round((r.mv / maxMv) * 100));
-    var valTxt = mask(fmtShort(r.mv));
-    return '<div class="bar-col">' +
-      '<div class="bar-track">' +
-        '<div class="bar-fill' + (idx === 0 ? ' top' : '') + '" style="height:' + hPct + '%" title="' + escapeHtml(r.code) + ' ' + valTxt + '">' +
-          '<span class="bar-val">' + valTxt + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<span class="bar-label">' + escapeHtml(r.code) + '</span>' +
-    '</div>';
-  }).join("");
-}
-
-function renderPortfolioWidget() {
   var privBtn = document.getElementById("pfPrivacyBtn");
-  if (privBtn) {
-    privBtn.textContent = privacyMode ? "显示金额" : "隐藏金额";
-    privBtn.setAttribute("aria-pressed", privacyMode ? "true" : "false");
-  }
+  if (privBtn) privBtn.textContent = privacyMode ? "显示金额" : "隐藏金额";
+
+  var updatedEl = document.getElementById("pfMiniUpdated");
+  var totalEl = document.getElementById("pfMiniTotal");
+  var plEl = document.getElementById("pfMiniPL");
+  var tdEl = document.getElementById("pfMiniToday");
+
   var holdings = (cachedPortfolioData && Array.isArray(cachedPortfolioData.holdings)) ? cachedPortfolioData.holdings : [];
   var quotes = (cachedMarketData && cachedMarketData.quotes) || {};
-  var updatedEl = document.getElementById("pfWidgetUpdated");
   if (updatedEl && cachedMarketData && cachedMarketData.updatedAt) {
-    var d = new Date(cachedMarketData.updatedAt);
-    if (isFinite(d.getTime())) {
-      var mins = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
-      updatedEl.textContent = "快照更新于 " + (mins < 1 ? "刚刚" : (mins < 60 ? mins + " 分钟前" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })));
-    }
+    updatedEl.textContent = "快照 " + relativeTime(cachedMarketData.updatedAt);
   }
-  if (!holdings.length) return;
-
+  if (!holdings.length) {
+    if (totalEl) totalEl.textContent = "--";
+    if (plEl) { plEl.textContent = "--"; plEl.className = "owner-stat-val"; }
+    if (tdEl) { tdEl.textContent = "--"; tdEl.className = "owner-stat-val"; }
+    return;
+  }
   var tv = 0, tc = 0, todayPL = 0, todayBase = 0;
-  var rows = [];
-  holdings.forEach(function(item, idx) {
+  holdings.forEach(function(item) {
     var q = quotes[item.code];
     if (!q || !isFinite(Number(q.price))) return;
     var price = Number(q.price);
     var qty = Number(item.quantity || 0);
     var cost = Number(item.cost || 0);
-    var mv = price * qty;
-    tv += mv;
+    tv += price * qty;
     tc += cost * qty;
     var prev = q.previousClose != null && isFinite(Number(q.previousClose)) ? Number(q.previousClose) : NaN;
     var chg = isFinite(prev) && prev > 0 ? price - prev : (q.change != null ? Number(q.change) : 0);
-    var pct = isFinite(prev) && prev > 0 ? (chg / prev) * 100 : (q.changePct != null ? Number(q.changePct) : null);
     if (isFinite(chg)) {
       todayPL += chg * qty;
       if (isFinite(prev) && prev > 0) todayBase += prev * qty;
     }
-    rows.push({ code: item.code, name: item.name || item.code, price: price, mv: mv, pct: pct, color: PALETTE[idx % PALETTE.length] });
   });
-
   var tpl = tv - tc;
   var tplPct = tc > 0 ? (tpl / tc) * 100 : 0;
-  var todayPct = todayBase > 0 ? (todayPL / todayBase) * 100 : 0;
+  var tdPct = todayBase > 0 ? (todayPL / todayBase) * 100 : 0;
 
-  var elTV = document.getElementById("pfTotalVal");
-  var elTC = document.getElementById("pfTotalCost");
-  var elPL = document.getElementById("pfTotalPL");
-  var elPLP = document.getElementById("pfTotalPLPct");
-  var elTD = document.getElementById("pfTodayPL");
-  var elTDP = document.getElementById("pfTodayPLPct");
-  var hc = document.getElementById("pfHoldingsCount");
-  var lc = document.getElementById("pfListCount");
-
-  if (elTV) elTV.textContent = tv > 0 ? mask("$" + tv.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "--";
-  if (elTC) elTC.textContent = tc > 0 ? "Cost basis " + mask("$" + tc.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "成本 --";
-  if (elPL) elPL.textContent = tc > 0 ? mask(fmtSigned(tpl)) : "--";
-  if (elPLP) {
-    elPLP.textContent = tc > 0 ? (tplPct >= 0 ? "+" : "") + tplPct.toFixed(2) + "%" : "--";
-    elPLP.className = "kpi-badge " + (tc > 0 ? (tpl >= 0 ? "up" : "down") : "neutral");
+  if (totalEl) totalEl.textContent = tv > 0 ? maskVal("$" + tv.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "--";
+  if (plEl) {
+    plEl.textContent = tc > 0 ? maskVal(fmtSigned(tpl)) + " (" + (tplPct >= 0 ? "+" : "") + tplPct.toFixed(1) + "%)" : "--";
+    plEl.className = "owner-stat-val " + (tpl >= 0 ? "up" : "down");
   }
-  if (elTD) elTD.textContent = todayBase > 0 ? mask(fmtSigned(todayPL)) : "--";
-  if (elTDP) {
-    elTDP.textContent = todayBase > 0 ? (todayPct >= 0 ? "+" : "") + todayPct.toFixed(2) + "%" : "--";
-    elTDP.className = "kpi-badge " + (todayBase > 0 ? (todayPL >= 0 ? "up" : "down") : "neutral");
-  }
-  if (hc) hc.textContent = rows.length + " 项";
-  if (lc) lc.textContent = String(rows.length);
-
-  var sorted = rows.toSorted(function(a, b) { return b.mv - a.mv; });
-  renderBarChart(sorted);
-  renderDonut(sorted, tv);
-
-  var miniList = document.getElementById("pfMiniList");
-  if (miniList) {
-    miniList.innerHTML = sorted.map(function(r) {
-      var w = tv > 0 ? (r.mv / tv) * 100 : 0;
-      var cls = r.pct == null ? "neutral" : (r.pct >= 0 ? "up" : "down");
-      var pctText = r.pct == null ? "--" : (r.pct >= 0 ? "+" : "") + r.pct.toFixed(2) + "%";
-      return '<div class="mini-row">' +
-        '<div class="mini-id">' +
-          '<div class="mini-avatar" style="background:' + r.color + '">' + escapeHtml(r.code.slice(0, 2)) + '</div>' +
-          '<div style="min-width:0"><div class="mini-code">' + escapeHtml(r.code) + '</div><div class="mini-name">' + escapeHtml(r.name) + '</div></div>' +
-        '</div>' +
-        '<div class="mini-weight">' + w.toFixed(1) + '%</div>' +
-        '<div class="mini-price">$' + r.price.toFixed(2) + '</div>' +
-        '<div class="mini-pill ' + cls + '">' + pctText + '</div>' +
-      '</div>';
-    }).join("");
+  if (tdEl) {
+    tdEl.textContent = todayBase > 0 ? maskVal(fmtSigned(todayPL)) + " (" + (tdPct >= 0 ? "+" : "") + tdPct.toFixed(1) + "%)" : "--";
+    tdEl.className = "owner-stat-val " + (todayPL >= 0 ? "up" : "down");
   }
 }
 
-async function loadPortfolioWidgetData() {
+async function loadOwnerPortfolioData() {
+  if (!ownerUnlocked) return;
   try {
     var ts = Date.now();
     var pRes = await fetch("portfolio.json?t=" + ts);
     if (pRes.ok) cachedPortfolioData = await pRes.json();
     var mRes = await fetch("data/market.json?t=" + ts);
     if (mRes.ok) cachedMarketData = await mRes.json();
-    renderPortfolioWidget();
+    renderOwnerPortfolioStrip();
   } catch (e) {
-    var updatedEl = document.getElementById("pfWidgetUpdated");
-    if (updatedEl) updatedEl.textContent = "暂无法读取行情快照";
+    var updatedEl = document.getElementById("pfMiniUpdated");
+    if (updatedEl) updatedEl.textContent = "无法读取行情快照";
   }
+}
+
+function startOwnerSync() {
+  renderOwnerPortfolioStrip();
+  loadOwnerPortfolioData();
+  if (portfolioPollTimer) clearInterval(portfolioPollTimer);
+  portfolioPollTimer = setInterval(loadOwnerPortfolioData, 30 * 1000);
+}
+
+function unlockVault(remember) {
+  ownerUnlocked = true;
+  try {
+    if (remember) {
+      localStorage.setItem(VAULT_UNLOCK_KEY, "1");
+      sessionStorage.removeItem(VAULT_UNLOCK_KEY);
+    } else {
+      sessionStorage.setItem(VAULT_UNLOCK_KEY, "1");
+      localStorage.removeItem(VAULT_UNLOCK_KEY);
+    }
+  } catch (e) {}
+  renderPillNav();
+  startOwnerSync();
+  navigateTo("portfolio");
+}
+
+function lockVault() {
+  ownerUnlocked = false;
+  try {
+    localStorage.removeItem(VAULT_UNLOCK_KEY);
+    sessionStorage.removeItem(VAULT_UNLOCK_KEY);
+  } catch (e) {}
+  if (portfolioPollTimer) { clearInterval(portfolioPollTimer); portfolioPollTimer = null; }
+  cachedPortfolioData = null;
+  cachedMarketData = null;
+  var mount = document.getElementById("portfolioMount");
+  if (mount) mount.replaceChildren();
+  portfolioMounted = false;
+  renderOwnerPortfolioStrip();
+  if (activeAppId === "portfolio") navigateTo("home");
+  else renderPillNav();
+}
+
+function openVaultDialog(mode) {
+  var dialog = document.getElementById("vaultDialog");
+  var title = document.getElementById("vaultTitle");
+  var unlockForm = document.getElementById("vaultUnlockForm");
+  var changeForm = document.getElementById("vaultChangeForm");
+  var err1 = document.getElementById("vaultError");
+  var err2 = document.getElementById("vaultChangeError");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  if (err1) err1.textContent = "";
+  if (err2) err2.textContent = "";
+  if (mode === "change" && ownerUnlocked) {
+    if (title) title.textContent = "修改访问口令";
+    unlockForm.hidden = true;
+    changeForm.hidden = false;
+    changeForm.reset();
+    if (!dialog.open) dialog.showModal();
+    setTimeout(function() { document.getElementById("vaultOldPass").focus(); }, 10);
+  } else {
+    if (title) title.textContent = "私有空间验证";
+    unlockForm.hidden = false;
+    changeForm.hidden = true;
+    unlockForm.reset();
+    if (!dialog.open) dialog.showModal();
+    setTimeout(function() { document.getElementById("vaultPassInput").focus(); }, 10);
+  }
+}
+
+function initVault() {
+  var dialog = document.getElementById("vaultDialog");
+  enableDialogBackdropFallback(dialog);
+
+  var unlockForm = document.getElementById("vaultUnlockForm");
+  if (unlockForm) {
+    unlockForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var pass = document.getElementById("vaultPassInput").value || "";
+      var remember = document.getElementById("vaultRemember").checked;
+      var err = document.getElementById("vaultError");
+      if (sha256Hex(pass) === getVaultHash()) {
+        dialog.close();
+        unlockVault(remember);
+      } else {
+        if (err) err.textContent = "口令不正确，请重试。";
+        document.getElementById("vaultPassInput").select();
+      }
+    });
+  }
+
+  var changeForm = document.getElementById("vaultChangeForm");
+  if (changeForm) {
+    changeForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var oldP = document.getElementById("vaultOldPass").value || "";
+      var newP = document.getElementById("vaultNewPass").value || "";
+      var cfmP = document.getElementById("vaultConfirmPass").value || "";
+      var err = document.getElementById("vaultChangeError");
+      if (sha256Hex(oldP) !== getVaultHash()) { err.textContent = "当前口令不正确。"; return; }
+      if (newP.length < 4) { err.textContent = "新口令至少需要 4 位。"; return; }
+      if (newP !== cfmP) { err.textContent = "两次输入的新口令不一致。"; return; }
+      try { localStorage.setItem(VAULT_HASH_KEY, sha256Hex(newP)); } catch (ex) {}
+      dialog.close();
+    });
+  }
+
+  // Discreet trigger 1: Triple-click brand logo within 1400ms
+  var brand = document.getElementById("brandTrigger");
+  var clickTimes = [];
+  if (brand) {
+    brand.addEventListener("click", function() {
+      var now = Date.now();
+      clickTimes = clickTimes.filter(function(t) { return now - t < 1400; });
+      clickTimes.push(now);
+      if (clickTimes.length >= 3) {
+        clickTimes = [];
+        if (ownerUnlocked) navigateTo("portfolio");
+        else openVaultDialog("unlock");
+      }
+    });
+  }
+
+  // Discreet trigger 2: Ctrl+Shift+P / Cmd+Shift+P
+  document.addEventListener("keydown", function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "p") {
+      e.preventDefault();
+      if (ownerUnlocked) navigateTo("portfolio");
+      else openVaultDialog("unlock");
+    }
+  });
+
+  // Lock & change buttons
+  ["lockVaultBtn", "stripLockBtn", "portfolioLockBtn"].forEach(function(id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", lockVault);
+  });
+  var chgBtn = document.getElementById("changeVaultPassBtn");
+  if (chgBtn) chgBtn.addEventListener("click", function() { openVaultDialog("change"); });
+
+  var privBtn = document.getElementById("pfPrivacyBtn");
+  if (privBtn) {
+    privBtn.addEventListener("click", function() {
+      privacyMode = !privacyMode;
+      try { localStorage.setItem(PRIVACY_KEY, privacyMode ? "1" : "0"); } catch (e) {}
+      renderOwnerPortfolioStrip();
+    });
+  }
+
+  if (ownerUnlocked) startOwnerSync();
+}
+
+// --- Todo Module ----------------------------------------------------------
+var todos = [];
+var todoFilter = "all";
+var todoSort = "priority";
+var PRIO_WEIGHT = { high: 3, medium: 2, low: 1 };
+var PRIO_LABEL = { high: "高", medium: "中", low: "低" };
+
+function todayIso() {
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function loadTodos() {
+  try {
+    var raw = JSON.parse(localStorage.getItem(TODOS_KEY) || "null");
+    if (Array.isArray(raw)) { todos = raw; return; }
+  } catch (e) {}
+  todos = [
+    { id: "t1", title: "体验 PDF 压缩、图片转 PDF 和合并工具", category: "工作", priority: "high", due: todayIso(), done: false, createdAt: Date.now() - 3600000 },
+    { id: "t2", title: "在 RSS 资讯里添加自己常看的订阅源", category: "学习", priority: "medium", due: "", done: false, createdAt: Date.now() - 2400000 },
+    { id: "t3", title: "把常用网站整理到「常用导航」", category: "个人", priority: "low", due: "", done: true, createdAt: Date.now() - 1200000 }
+  ];
+}
+
+function saveTodos() { try { localStorage.setItem(TODOS_KEY, JSON.stringify(todos)); } catch (e) {} }
+
+function renderHomeTodoWidgets() {
+  var total = todos.length;
+  var doneCount = todos.filter(function(t) { return t.done; }).length;
+  var pendingList = todos.filter(function(t) { return !t.done; });
+  var pendingCount = pendingList.length;
+  var highCount = pendingList.filter(function(t) { return t.priority === "high"; }).length;
+  var rate = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+  var heroVal = document.getElementById("homeTodoHero");
+  var heroSub = document.getElementById("homeTodoSub");
+  var rateEl = document.getElementById("homeTodoRate");
+  var pendEl = document.getElementById("homeTodoPending");
+  var badgeEl = document.getElementById("homeTodoBadge");
+  var totalBadge = document.getElementById("homeTodoTotalBadge");
+
+  if (heroVal) heroVal.textContent = total > 0 && pendingCount === 0 ? "全部完成" : (doneCount + " / " + total);
+  if (heroSub) {
+    if (!total) heroSub.textContent = "暂无待办任务，点击下方开始记录";
+    else if (!pendingCount) heroSub.textContent = "太棒了，所有待办任务均已完成！";
+    else {
+      var top = pendingList.toSorted(function(a, b) { return (PRIO_WEIGHT[b.priority] || 0) - (PRIO_WEIGHT[a.priority] || 0); })[0];
+      heroSub.textContent = highCount > 0 ? ("优先：" + top.title + "（" + highCount + " 项高优先级）") : ("下一项：" + top.title);
+    }
+  }
+  if (rateEl) rateEl.textContent = rate + "%";
+  if (pendEl) pendEl.textContent = pendingCount + " 项待完成";
+  if (badgeEl) {
+    badgeEl.textContent = total === 0 ? "等待添加" : (pendingCount === 0 ? "已清零" : "今日进度");
+    badgeEl.className = "kpi-badge " + (pendingCount === 0 && total > 0 ? "up" : (highCount > 0 ? "down" : "neutral"));
+  }
+  if (totalBadge) totalBadge.textContent = total + " 项";
+
+  // Donut Chart
+  var wrap = document.getElementById("todoDonutWrap");
+  var legend = document.getElementById("todoDonutLegend");
+  if (wrap && legend) {
+    var groups = [
+      { label: "已完成", count: doneCount, color: "#6ee7b7" },
+      { label: "工作", count: pendingList.filter(function(t) { return t.category === "工作"; }).length, color: "#c084fc" },
+      { label: "个人", count: pendingList.filter(function(t) { return t.category === "个人"; }).length, color: "#38bdf8" },
+      { label: "学习", count: pendingList.filter(function(t) { return t.category === "学习"; }).length, color: "#facc15" }
+    ];
+    var r = 56, cx = 74, cy = 74, sw = 18;
+    var circ = 2 * Math.PI * r;
+    var offset = 0;
+    var segs = total > 0 ? groups.filter(function(g) { return g.count > 0; }).map(function(g) {
+      var frac = g.count / total;
+      var len = Math.max(0, frac * circ - (total === g.count ? 0 : 3));
+      var svg = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + g.color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + len.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" />';
+      offset += frac * circ;
+      return svg;
+    }).join("") : "";
+    wrap.innerHTML = '<svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="待办分布环形图">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="' + sw + '" />' +
+      segs + '</svg>' +
+      '<div class="donut-center"><span class="donut-center-label">已完成</span><span class="donut-center-val">' + rate + '%</span></div>';
+
+    legend.innerHTML = groups.map(function(g) {
+      return '<div class="legend-item">' +
+        '<span class="legend-name">' + g.label + '</span>' +
+        '<span class="legend-val"><span class="legend-tick" style="background:' + g.color + '"></span>' + g.count + ' 项</span>' +
+      '</div>';
+    }).join("");
+  }
+  updateHomeStatusChip();
+}
+
+function renderTodoUI() {
+  var total = todos.length;
+  var doneCount = todos.filter(function(t) { return t.done; }).length;
+  var rate = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+  var stats = document.getElementById("todoStatsText");
+  var fill = document.getElementById("todoProgressFill");
+  if (stats) stats.textContent = doneCount + " / " + total + " 已完成 (" + rate + "%)";
+  if (fill) fill.style.width = rate + "%";
+
+  var filtered = todos.filter(function(t) {
+    if (todoFilter === "active") return !t.done;
+    if (todoFilter === "done") return t.done;
+    return true;
+  });
+  var sorted = filtered.toSorted(function(a, b) {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    if (todoSort === "priority") {
+      var diff = (PRIO_WEIGHT[b.priority] || 0) - (PRIO_WEIGHT[a.priority] || 0);
+      if (diff !== 0) return diff;
+    }
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+
+  var list = document.getElementById("todoList");
+  if (list) {
+    var today = todayIso();
+    list.innerHTML = sorted.length
+      ? sorted.map(function(t) {
+          var isOverdue = !t.done && t.due && t.due < today;
+          var dueHtml = t.due ? '<span class="tag-pill' + (isOverdue ? ' overdue' : '') + '">' + (isOverdue ? "已逾期 · " : "") + escapeHtml(t.due) + '</span>' : '';
+          return '<div class="todo-row' + (t.done ? ' done' : '') + '">' +
+            '<input type="checkbox" class="todo-check" data-todo-toggle="' + escapeHtml(t.id) + '" ' + (t.done ? "checked" : "") + ' aria-label="完成 ' + escapeHtml(t.title) + '">' +
+            '<div class="todo-main">' +
+              '<div class="todo-text">' + escapeHtml(t.title) + '</div>' +
+              '<div class="todo-tags">' +
+                '<span class="tag-pill">' + escapeHtml(t.category || "工作") + '</span>' +
+                '<span class="tag-pill prio-' + escapeHtml(t.priority || "medium") + '">' + escapeHtml(PRIO_LABEL[t.priority] || "中") + '优先级</span>' +
+                dueHtml +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="link-del-btn" data-todo-del="' + escapeHtml(t.id) + '" aria-label="删除任务">&times;</button>' +
+          '</div>';
+        }).join("")
+      : '<div class="empty-state">当前筛选下没有待办事项。</div>';
+  }
+  renderHomeTodoWidgets();
+}
+
+function initTodoModule() {
+  loadTodos();
+  renderTodoUI();
+  var form = document.getElementById("addTodoForm");
+  var titleIn = document.getElementById("todoTitleInput");
+  if (titleIn) {
+    titleIn.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault();
+    });
+  }
+  if (form) {
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var title = (titleIn.value || "").trim();
+      if (!title) return;
+      todos.unshift({
+        id: "t" + Date.now(),
+        title: title,
+        category: document.getElementById("todoCatSelect").value || "工作",
+        priority: document.getElementById("todoPrioSelect").value || "medium",
+        due: document.getElementById("todoDueInput").value || "",
+        done: false,
+        createdAt: Date.now()
+      });
+      saveTodos();
+      titleIn.value = "";
+      document.getElementById("todoDueInput").value = "";
+      renderTodoUI();
+    });
+  }
+  var list = document.getElementById("todoList");
+  if (list) {
+    list.addEventListener("change", function(e) {
+      var cb = e.target.closest("[data-todo-toggle]");
+      if (!cb) return;
+      var id = cb.getAttribute("data-todo-toggle");
+      var t = todos.find(function(x) { return x.id === id; });
+      if (t) { t.done = cb.checked; saveTodos(); renderTodoUI(); }
+    });
+    list.addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-todo-del]");
+      if (!btn) return;
+      var id = btn.getAttribute("data-todo-del");
+      todos = todos.filter(function(x) { return x.id !== id; });
+      saveTodos(); renderTodoUI();
+    });
+  }
+  var fbar = document.getElementById("todoFilterBar");
+  if (fbar) {
+    fbar.addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-todo-filter]");
+      if (!btn) return;
+      todoFilter = btn.getAttribute("data-todo-filter");
+      fbar.querySelectorAll("[data-todo-filter]").forEach(function(b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderTodoUI();
+    });
+  }
+  var sortSel = document.getElementById("todoSortSelect");
+  if (sortSel) {
+    sortSel.addEventListener("change", function() { todoSort = sortSel.value; renderTodoUI(); });
+  }
+  var clearBtn = document.getElementById("clearDoneTodosBtn");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function() {
+      todos = todos.filter(function(x) { return !x.done; });
+      saveTodos(); renderTodoUI();
+    });
+  }
+}
+
+// --- RSS Feed Reader Module -----------------------------------------------
+var DEFAULT_FEEDS = [
+  { id: "f1", name: "少数派", url: "https://sspai.com/feed", color: "#fb7185" },
+  { id: "f2", name: "阮一峰的网络日志", url: "https://www.ruanyifeng.com/blog/atom.xml", color: "#38bdf8" },
+  { id: "f3", name: "Hacker News", url: "https://hnrss.org/frontpage", color: "#f97316" },
+  { id: "f4", name: "TechCrunch", url: "https://techcrunch.com/feed/", color: "#6ee7b7" }
+];
+var rssFeeds = [];
+var rssItems = [];
+var rssActiveFeed = "all";
+var rssKeyword = "";
+var rssLastSyncTs = 0;
+
+function loadRssState() {
+  try {
+    var rf = JSON.parse(localStorage.getItem(RSS_FEEDS_KEY) || "null");
+    rssFeeds = Array.isArray(rf) && rf.length ? rf : DEFAULT_FEEDS.slice();
+  } catch (e) { rssFeeds = DEFAULT_FEEDS.slice(); }
+  try {
+    var cache = JSON.parse(localStorage.getItem(RSS_CACHE_KEY) || "null");
+    if (cache && Array.isArray(cache.items)) {
+      rssItems = cache.items;
+      rssLastSyncTs = Number(cache.ts) || 0;
+    }
+  } catch (e) {}
+}
+
+function saveRssFeeds() { try { localStorage.setItem(RSS_FEEDS_KEY, JSON.stringify(rssFeeds)); } catch (e) {} }
+function saveRssCache() {
+  try { localStorage.setItem(RSS_CACHE_KEY, JSON.stringify({ ts: rssLastSyncTs, items: rssItems })); } catch (e) {}
+}
+
+function renderRssUI() {
+  var feedBar = document.getElementById("rssFeedBar");
+  if (feedBar) {
+    var allBtn = '<button type="button" class="rss-feed-pill' + (rssActiveFeed === "all" ? " active" : "") + '" data-rss-feed="all">全部 (' + rssItems.length + ')</button>';
+    var pills = rssFeeds.map(function(f) {
+      var active = rssActiveFeed === f.id ? " active" : "";
+      return '<span class="rss-feed-pill' + active + '" data-rss-feed="' + escapeHtml(f.id) + '">' +
+        '<span class="rss-dot" style="background:' + escapeHtml(f.color || "#c084fc") + '"></span>' +
+        '<span>' + escapeHtml(f.name) + '</span>' +
+        '<button type="button" class="rss-unsub" data-rss-del="' + escapeHtml(f.id) + '" aria-label="取消订阅 ' + escapeHtml(f.name) + '">&times;</button>' +
+      '</span>';
+    }).join("");
+    feedBar.innerHTML = allBtn + pills;
+  }
+
+  var kw = rssKeyword.trim().toLowerCase();
+  var filtered = rssItems.filter(function(it) {
+    if (rssActiveFeed !== "all" && it.feedId !== rssActiveFeed) return false;
+    if (kw && (it.title || "").toLowerCase().indexOf(kw) === -1 && (it.excerpt || "").toLowerCase().indexOf(kw) === -1) return false;
+    return true;
+  });
+
+  var grid = document.getElementById("rssGrid");
+  if (grid) {
+    grid.innerHTML = filtered.length
+      ? filtered.slice(0, 60).map(function(it) {
+          return '<a class="glass-card rss-card" href="' + escapeHtml(safeUrl(it.link)) + '" target="_blank" rel="noopener noreferrer">' +
+            '<div class="rss-card-top">' +
+              '<span class="rss-src-pill" style="background:' + escapeHtml(it.color || "#c084fc") + '">' + escapeHtml(it.feedName) + '</span>' +
+              '<span class="rss-mini-time">' + escapeHtml(relativeTime(it.pubDate)) + '</span>' +
+            '</div>' +
+            '<div class="rss-card-title">' + escapeHtml(it.title) + '</div>' +
+            '<div class="rss-card-desc">' + escapeHtml(it.excerpt || "点击查看原文详情 →") + '</div>' +
+            '<div class="rss-card-foot"><span>' + escapeHtml(it.author || "阅读全文") + '</span><span>&nearr;</span></div>' +
+          '</a>';
+        }).join("")
+      : '<div class="empty-state" style="grid-column:1 / -1;">' + (rssFeeds.length ? "暂无匹配资讯，点击「立即刷新」获取最新内容。" : "尚未添加订阅源。") + '</div>';
+  }
+
+  // Sync Home widgets
+  var cntEl = document.getElementById("homeRssCount");
+  var feedsEl = document.getElementById("homeRssFeeds");
+  var stripCnt = document.getElementById("homeRssStripCount");
+  var homeList = document.getElementById("homeRssList");
+  var syncEl = document.getElementById("rssSyncStatus");
+
+  if (cntEl) cntEl.textContent = rssItems.length ? (rssItems.length + " 篇") : "--";
+  if (feedsEl) feedsEl.textContent = rssFeeds.length + " 个订阅源";
+  if (stripCnt) stripCnt.textContent = rssItems.length ? String(rssItems.length) : "";
+  if (syncEl && rssLastSyncTs) syncEl.textContent = "更新于 " + relativeTime(new Date(rssLastSyncTs).toISOString());
+
+  if (homeList) {
+    homeList.innerHTML = rssItems.length
+      ? rssItems.slice(0, 4).map(function(it) {
+          return '<a class="rss-mini-row" href="' + escapeHtml(safeUrl(it.link)) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="rss-src-pill" style="background:' + escapeHtml(it.color || "#c084fc") + '">' + escapeHtml(it.feedName) + '</span>' +
+            '<span class="rss-mini-title">' + escapeHtml(it.title) + '</span>' +
+            '<span class="rss-mini-time">' + escapeHtml(relativeTime(it.pubDate)) + '</span>' +
+          '</a>';
+        }).join("")
+      : '<div class="empty-state">暂无资讯，点击右上角「刷新」加载。</div>';
+  }
+  updateHomeStatusChip();
+}
+
+async function fetchRssFeeds(force) {
+  if (!force && rssItems.length && (Date.now() - rssLastSyncTs < RSS_CACHE_TTL)) {
+    renderRssUI();
+    return;
+  }
+  var syncEl = document.getElementById("rssSyncStatus");
+  if (syncEl) syncEl.textContent = "正在同步订阅源...";
+  if (!rssFeeds.length) { rssItems = []; renderRssUI(); return; }
+
+  var results = await Promise.allSettled(rssFeeds.map(async function(f) {
+    var api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(f.url);
+    var res = await fetch(api);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var data = await res.json();
+    if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Invalid feed");
+    return data.items.slice(0, 12).map(function(item) {
+      return {
+        feedId: f.id,
+        feedName: f.name || (data.feed && data.feed.title) || "RSS",
+        color: f.color || "#c084fc",
+        title: stripHtmlToText(item.title || "无标题", 120),
+        link: safeUrl(item.link || ""),
+        pubDate: item.pubDate || "",
+        author: stripHtmlToText(item.author || "", 32),
+        excerpt: stripHtmlToText(item.description || item.content || "", 130)
+      };
+    });
+  }));
+
+  var merged = [];
+  var failCount = 0;
+  results.forEach(function(r) {
+    if (r.status === "fulfilled") merged = merged.concat(r.value);
+    else failCount++;
+  });
+
+  if (merged.length) {
+    rssItems = merged.toSorted(function(a, b) {
+      var ta = Date.parse(String(a.pubDate || "").replace(" ", "T")) || Date.parse(a.pubDate) || 0;
+      var tb = Date.parse(String(b.pubDate || "").replace(" ", "T")) || Date.parse(b.pubDate) || 0;
+      return tb - ta;
+    });
+    rssLastSyncTs = Date.now();
+    saveRssCache();
+  }
+  renderRssUI();
+  if (syncEl) {
+    if (!merged.length && failCount) syncEl.textContent = "同步失败，请稍后重试";
+    else if (failCount) syncEl.textContent = "已更新（" + failCount + " 个源暂时失败）";
+    else syncEl.textContent = "刚刚更新 · " + rssItems.length + " 篇";
+  }
+}
+
+function initRssModule() {
+  loadRssState();
+  renderRssUI();
+
+  var form = document.getElementById("addRssForm");
+  var urlIn = document.getElementById("rssUrlInput");
+  var nameIn = document.getElementById("rssNameInput");
+  if (form) {
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var rawUrl = (urlIn.value || "").trim();
+      if (!/^https?:\/\//i.test(rawUrl)) rawUrl = "https://" + rawUrl;
+      var valid = safeUrl(rawUrl);
+      if (valid === "#") return;
+      var host = valid;
+      try { host = new URL(valid).hostname.replace(/^www\./, ""); } catch (err) {}
+      var name = (nameIn.value || "").trim() || host;
+      var color = PALETTE[rssFeeds.length % PALETTE.length];
+      rssFeeds.push({ id: "f" + Date.now(), name: name, url: valid, color: color });
+      saveRssFeeds();
+      form.reset();
+      fetchRssFeeds(true);
+    });
+  }
+  var bar = document.getElementById("rssFeedBar");
+  if (bar) {
+    bar.addEventListener("click", function(e) {
+      var del = e.target.closest("[data-rss-del]");
+      if (del) {
+        e.stopPropagation();
+        var did = del.getAttribute("data-rss-del");
+        rssFeeds = rssFeeds.filter(function(f) { return f.id !== did; });
+        rssItems = rssItems.filter(function(it) { return it.feedId !== did; });
+        if (rssActiveFeed === did) rssActiveFeed = "all";
+        saveRssFeeds(); saveRssCache(); renderRssUI();
+        return;
+      }
+      var pill = e.target.closest("[data-rss-feed]");
+      if (pill) {
+        rssActiveFeed = pill.getAttribute("data-rss-feed");
+        renderRssUI();
+      }
+    });
+  }
+  var search = document.getElementById("rssSearchInput");
+  if (search) search.addEventListener("input", function() { rssKeyword = search.value || ""; renderRssUI(); });
+  var refBtn = document.getElementById("rssRefreshBtn");
+  if (refBtn) refBtn.addEventListener("click", function() { fetchRssFeeds(true); });
+  var homeRef = document.getElementById("homeRssRefreshBtn");
+  if (homeRef) homeRef.addEventListener("click", function() { fetchRssFeeds(true); });
+
+  fetchRssFeeds(false);
+}
+
+// --- PDF Toolkit Module (100% Client-Side, Lazy-Loaded) -------------------
+var pdfLibsPromise = null;
+var pdfActiveSub = "compress";
+var compPreset = "recommended";
+var compFile = null;
+var compResultUrl = null;
+var imgFiles = [];
+var imgResultUrl = null;
+var toImgFile = null;
+var toImgOutputs = [];
+var mergeFiles = [];
+var mergeResultUrl = null;
+
+var COMP_PRESETS = {
+  extreme: { scale: 1.0, quality: 0.48, label: "极限压缩" },
+  recommended: { scale: 1.35, quality: 0.68, label: "推荐压缩" },
+  light: { scale: 1.75, quality: 0.84, label: "轻度压缩" }
+};
+
+function loadScriptOnce(src) {
+  return new Promise(function(resolve, reject) {
+    var existing = document.querySelector('script[data-lazy-src="' + src + '"]');
+    if (existing) { resolve(); return; }
+    var s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.setAttribute("data-lazy-src", src);
+    s.onload = function() { resolve(); };
+    s.onerror = function() { s.remove(); reject(new Error("加载脚本失败: " + src)); };
+    document.head.appendChild(s);
+  });
+}
+
+function ensurePdfLibs() {
+  if (window.PDFLib && window.pdfjsLib) return Promise.resolve();
+  if (!pdfLibsPromise) {
+    var st = document.getElementById("pdfEngineStatus");
+    if (st) st.textContent = "正在加载 PDF 处理引擎...";
+    pdfLibsPromise = Promise.all([
+      loadScriptOnce("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"),
+      loadScriptOnce("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js")
+    ]).then(function() {
+      if (!window.PDFLib || !window.pdfjsLib) throw new Error("PDF 引擎未能正确初始化");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+      if (st) st.textContent = "本地 PDF 引擎已就绪";
+    }).catch(function(err) {
+      pdfLibsPromise = null;
+      if (st) st.textContent = "引擎加载失败，请检查网络";
+      throw err;
+    });
+  }
+  return pdfLibsPromise;
+}
+
+function switchPdfSubTab(sub) {
+  pdfActiveSub = sub;
+  document.querySelectorAll("#pdfSubTabs [data-pdf-sub]").forEach(function(b) {
+    var act = b.getAttribute("data-pdf-sub") === sub;
+    b.classList.toggle("active", act);
+    b.setAttribute("aria-selected", act ? "true" : "false");
+  });
+  ["compress", "img2pdf", "pdf2img", "merge"].forEach(function(k) {
+    var p = document.getElementById("pdfPanel-" + k);
+    if (p) p.hidden = (k !== sub);
+  });
+}
+
+function bindDropzone(zoneId, inputId, onFiles) {
+  var zone = document.getElementById(zoneId);
+  var input = document.getElementById(inputId);
+  if (!zone || !input) return;
+  input.addEventListener("change", function() {
+    if (input.files && input.files.length) onFiles(Array.from(input.files));
+    input.value = "";
+  });
+  ["dragenter", "dragover"].forEach(function(ev) {
+    zone.addEventListener(ev, function(e) { e.preventDefault(); zone.classList.add("dragover"); });
+  });
+  ["dragleave", "drop"].forEach(function(ev) {
+    zone.addEventListener(ev, function(e) { e.preventDefault(); zone.classList.remove("dragover"); });
+  });
+  zone.addEventListener("drop", function(e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      onFiles(Array.from(e.dataTransfer.files));
+    }
+  });
+}
+
+function canvasToBlob(canvas, mime, quality) {
+  return new Promise(function(resolve) { canvas.toBlob(resolve, mime, quality); });
+}
+
+function parsePageRange(str, maxPages) {
+  var s = String(str || "").trim();
+  if (!s) {
+    var all = [];
+    for (var i = 1; i <= maxPages; i++) all.push(i);
+    return all;
+  }
+  var set = {};
+  s.split(/[,，]/).forEach(function(part) {
+    var m = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if (!m) return;
+    var a = Math.max(1, Number(m[1]));
+    var b = m[2] ? Math.min(maxPages, Number(m[2])) : Math.min(maxPages, a);
+    for (var p = Math.min(a, b); p <= Math.max(a, b); p++) {
+      if (p >= 1 && p <= maxPages) set[p] = true;
+    }
+  });
+  var out = Object.keys(set).map(Number).toSorted(function(a, b) { return a - b; });
+  return out.length ? out : [1];
+}
+
+function loadImageElement(blob) {
+  return new Promise(function(resolve, reject) {
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function() { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = function() { URL.revokeObjectURL(url); reject(new Error("图片解码失败")); };
+    img.src = url;
+  });
+}
+
+function renderImgList() {
+  var list = document.getElementById("pdfImgList");
+  var btn = document.getElementById("pdfImgStartBtn");
+  var st = document.getElementById("pdfImgStatus");
+  if (btn) btn.disabled = imgFiles.length === 0;
+  if (st) st.textContent = imgFiles.length ? ("已添加 " + imgFiles.length + " 张图片，可调整顺序") : "尚未添加图片";
+  if (!list) return;
+  list.innerHTML = imgFiles.map(function(item, i) {
+    return '<div class="pdf-list-row">' +
+      '<div class="pdf-list-left">' +
+        '<img class="pdf-thumb-mini" src="' + escapeHtml(item.preview) + '" alt="">' +
+        '<div style="min-width:0"><div class="pdf-list-name">' + escapeHtml(item.file.name) + '</div><div class="pdf-list-size">' + formatBytes(item.file.size) + '</div></div>' +
+      '</div>' +
+      '<div class="pill-group">' +
+        '<button type="button" class="card-pill-btn" data-img-up="' + i + '" ' + (i === 0 ? "disabled" : "") + '>&uarr;</button>' +
+        '<button type="button" class="card-pill-btn" data-img-dn="' + i + '" ' + (i === imgFiles.length - 1 ? "disabled" : "") + '>&darr;</button>' +
+        '<button type="button" class="link-del-btn" data-img-del="' + i + '">&times;</button>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+function renderMergeList() {
+  var list = document.getElementById("pdfMergeList");
+  var btn = document.getElementById("pdfMergeStartBtn");
+  var st = document.getElementById("pdfMergeStatus");
+  if (btn) btn.disabled = mergeFiles.length < 2;
+  if (st) st.textContent = mergeFiles.length >= 2 ? ("已选 " + mergeFiles.length + " 个 PDF，可拖拽/排序后合并") : "请至少添加 2 个 PDF 文件";
+  if (!list) return;
+  list.innerHTML = mergeFiles.map(function(f, i) {
+    return '<div class="pdf-list-row">' +
+      '<div class="pdf-list-left">' +
+        '<span class="pdf-tile-icon" style="background:linear-gradient(135deg,#c4b5fd,#818cf8);width:32px;height:32px;font-size:10px;">PDF</span>' +
+        '<div style="min-width:0"><div class="pdf-list-name">' + escapeHtml(f.name) + '</div><div class="pdf-list-size">' + formatBytes(f.size) + '</div></div>' +
+      '</div>' +
+      '<div class="pill-group">' +
+        '<button type="button" class="card-pill-btn" data-mg-up="' + i + '" ' + (i === 0 ? "disabled" : "") + '>&uarr;</button>' +
+        '<button type="button" class="card-pill-btn" data-mg-dn="' + i + '" ' + (i === mergeFiles.length - 1 ? "disabled" : "") + '>&darr;</button>' +
+        '<button type="button" class="link-del-btn" data-mg-del="' + i + '">&times;</button>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+function clearToImgOutputs() {
+  toImgOutputs.forEach(function(o) { URL.revokeObjectURL(o.url); });
+  toImgOutputs = [];
+  var grid = document.getElementById("pdfToImgGrid");
+  if (grid) grid.replaceChildren();
+  var dlAll = document.getElementById("pdfToImgDownloadAllBtn");
+  if (dlAll) dlAll.hidden = true;
+}
+
+function initPdfModule() {
+  // Sub-tabs
+  var tabs = document.getElementById("pdfSubTabs");
+  if (tabs) {
+    tabs.addEventListener("click", function(e) {
+      var b = e.target.closest("[data-pdf-sub]");
+      if (b) switchPdfSubTab(b.getAttribute("data-pdf-sub"));
+    });
+  }
+  // Home quick launcher tiles
+  document.addEventListener("click", function(e) {
+    var tile = e.target.closest("[data-pdf-tab]");
+    if (!tile) return;
+    switchPdfSubTab(tile.getAttribute("data-pdf-tab"));
+    navigateTo("pdf");
+  });
+
+  // 1) Compress PDF
+  var compPresets = document.getElementById("pdfCompPresets");
+  if (compPresets) {
+    compPresets.addEventListener("click", function(e) {
+      var c = e.target.closest("[data-preset]");
+      if (!c) return;
+      compPreset = c.getAttribute("data-preset");
+      compPresets.querySelectorAll("[data-preset]").forEach(function(el) { el.classList.toggle("active", el === c); });
+    });
+  }
+  bindDropzone("pdfCompDrop", "pdfCompInput", function(files) {
+    var f = files.find(function(x) { return x.type === "application/pdf" || /\.pdf$/i.test(x.name); });
+    if (!f) return;
+    compFile = f;
+    var info = document.getElementById("pdfCompFileInfo");
+    if (info) {
+      info.hidden = false;
+      info.innerHTML = '<span class="pdf-file-badge">' + escapeHtml(f.name) + ' · ' + formatBytes(f.size) + '</span>';
+    }
+    document.getElementById("pdfCompStartBtn").disabled = false;
+    document.getElementById("pdfCompStatus").textContent = "已选择文件，点击「开始压缩」";
+    document.getElementById("pdfCompResult").hidden = true;
+  });
+  document.getElementById("pdfCompStartBtn").addEventListener("click", async function() {
+    if (!compFile) return;
+    var btn = this;
+    var st = document.getElementById("pdfCompStatus");
+    var pWrap = document.getElementById("pdfCompProgressWrap");
+    var pBar = document.getElementById("pdfCompProgressBar");
+    var resBox = document.getElementById("pdfCompResult");
+    btn.disabled = true; resBox.hidden = true; pWrap.hidden = false; pBar.style.width = "4%";
+    try {
+      st.textContent = "正在准备 PDF 压缩引擎...";
+      await ensurePdfLibs();
+      var preset = COMP_PRESETS[compPreset] || COMP_PRESETS.recommended;
+      var buf = await compFile.arrayBuffer();
+      var pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      var outDoc = await window.PDFLib.PDFDocument.create();
+      for (var p = 1; p <= pdf.numPages; p++) {
+        st.textContent = "正在压缩第 " + p + " / " + pdf.numPages + " 页（" + preset.label + "）...";
+        var page = await pdf.getPage(p);
+        var baseVp = page.getViewport({ scale: 1 });
+        var renderVp = page.getViewport({ scale: preset.scale });
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.floor(renderVp.width));
+        canvas.height = Math.max(1, Math.floor(renderVp.height));
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+        var jpgBlob = await canvasToBlob(canvas, "image/jpeg", preset.quality);
+        var jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+        var embedded = await outDoc.embedJpg(jpgBytes);
+        var outPage = outDoc.addPage([baseVp.width, baseVp.height]);
+        outPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+        pBar.style.width = Math.round((p / pdf.numPages) * 94) + "%";
+      }
+      st.textContent = "正在生成 PDF 文件...";
+      var outBytes = await outDoc.save();
+      var outBlob = new Blob([outBytes], { type: "application/pdf" });
+      if (compResultUrl) URL.revokeObjectURL(compResultUrl);
+      compResultUrl = URL.createObjectURL(outBlob);
+      var savedPct = ((compFile.size - outBlob.size) / compFile.size) * 100;
+      var outName = compFile.name.replace(/\.pdf$/i, "") + "-compressed.pdf";
+      pBar.style.width = "100%";
+      var note = savedPct > 0
+        ? ("体积减少 <strong>" + savedPct.toFixed(1) + "%</strong>（" + formatBytes(compFile.size) + " &rarr; " + formatBytes(outBlob.size) + "）")
+        : ("原文件已是极精简文本 PDF（" + formatBytes(compFile.size) + " &rarr; " + formatBytes(outBlob.size) + "），可尝试「极限压缩」");
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">压缩完成 · ' + pdf.numPages + ' 页</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">' + note + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(compResultUrl) + '" download="' + escapeHtml(outName) + '">下载压缩 PDF</a>';
+      resBox.hidden = false;
+      st.textContent = "处理完成";
+    } catch (err) {
+      st.textContent = "压缩失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+
+  // 2) Images to PDF
+  bindDropzone("pdfImgDrop", "pdfImgInput", function(files) {
+    files.forEach(function(f) {
+      if (!/^image\/(jpeg|png|webp)$/i.test(f.type)) return;
+      imgFiles.push({ file: f, preview: URL.createObjectURL(f) });
+    });
+    renderImgList();
+  });
+  document.getElementById("pdfImgList").addEventListener("click", function(e) {
+    var up = e.target.closest("[data-img-up]");
+    var dn = e.target.closest("[data-img-dn]");
+    var del = e.target.closest("[data-img-del]");
+    if (up) { var i = Number(up.getAttribute("data-img-up")); if (i > 0) { var t = imgFiles[i - 1]; imgFiles[i - 1] = imgFiles[i]; imgFiles[i] = t; renderImgList(); } }
+    if (dn) { var j = Number(dn.getAttribute("data-img-dn")); if (j < imgFiles.length - 1) { var t2 = imgFiles[j + 1]; imgFiles[j + 1] = imgFiles[j]; imgFiles[j] = t2; renderImgList(); } }
+    if (del) { var k = Number(del.getAttribute("data-img-del")); URL.revokeObjectURL(imgFiles[k].preview); imgFiles.splice(k, 1); renderImgList(); }
+  });
+  document.getElementById("pdfImgClearBtn").addEventListener("click", function() {
+    imgFiles.forEach(function(x) { URL.revokeObjectURL(x.preview); });
+    imgFiles = [];
+    renderImgList();
+    document.getElementById("pdfImgResult").hidden = true;
+  });
+  document.getElementById("pdfImgStartBtn").addEventListener("click", async function() {
+    if (!imgFiles.length) return;
+    var btn = this;
+    var st = document.getElementById("pdfImgStatus");
+    var resBox = document.getElementById("pdfImgResult");
+    var mode = document.getElementById("pdfImgPageMode").value;
+    btn.disabled = true; resBox.hidden = true;
+    try {
+      st.textContent = "正在加载 PDF 引擎...";
+      await ensurePdfLibs();
+      var doc = await window.PDFLib.PDFDocument.create();
+      for (var i = 0; i < imgFiles.length; i++) {
+        st.textContent = "正在处理第 " + (i + 1) + " / " + imgFiles.length + " 张图片...";
+        var f = imgFiles[i].file;
+        var embedded;
+        if (f.type === "image/jpeg") embedded = await doc.embedJpg(await f.arrayBuffer());
+        else if (f.type === "image/png") embedded = await doc.embedPng(await f.arrayBuffer());
+        else {
+          var imgEl = await loadImageElement(f);
+          var c = document.createElement("canvas");
+          c.width = imgEl.naturalWidth; c.height = imgEl.naturalHeight;
+          var cx = c.getContext("2d");
+          cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(imgEl, 0, 0);
+          var jb = await canvasToBlob(c, "image/jpeg", 0.92);
+          embedded = await doc.embedJpg(await jb.arrayBuffer());
+        }
+        if (mode === "a4") {
+          var pw = 595.28, ph = 841.89, pad = 28;
+          var scale = Math.min((pw - pad * 2) / embedded.width, (ph - pad * 2) / embedded.height);
+          var dw = embedded.width * scale, dh = embedded.height * scale;
+          var p = doc.addPage([pw, ph]);
+          p.drawImage(embedded, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+        } else {
+          var p2 = doc.addPage([embedded.width, embedded.height]);
+          p2.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
+        }
+      }
+      var bytes = await doc.save();
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      if (imgResultUrl) URL.revokeObjectURL(imgResultUrl);
+      imgResultUrl = URL.createObjectURL(blob);
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">合成完成 · ' + imgFiles.length + ' 页</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">文件大小：' + formatBytes(blob.size) + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(imgResultUrl) + '" download="images-merged.pdf">下载 PDF</a>';
+      resBox.hidden = false;
+      st.textContent = "生成成功";
+    } catch (err) {
+      st.textContent = "转换失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+
+  // 3) PDF to Images
+  bindDropzone("pdfToImgDrop", "pdfToImgInput", function(files) {
+    var f = files.find(function(x) { return x.type === "application/pdf" || /\.pdf$/i.test(x.name); });
+    if (!f) return;
+    toImgFile = f;
+    clearToImgOutputs();
+    var info = document.getElementById("pdfToImgFileInfo");
+    if (info) {
+      info.hidden = false;
+      info.innerHTML = '<span class="pdf-file-badge">' + escapeHtml(f.name) + ' · ' + formatBytes(f.size) + '</span>';
+    }
+    document.getElementById("pdfToImgStartBtn").disabled = false;
+    document.getElementById("pdfToImgStatus").textContent = "已选择文件，点击「开始转换」";
+  });
+  document.getElementById("pdfToImgStartBtn").addEventListener("click", async function() {
+    if (!toImgFile) return;
+    var btn = this;
+    var st = document.getElementById("pdfToImgStatus");
+    var grid = document.getElementById("pdfToImgGrid");
+    var dlAll = document.getElementById("pdfToImgDownloadAllBtn");
+    var fmt = document.getElementById("pdfToImgFormat").value;
+    var scale = Number(document.getElementById("pdfToImgScale").value) || 1.5;
+    var ext = fmt === "image/png" ? "png" : "jpg";
+    var baseName = toImgFile.name.replace(/\.pdf$/i, "");
+    btn.disabled = true; clearToImgOutputs();
+    try {
+      st.textContent = "正在加载 PDF 引擎...";
+      await ensurePdfLibs();
+      var pdf = await window.pdfjsLib.getDocument({ data: await toImgFile.arrayBuffer() }).promise;
+      var pages = parsePageRange(document.getElementById("pdfToImgRange").value, pdf.numPages);
+      for (var i = 0; i < pages.length; i++) {
+        var pgNo = pages[i];
+        st.textContent = "正在导出第 " + pgNo + " 页（" + (i + 1) + "/" + pages.length + "）...";
+        var page = await pdf.getPage(pgNo);
+        var vp = page.getViewport({ scale: scale });
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.floor(vp.width));
+        c.height = Math.max(1, Math.floor(vp.height));
+        var cx = c.getContext("2d");
+        cx.fillStyle = "#ffffff";
+        cx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: cx, viewport: vp }).promise;
+        var blob = await canvasToBlob(c, fmt, 0.92);
+        var url = URL.createObjectURL(blob);
+        var fname = baseName + "-p" + pgNo + "." + ext;
+        toImgOutputs.push({ url: url, name: fname, page: pgNo, size: blob.size });
+        var card = document.createElement("div");
+        card.className = "pdf-page-card";
+        card.innerHTML = '<img src="' + escapeHtml(url) + '" alt="第 ' + pgNo + ' 页">' +
+          '<div class="pdf-page-foot"><span>P' + pgNo + ' · ' + formatBytes(blob.size) + '</span>' +
+          '<a class="wb-iframe-link" href="' + escapeHtml(url) + '" download="' + escapeHtml(fname) + '">下载</a></div>';
+        grid.appendChild(card);
+      }
+      if (toImgOutputs.length > 1) dlAll.hidden = false;
+      st.textContent = "转换完成，共导出 " + toImgOutputs.length + " 张图片";
+    } catch (err) {
+      st.textContent = "转换失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+  document.getElementById("pdfToImgDownloadAllBtn").addEventListener("click", function() {
+    toImgOutputs.forEach(function(item, idx) {
+      setTimeout(function() {
+        var a = document.createElement("a");
+        a.href = item.url;
+        a.download = item.name;
+        a.click();
+      }, idx * 180);
+    });
+  });
+
+  // 4) Merge PDF
+  bindDropzone("pdfMergeDrop", "pdfMergeInput", function(files) {
+    files.forEach(function(f) {
+      if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) mergeFiles.push(f);
+    });
+    renderMergeList();
+  });
+  document.getElementById("pdfMergeList").addEventListener("click", function(e) {
+    var up = e.target.closest("[data-mg-up]");
+    var dn = e.target.closest("[data-mg-dn]");
+    var del = e.target.closest("[data-mg-del]");
+    if (up) { var i = Number(up.getAttribute("data-mg-up")); if (i > 0) { var t = mergeFiles[i - 1]; mergeFiles[i - 1] = mergeFiles[i]; mergeFiles[i] = t; renderMergeList(); } }
+    if (dn) { var j = Number(dn.getAttribute("data-mg-dn")); if (j < mergeFiles.length - 1) { var t2 = mergeFiles[j + 1]; mergeFiles[j + 1] = mergeFiles[j]; mergeFiles[j] = t2; renderMergeList(); } }
+    if (del) { var k = Number(del.getAttribute("data-mg-del")); mergeFiles.splice(k, 1); renderMergeList(); }
+  });
+  document.getElementById("pdfMergeClearBtn").addEventListener("click", function() {
+    mergeFiles = [];
+    renderMergeList();
+    document.getElementById("pdfMergeResult").hidden = true;
+  });
+  document.getElementById("pdfMergeStartBtn").addEventListener("click", async function() {
+    if (mergeFiles.length < 2) return;
+    var btn = this;
+    var st = document.getElementById("pdfMergeStatus");
+    var resBox = document.getElementById("pdfMergeResult");
+    btn.disabled = true; resBox.hidden = true;
+    try {
+      st.textContent = "正在加载 PDF 引擎...";
+      await ensurePdfLibs();
+      var merged = await window.PDFLib.PDFDocument.create();
+      var totalPages = 0;
+      for (var i = 0; i < mergeFiles.length; i++) {
+        st.textContent = "正在合并 (" + (i + 1) + "/" + mergeFiles.length + ")：" + mergeFiles[i].name;
+        var srcDoc = await window.PDFLib.PDFDocument.load(await mergeFiles[i].arrayBuffer());
+        var copied = await merged.copyPages(srcDoc, srcDoc.getPageIndices());
+        copied.forEach(function(p) { merged.addPage(p); });
+        totalPages += copied.length;
+      }
+      var outBytes = await merged.save();
+      var blob = new Blob([outBytes], { type: "application/pdf" });
+      if (mergeResultUrl) URL.revokeObjectURL(mergeResultUrl);
+      mergeResultUrl = URL.createObjectURL(blob);
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">合并完成 · 共 ' + totalPages + ' 页</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">文件大小：' + formatBytes(blob.size) + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(mergeResultUrl) + '" download="merged.pdf">下载合并 PDF</a>';
+      resBox.hidden = false;
+      st.textContent = "合并成功";
+    } catch (err) {
+      st.textContent = "合并失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
 }
 
 // --- Notes Module ---------------------------------------------------------
@@ -1784,7 +3652,7 @@ function loadNotes() {
     if (Array.isArray(raw) && raw.length) notes = raw;
   } catch (e) {}
   if (!notes.length) {
-    notes = [{ id: "n1", title: "欢迎使用工作台", body: "这是一个完全在本地浏览器运行的随手便签。\n后续想添加任何功能（待办清单、番茄钟、常用计算器等），随时告诉我！", updatedAt: Date.now() }];
+    notes = [{ id: "n1", title: "欢迎使用工作台", body: "所有便签、待办和 PDF 处理均在本地浏览器完成。\n后续需要新增小工具，随时告诉我！", updatedAt: Date.now() }];
   }
   activeNoteId = notes[0].id;
 }
@@ -1876,9 +3744,9 @@ function initNotesModule() {
 // --- Quick Links Module ---------------------------------------------------
 var DEFAULT_LINKS = [
   { id: "l1", name: "GitHub", url: "https://github.com", category: "开发" },
-  { id: "l2", name: "Yahoo Finance", url: "https://finance.yahoo.com", category: "金融" },
-  { id: "l3", name: "TradingView", url: "https://www.tradingview.com", category: "金融" },
-  { id: "l4", name: "Finnhub", url: "https://finnhub.io", category: "API" }
+  { id: "l2", name: "MDN Web Docs", url: "https://developer.mozilla.org", category: "文档" },
+  { id: "l3", name: "DeepL 翻译", url: "https://www.deepl.com/translator", category: "效率" },
+  { id: "l4", name: "Excalidraw", url: "https://excalidraw.com", category: "白板" }
 ];
 var links = [];
 
@@ -1900,7 +3768,7 @@ function renderLinksUI() {
     homeGrid.innerHTML = links.length
       ? links.slice(0, 6).map(function(l, i) {
           var bg = PALETTE[i % PALETTE.length];
-          return '<a class="sub-row" href="' + escapeHtml(safeUrl(l.url)) + '" target="_blank" rel="noopener">' +
+          return '<a class="sub-row" href="' + escapeHtml(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' +
             '<span class="sub-left">' +
               '<span class="sub-icon" style="background:' + bg + '">' + escapeHtml(l.name.slice(0, 1).toUpperCase()) + '</span>' +
               '<span style="min-width:0"><div class="sub-name">' + escapeHtml(l.name) + '</div><div class="sub-cat">' + escapeHtml(l.category || "书签") + '</div></span>' +
@@ -1915,14 +3783,14 @@ function renderLinksUI() {
       ? links.map(function(l) {
           return '<div class="glass-card link-card">' +
             '<div class="link-card-top">' +
-              '<a class="link-card-a" href="' + escapeHtml(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + escapeHtml(l.name) + ' &nearr;</a>' +
+              '<a class="link-card-a" href="' + escapeHtml(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.name) + ' &nearr;</a>' +
               '<button type="button" class="link-del-btn" data-del-link="' + escapeHtml(l.id) + '" title="删除书签" aria-label="删除 ' + escapeHtml(l.name) + '">&times;</button>' +
             '</div>' +
             '<div class="link-card-url">' + escapeHtml(l.url) + '</div>' +
             '<span class="link-cat-tag">' + escapeHtml(l.category || "未分类") + '</span>' +
           '</div>';
         }).join("")
-      : '<div style="font-size:13px;color:var(--text-dim);padding:8px 0;">还没有书签，可以在上方添加。</div>';
+      : '<div class="empty-state" style="grid-column:1 / -1;">还没有书签，可以在上方添加。</div>';
   }
 }
 
@@ -1961,24 +3829,23 @@ function initCommandPalette() {
   var input = document.getElementById("cmdInput");
   var listEl = document.getElementById("cmdList");
   if (!dialog || !input || !listEl || typeof dialog.showModal !== "function") return;
+  enableDialogBackdropFallback(dialog);
+
   var cmdItems = [];
   var selIdx = 0;
 
   function buildItems() {
-    var items = WORKBENCH_APPS.map(function(a) {
+    var items = getVisibleApps().map(function(a) {
       return { label: a.name, sub: a.group || "模块", run: function() { navigateTo(a.id); } };
     });
+    items.push({ label: "PDF 压缩", sub: "PDF 工具", run: function() { switchPdfSubTab("compress"); navigateTo("pdf"); } });
+    items.push({ label: "图片转 PDF", sub: "PDF 工具", run: function() { switchPdfSubTab("img2pdf"); navigateTo("pdf"); } });
+    items.push({ label: "PDF 转图片", sub: "PDF 工具", run: function() { switchPdfSubTab("pdf2img"); navigateTo("pdf"); } });
+    items.push({ label: "PDF 合并", sub: "PDF 工具", run: function() { switchPdfSubTab("merge"); navigateTo("pdf"); } });
     items.push({ label: "切换明暗主题", sub: "操作", run: toggleTheme });
-    items.push({
-      label: privacyMode ? "显示投资金额" : "隐藏投资金额",
-      sub: "操作",
-      run: function() {
-        privacyMode = !privacyMode;
-        try { localStorage.setItem(PRIVACY_KEY, privacyMode ? "1" : "0"); } catch (e) {}
-        renderPortfolioWidget();
-      }
-    });
-    items.push({ label: "新窗口打开独立投资监控", sub: "外链", run: function() { window.open("portfolio.html", "_blank", "noopener"); } });
+    if (ownerUnlocked) {
+      items.push({ label: "锁定并隐藏私有模块", sub: "安全", run: lockVault });
+    }
     return items;
   }
 
@@ -2026,11 +3893,8 @@ function initCommandPalette() {
     var btn = e.target.closest("[data-cmd-idx]");
     if (btn) execIndex(Number(btn.getAttribute("data-cmd-idx")));
   });
-  if (!("closedBy" in HTMLDialogElement.prototype)) {
-    dialog.addEventListener("click", function(e) { if (e.target === dialog) dialog.close(); });
-  }
   document.addEventListener("keydown", function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (dialog.open) dialog.close(); else openPalette();
     }
@@ -2056,25 +3920,38 @@ document.addEventListener("click", function(e) {
     navigateTo(goBtn.getAttribute("data-go"));
   }
 });
-document.getElementById("pfPrivacyBtn").addEventListener("click", function() {
-  privacyMode = !privacyMode;
-  try { localStorage.setItem(PRIVACY_KEY, privacyMode ? "1" : "0"); } catch (e) {}
-  renderPortfolioWidget();
-});
 
+initVault();
+initTodoModule();
+initRssModule();
+initPdfModule();
 initNotesModule();
 initLinksModule();
 initCommandPalette();
 
-var initialHash = (window.location.hash || "").replace(/^#/, "");
-navigateTo(WORKBENCH_APPS.some(function(a) { return a.id === initialHash; }) ? initialHash : "home", false);
-window.addEventListener("hashchange", function() {
+function routeFromHash() {
   var h = (window.location.hash || "").replace(/^#/, "");
-  if (h && WORKBENCH_APPS.some(function(a) { return a.id === h; })) navigateTo(h, false);
-});
+  if (h === "vault") {
+    navigateTo(ownerUnlocked ? "portfolio" : "home", false);
+    if (!ownerUnlocked) openVaultDialog("unlock");
+    return;
+  }
+  if (h === "portfolio" && !ownerUnlocked) {
+    navigateTo("home", false);
+    openVaultDialog("unlock");
+    return;
+  }
+  var ok = getVisibleApps().some(function(a) { return a.id === h; });
+  navigateTo(ok ? h : "home", false);
+}
 
-loadPortfolioWidgetData();
-setInterval(loadPortfolioWidgetData, 30 * 1000);
+routeFromHash();
+window.addEventListener("hashchange", routeFromHash);
+  </script>
+  <script type="module">
+    if (!("commandForElement" in HTMLButtonElement.prototype)) {
+      import("https://esm.run/invokers-polyfill");
+    }
   </script>
 </body>
 </html>
