@@ -335,6 +335,54 @@ async function finnhubQuote(symbol, apiKey) {
   };
 }
 
+
+// --- Near-real-time mode -------------------------------------------------
+// --auto (server cron, every minute): quotes-only Finnhub refresh most
+// minutes, full update (history + FX + fallbacks) every 15 minutes.
+// --quotes-only: force the fast path. No flag: full update (GitHub Actions).
+function writeSnapshotAtomic(snapshot) {
+  fs.mkdirSync(path.dirname(marketFile), { recursive: true });
+  const tmpFile = `${marketFile}.tmp-${process.pid}`;
+  fs.writeFileSync(tmpFile, `${JSON.stringify(snapshot, null, 2)}\n`);
+  fs.renameSync(tmpFile, marketFile);
+}
+
+const lockFile = path.join(__dirname, '.update-market.lock');
+function acquireLock() {
+  try {
+    const stat = fs.statSync(lockFile);
+    if (Date.now() - stat.mtimeMs < 90 * 1000) return false;
+  } catch (error) {}
+  try { fs.writeFileSync(lockFile, String(process.pid)); } catch (error) {}
+  return true;
+}
+function releaseLock() {
+  try { fs.unlinkSync(lockFile); } catch (error) {}
+}
+
+async function quotesOnlyUpdate() {
+  const apiKey = finnhubApiKey();
+  if (!apiKey) throw new Error('FINNHUB_API_KEY not configured; refusing quotes-only update');
+  let previousSnapshot = {};
+  try { previousSnapshot = JSON.parse(fs.readFileSync(marketFile, 'utf8')); } catch (error) {}
+  const usItems = items.filter(item => item.market === 'US');
+  const results = await Promise.all(usItems.map(async item => {
+    try { return [item.code, await finnhubQuote(item.code, apiKey)]; }
+    catch (error) { console.warn(`${item.code}: Finnhub: ${error.message}`); return [item.code, null]; }
+  }));
+  const fresh = {};
+  results.forEach(([code, quote]) => { if (quote) fresh[code] = quote; });
+  if (!Object.keys(fresh).length) throw new Error('No Finnhub quotes returned; keeping previous snapshot');
+  writeSnapshotAtomic({
+    updatedAt: new Date().toISOString(),
+    quotes: Object.assign({}, previousSnapshot.quotes || {}, fresh),
+    history: previousSnapshot.history || {},
+    fx: previousSnapshot.fx || {},
+    fxHistory: previousSnapshot.fxHistory || {}
+  });
+  console.log(`Quotes-only update: ${Object.keys(fresh).length}/${usItems.length} Finnhub quotes`);
+}
+
 async function main() {
   const quotes = {};
   const cnItems = items.filter(item => item.market === 'CN');
@@ -430,8 +478,23 @@ async function main() {
   const mergedHistory = Object.assign({}, previousHistory, newHistory);
   const mergedFx = Object.assign({}, previousFx, fx);
   const mergedFxHistory = Object.assign({}, previousFxHistory, fxHistory);
-  fs.mkdirSync(path.dirname(marketFile), { recursive: true });
-  fs.writeFileSync(marketFile, `${JSON.stringify({ updatedAt: new Date().toISOString(), quotes: mergedQuotes, history: mergedHistory, fx: mergedFx, fxHistory: mergedFxHistory }, null, 2)}\n`);
+  writeSnapshotAtomic({ updatedAt: new Date().toISOString(), quotes: mergedQuotes, history: mergedHistory, fx: mergedFx, fxHistory: mergedFxHistory });
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+async function run() {
+  const args = process.argv.slice(2);
+  const quotesOnly = args.includes('--quotes-only')
+    || (args.includes('--auto') && new Date().getUTCMinutes() % 15 !== 0);
+  if (!acquireLock()) {
+    console.log('Previous update still running; skipping this minute');
+    return;
+  }
+  try {
+    if (quotesOnly) await quotesOnlyUpdate();
+    else await main();
+  } finally {
+    releaseLock();
+  }
+}
+
+run().catch(error => { console.error(error); process.exitCode = 1; });
