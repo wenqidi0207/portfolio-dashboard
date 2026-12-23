@@ -1577,11 +1577,209 @@
       .dino-game-canvas { min-height: 130px; }
     }
 
+
+    /* Mobile layout polish (phones only; desktop unchanged) */
+    @media (max-width: 640px) {
+      .container { padding: 0 14px 40px; }
+      .header { gap: 10px; padding: 14px 0 12px; margin-bottom: 16px; }
+      .brand-icon { width: 32px; height: 32px; border-radius: 9px; }
+      .header h1 { font-size: 17px; }
+      .brand-sub { font-size: 10.5px; }
+      .header-right { width: 100%; justify-content: flex-start; gap: 8px; }
+      .market-pill { order: 1; }
+      .last-update { order: 2; margin-left: auto; max-width: none; }
+      .status-dot { order: 3; }
+      .header-actions {
+        order: 4;
+        flex-basis: 100%;
+        margin-left: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr 40px 1.25fr;
+        gap: 8px;
+      }
+      .header-actions .header-pill-btn,
+      .header-actions .refresh-btn { height: 38px; padding: 0 8px; font-size: 13px; }
+      .header-actions .theme-btn { width: 40px; height: 38px; }
+
+      .summary-row { gap: 10px; margin-bottom: 20px; grid-auto-rows: 1fr; }
+      .summary-card { min-height: 0; padding: 14px; justify-content: flex-start; }
+      .summary-card .label { font-size: 11px; margin-bottom: 6px; }
+      .summary-card .value, .summary-card.hero .value { font-size: 20px; white-space: nowrap; }
+      .summary-card .sub { font-size: 11px; margin-top: 6px; }
+      .summary-card .sub.up, .summary-card .sub.down {
+        font-size: 10.5px; padding: 3px 8px; white-space: nowrap;
+      }
+      .best-stock-name { font-size: 15px !important; line-height: 1.3; white-space: normal; }
+      .best-code { margin-top: 2px; }
+
+      .dashboard-insights { margin-bottom: 24px; }
+      .profit-trend-header { flex-direction: column; align-items: stretch; gap: 8px; }
+      .profit-trend-controls { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+      .profit-trend-meta { font-size: 10.5px; white-space: nowrap; }
+      .range-btn { padding: 6px 9px; }
+      .profit-trend-frame { padding: 14px 12px 10px; }
+      .profit-trend-summary { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .profit-trend-caption { font-size: 11px; }
+      .profit-trend-stats { width: 100%; justify-content: space-between; gap: 10px; font-size: 11.5px; }
+      .profit-trend-value { font-size: 19px; }
+      .profit-trend-chart { height: 200px; }
+      .profit-trend-tooltip { min-width: 160px; }
+
+      .section-heading { flex-direction: column; align-items: stretch; gap: 10px; }
+      .holdings-controls { width: 100%; flex-wrap: nowrap; }
+      .holdings-sort-wrap { flex: 1; min-width: 0; }
+      .holdings-sort-wrap .custom-select-trigger { width: 100%; height: 36px; }
+      .allocation-panel { padding: 14px; }
+      .holding-stack-card { padding: 14px; }
+      .holdings-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .holdings-table { min-width: 560px; }
+
+      .watchlist-header { flex-direction: column; align-items: stretch; gap: 10px; }
+      .watchlist-search-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 40px auto;
+        gap: 8px;
+        width: 100%;
+      }
+      .watchlist-input { width: auto; min-width: 0; height: 38px; font-size: 16px; }
+      .stock-card { padding: 14px; }
+
+      .fx-converter-card { padding: 14px; }
+      .fx-input-custom { font-size: 16px; }
+      .fx-market-row { padding: 12px; }
+      .fx-market-rate { font-size: 17px; }
+      .dino-game-header { flex-wrap: wrap; gap: 8px; }
+    }
+
+
+    /* Animation pack */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(420px 300px at 15% 10%, rgba(96, 165, 250, 0.13), transparent 65%),
+        radial-gradient(460px 320px at 88% 22%, rgba(52, 211, 153, 0.09), transparent 65%),
+        radial-gradient(520px 380px at 50% 95%, rgba(99, 102, 241, 0.10), transparent 65%);
+      animation: ambientDrift 26s ease-in-out infinite alternate;
+    }
+    @keyframes ambientDrift {
+      from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      to { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
+    }
+    .container { position: relative; z-index: 1; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header { animation: fadeUp .5s var(--ease-smooth) both; }
+    .summary-card { animation: fadeUp .55s var(--ease-smooth) both; }
+    .summary-row .summary-card:nth-child(1) { animation-delay: .05s; }
+    .summary-row .summary-card:nth-child(2) { animation-delay: .12s; }
+    .summary-row .summary-card:nth-child(3) { animation-delay: .19s; }
+    .summary-row .summary-card:nth-child(4) { animation-delay: .26s; }
+    .brand-icon { animation: brandGlow 3.2s ease-in-out infinite; }
+    @keyframes brandGlow {
+      0%, 100% { box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+      50% { box-shadow: 0 4px 22px rgba(96, 165, 250, 0.55); }
+    }
+    .best-badge { animation: badgePulse 2.4s ease-in-out infinite; }
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .summary-card::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      left: -70%;
+      width: 45%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.07), transparent);
+      transform: skewX(-18deg);
+      transition: left .7s ease;
+      pointer-events: none;
+    }
+    .summary-card:hover::before, .summary-card:active::before { left: 125%; }
+
+    @keyframes flashUp {
+      0% { color: var(--up); text-shadow: 0 0 18px rgba(52, 211, 153, 0.65); transform: scale(1.045); }
+      100% { text-shadow: none; transform: scale(1); }
+    }
+    @keyframes flashDown {
+      0% { color: var(--down); text-shadow: 0 0 18px rgba(251, 113, 133, 0.65); transform: scale(1.045); }
+      100% { text-shadow: none; transform: scale(1); }
+    }
+    .summary-card .value { transform-origin: left center; }
+    .summary-card .value.flash-up { animation: flashUp .9s ease-out; }
+    .summary-card .value.flash-down { animation: flashDown .9s ease-out; }
+
+    .profit-trend-line.draw-in {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawLine 1.4s ease-out forwards;
+    }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    .profit-trend-area.draw-in { animation: areaFade 1.4s ease-out both; }
+    @keyframes areaFade { from { opacity: 0; } to { opacity: 1; } }
+    .profit-trend-dot.latest { animation: latestPulse 2s ease-in-out infinite; }
+    @keyframes latestPulse {
+      0%, 100% { stroke-width: 2; }
+      50% { stroke-width: 4.5; }
+    }
+
+    .reveal { opacity: 0; transform: translateY(16px); }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .6s ease, transform .6s var(--ease-smooth);
+    }
+
+    .header-pill-btn:active, .refresh-btn:active, .theme-btn:active,
+    .range-btn:active, .star-btn:active, .dino-game-btn:active {
+      transform: scale(0.95);
+    }
+    .refresh-btn:disabled { animation: syncPulse 1s ease-in-out infinite; }
+    @keyframes syncPulse {
+      0%, 100% { opacity: .55; }
+      50% { opacity: .9; }
+    }
+    .stock-card:active, .holding-stack-card:active { transform: scale(0.99); }
+
+
+    /* Dropdown stacking fix: menus must paint above following panels */
+    .section-heading { position: relative; z-index: 40; }
+    .allocation-panel { position: relative; z-index: 1; }
+    .custom-select.open { z-index: 200; }
+    .custom-select-menu { z-index: 200; }
+    .holdings-sort-wrap .custom-select-menu { left: 0; right: auto; width: 100%; min-width: 220px; }
+
+    @media (max-width: 640px) {
+      .holding-stack-card .hs-identity { grid-row: 1; grid-column: 1; }
+      .holding-stack-card .hs-price-cell { grid-row: 1; grid-column: 2; align-self: start; }
+      .holding-stack-card .hs-metrics-wrap { grid-row: 2; grid-column: 1 / -1; }
+      .hs-name {
+        font-size: 14.5px;
+        line-height: 1.3;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .holding-stack-card .stock-price { font-size: 20px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .status-dot, .market-pill-dot,
-      .summary-card, .profit-trend-frame, .stock-card, .holding-stack-card, .fx-converter-card, .fx-market-board {
+      .status-dot, .market-pill-dot, body::before, .brand-icon, .best-badge,
+      .header, .summary-card, .profit-trend-frame, .stock-card, .holding-stack-card, .fx-converter-card, .fx-market-board,
+      .profit-trend-line.draw-in, .profit-trend-area.draw-in, .profit-trend-dot.latest,
+      .summary-card .value.flash-up, .summary-card .value.flash-down, .refresh-btn:disabled {
         animation: none !important;
       }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -1795,7 +1993,7 @@
 
   <script>
 var PORTFOLIO_FILE = "portfolio.json";
-var REFRESH_INTERVAL = 5 * 60 * 1000;
+var REFRESH_INTERVAL = 30 * 1000;
 var portfolio = null;
 var priceCache = {};
 var HISTORY_CACHE_KEY = "portfolio-history-v1";
@@ -2287,6 +2485,17 @@ function renderStockCard(sym, isHolding, totalMarketValue) {
   '</div>';
 }
 
+function flashValue(id, numeric) {
+  var el = document.getElementById(id);
+  if (!el || !isFinite(numeric)) return;
+  var prev = el.dataset.rawValue;
+  el.dataset.rawValue = String(numeric);
+  if (prev === undefined || prev === "" || Number(prev) === numeric) return;
+  el.classList.remove("flash-up", "flash-down");
+  void el.offsetWidth;
+  el.classList.add(numeric > Number(prev) ? "flash-up" : "flash-down");
+}
+
 function renderSummary(holdings) {
   var tv = 0, tc = 0, tpl = 0, todayPL = 0, todayBase = 0, bestD = null;
   for (var i = 0; i < holdings.length; i++) {
@@ -2319,17 +2528,20 @@ function renderSummary(holdings) {
   document.getElementById("totalValue").textContent = tv > 0 ? maskVal(dPrefix + tv.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "--";
   document.getElementById("totalPL").textContent = tc > 0 ? "Cost basis " + maskVal(dPrefix + tc.toLocaleString("en-US", { maximumFractionDigits: 0 })) : "--";
   document.getElementById("totalPL").className = "sub";
+  flashValue("totalValue", tv);
 
   document.getElementById("totalPLValue").textContent = tc > 0 ? maskVal(fmtMoney(tpl, displayCurrency)) : "--";
   document.getElementById("totalPLValue").className = tc > 0 ? ("value " + cls(tpl)) : "value";
   document.getElementById("totalPLPct").textContent = tc > 0 ? fmt(tplp) + "% total return" : "--";
   document.getElementById("totalPLPct").className = tc > 0 ? ("sub " + cls(tpl)) : "sub";
+  flashValue("totalPLValue", tpl);
 
   var todayPct = todayBase > 0 ? (todayPL / todayBase) * 100 : 0;
   document.getElementById("todayPLValue").textContent = bestD ? maskVal(fmtMoney(todayPL, displayCurrency)) : "--";
   document.getElementById("todayPLValue").className = bestD ? ("value " + cls(todayPL)) : "value";
   document.getElementById("todayPLPct").textContent = bestD ? fmt(todayPct) + "% vs previous close" : "--";
   document.getElementById("todayPLPct").className = bestD ? ("sub " + cls(todayPL)) : "sub";
+  flashValue("todayPLValue", todayPL);
 
   var bestStockEl = document.getElementById("bestStock");
   var bestCodeEl = document.getElementById("bestCode");
@@ -3052,6 +3264,9 @@ function renderProfitTrend(holdings, results) {
   }).join('');
 
   var latest = values[values.length - 1];
+  var drawSig = profitTrendMode + "|" + profitTrendRange;
+  var drawClass = window.__profitDrawSig === drawSig ? "" : " draw-in";
+  window.__profitDrawSig = drawSig;
   frame.innerHTML =
     '<div class="profit-trend-summary">' +
       '<span class="profit-trend-caption">Latest ' + (profitTrendMode === "pct" ? "return" : "total profit") + ' &middot; hover or focus a point</span>' +
@@ -3064,8 +3279,8 @@ function renderProfitTrend(holdings, results) {
     '<div class="profit-trend-tooltip" role="status" aria-live="polite"><div class="profit-trend-tooltip-date"></div><div class="profit-trend-tooltip-value"></div><div class="profit-trend-tooltip-change"></div></div>' +
     '<svg class="profit-trend-chart" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Total portfolio profit trend">' +
       defs + grid + zeroLine + xLabels +
-      '<path d="' + areaPath + '" fill="url(#profitAreaGrad)" />' +
-      '<path class="profit-trend-line ' + lineClass + '" d="' + path + '" />' +
+      '<path class="profit-trend-area' + drawClass + '" d="' + areaPath + '" fill="url(#profitAreaGrad)" />' +
+      '<path class="profit-trend-line ' + lineClass + drawClass + '" pathLength="100" d="' + path + '" />' +
       '<line class="profit-trend-crosshair" id="profitTrendCrosshair" x1="' + x(values.length - 1).toFixed(1) + '" x2="' + x(values.length - 1).toFixed(1) + '" y1="' + top + '" y2="' + (height - bottom) + '" visibility="hidden" />' +
       dots + hitAreas +
     '</svg>';
@@ -3826,7 +4041,7 @@ async function fetchSnapshot(forceFX) {
       if (needsLiveHoldings) refreshHoldingQuotes(holdings);
       refreshProfitTrend(holdings);
       await refreshFXData(Boolean(forceFX));
-      var snapshotFresh = typeof snapshotDate !== "undefined" && snapshotDate && isFinite(snapshotDate.getTime()) && (Date.now() - snapshotDate.getTime() < 20 * 60 * 1000);
+      var snapshotFresh = typeof snapshotDate !== "undefined" && snapshotDate && isFinite(snapshotDate.getTime()) && (Date.now() - snapshotDate.getTime() < 3 * 60 * 1000);
       ensureWatchlistQuotes(!snapshotFresh);
     } catch (e) {
       console.error("Render error:", e);
@@ -3937,7 +4152,20 @@ if (swapBtn) {
 document.getElementById("refreshBtn").onclick = function() { fetchSnapshot(true); };
 initDinoGame();
 fetchSnapshot(false);
-setInterval(function() { fetchSnapshot(true); }, REFRESH_INTERVAL);
+setInterval(function() { fetchSnapshot(false); }, REFRESH_INTERVAL);
+(function initReveal() {
+  var els = document.querySelectorAll(".profit-trend, .allocation-panel, .fx-converter-card, .fx-market-board, .dino-game, .section-heading, .watchlist-header");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(function(el) { el.classList.add("reveal"); io.observe(el); });
+})();
   </script>
 </body>
 </html>
