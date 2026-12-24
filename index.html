@@ -824,84 +824,25 @@
     .owner-stat-val.up { color: var(--up); }
     .owner-stat-val.down { color: var(--down); }
 
-    /* Right Column: Layered Card Deck + Bookmarks + Quick Note */
-    .deck-visual {
-      position: relative;
-      height: 158px;
-      margin: 4px 0 6px;
-    }
-    .deck-layer {
+    /* Account button status indicator */
+    .wb-account-btn { position: relative; }
+    .account-online-dot {
       position: absolute;
-      left: 10px;
-      right: 10px;
-      height: 92px;
-      border-radius: 18px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      font-family: var(--data-font);
-      font-size: 11px;
-      font-weight: 700;
-      color: #0b0d12;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
-    }
-    .deck-layer.l1 {
-      top: 0;
-      left: 24px;
-      right: 24px;
-      background: linear-gradient(125deg, #fca5a5, #fdba74);
-    }
-    .deck-layer.l2 {
-      top: 22px;
-      left: 14px;
-      right: 14px;
-      background: linear-gradient(125deg, #93c5fd, #bef264);
-    }
-    .deck-layer.l3 {
-      top: 44px;
-      left: 4px;
-      right: 4px;
-      background: linear-gradient(125deg, #c084fc, #818cf8);
-      color: #ffffff;
-    }
-    .deck-frost {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 78px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: var(--text);
-    }
-    .deck-frost-top {
-      font-family: var(--data-font);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: .04em;
-    }
-    .deck-frost-bot {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-dim);
-      font-family: var(--data-font);
+      right: 6px;
+      bottom: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
     }
 
     .sub-list {
       display: flex;
       flex-direction: column;
       gap: 9px;
-      margin-top: 10px;
+      margin-top: 0;
     }
     .sub-row {
       display: flex;
@@ -1222,9 +1163,149 @@
     .pdf-drop-hint { font-size: 12px; color: var(--text-dim); }
     .pdf-preset-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
+    .pdf-sliders-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+    }
+    .pdf-slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pdf-slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+    .pdf-slider-head strong {
+      font-family: var(--data-font);
+      color: var(--text);
+    }
+    .pdf-range {
+      width: 100%;
+      accent-color: #8b5cf6;
+      cursor: pointer;
+    }
+    .pdf-preview-sheet {
+      width: 100%;
+      max-height: 460px;
+      overflow: auto;
+      background: #ffffff;
+      color: #111827;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      padding: 18px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .pdf-preview-sheet .docx-wrapper {
+      background: transparent !important;
+      padding: 8px !important;
+    }
+    .pdf-preview-sheet .docx-wrapper > section.docx {
+      margin: 0 auto 16px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+    }
+    .pdf-excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+    .pdf-excel-table caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 13px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .pdf-excel-table th, .pdf-excel-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    .pdf-excel-table tr:first-child td {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    .pdf-html-textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      color: var(--text);
+      font-family: var(--data-font);
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      outline: none;
+    }
+    .pdf-html-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .pdf-preview-frame {
+      width: 100%;
+      height: 380px;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+    .pdf-sheet-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 8px 0;
+    }
+    .vault-status-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--up-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--up);
+    }
+    .btn-ghost-danger {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      background: var(--down-soft);
+      color: var(--down);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost-danger:hover { opacity: .88; }
+    .btn-ghost-neutral {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost-neutral:hover { background: var(--glass-strong); border-color: var(--glass-border-hover); }
     .pdf-preset-card {
       display: flex;
       flex-direction: column;
@@ -1663,7 +1744,8 @@
       .todo-form { grid-template-columns: 1fr 1fr; }
       .todo-form input[type="text"] { grid-column: 1 / -1; }
       .rss-add-form { grid-template-columns: 1fr; }
-      .pdf-preset-grid { grid-template-columns: 1fr; }
+      .pdf-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pdf-sliders-wrap { grid-template-columns: 1fr; }
       .notes-layout { grid-template-columns: 1fr; }
       .links-form { grid-template-columns: 1fr; }
       .owner-strip-grid { grid-template-columns: 1fr; }
@@ -1676,6 +1758,7 @@
       .donut-layout { flex-direction: column; align-items: flex-start; }
       .rss-mini-row { grid-template-columns: minmax(0, 1fr) auto; }
       .rss-src-pill { display: none; }
+      .pdf-preset-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1702,13 +1785,14 @@
           <span>BJ <strong id="clockBJ">--:--</strong></span>
           <span>NY <strong id="clockNY">--:--</strong></span>
         </div>
-        <button type="button" class="wb-circle-btn" id="lockVaultBtn" hidden title="锁定并隐藏投资监控" aria-label="锁定并隐藏投资监控">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        </button>
         <button type="button" class="wb-circle-btn" id="topbarSearchBtn" title="命令面板 (Ctrl+K)" aria-label="打开命令面板">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
         <button type="button" class="wb-circle-btn" id="themeBtn" aria-label="切换明暗主题" title="切换明暗主题">&#9790;</button>
+        <button type="button" class="wb-circle-btn wb-account-btn" id="accountBtn" title="访客模式 · 点击登录" aria-label="账号与权限">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="account-online-dot" id="accountOnlineDot" hidden aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
@@ -1770,22 +1854,22 @@
                   <button type="button" class="pdf-quick-tile" data-pdf-tab="compress">
                     <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#fda4af,#fdba74)">ZIP</span>
                     <span class="pdf-tile-name">PDF 压缩</span>
-                    <span class="pdf-tile-desc">体积瘦身 · 保留清晰</span>
+                    <span class="pdf-tile-desc">高清瘦身 · 支持无损优化</span>
                   </button>
-                  <button type="button" class="pdf-quick-tile" data-pdf-tab="img2pdf">
-                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#6ee7b7,#bef264)">IMG</span>
-                    <span class="pdf-tile-name">图片转 PDF</span>
-                    <span class="pdf-tile-desc">多图一键合成</span>
+                  <button type="button" class="pdf-quick-tile" data-pdf-tab="word2pdf">
+                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#93c5fd,#6ee7b7)">DOC</span>
+                    <span class="pdf-tile-name">Word / Excel 转 PDF</span>
+                    <span class="pdf-tile-desc">DOCX / XLSX 一键导出</span>
                   </button>
-                  <button type="button" class="pdf-quick-tile" data-pdf-tab="pdf2img">
-                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#93c5fd,#c4b5fd)">PNG</span>
-                    <span class="pdf-tile-name">PDF 转图片</span>
-                    <span class="pdf-tile-desc">逐页导出图集</span>
+                  <button type="button" class="pdf-quick-tile" data-pdf-tab="pdf2word">
+                    <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#fef08a,#c4b5fd)">XLS</span>
+                    <span class="pdf-tile-name">PDF 转 Word / Excel</span>
+                    <span class="pdf-tile-desc">提取文字与表格数据</span>
                   </button>
                   <button type="button" class="pdf-quick-tile" data-pdf-tab="merge">
                     <span class="pdf-tile-icon" style="background:linear-gradient(135deg,#f0abfc,#818cf8)">ALL</span>
-                    <span class="pdf-tile-name">PDF 合并</span>
-                    <span class="pdf-tile-desc">多文档无损拼接</span>
+                    <span class="pdf-tile-name">HTML / 图片 / 合并</span>
+                    <span class="pdf-tile-desc">网页、图集与文档拼接</span>
                   </button>
                 </div>
                 <div class="pdf-quick-foot">100% 本地浏览器处理 · 文件不上传服务器</div>
@@ -1850,15 +1934,6 @@
               <div class="card-head">
                 <div class="card-title">快捷入口 <span class="card-count" id="linksCount"></span></div>
                 <button type="button" class="card-pill-btn" data-go="links">管理 +</button>
-              </div>
-              <div class="deck-visual" aria-hidden="true">
-                <div class="deck-layer l1"><span>TODO</span><span>SYNC</span></div>
-                <div class="deck-layer l2"><span>RSS FEED</span><span>LIVE</span></div>
-                <div class="deck-layer l3"><span>PDF TOOLS</span><span>LOCAL</span></div>
-                <div class="deck-frost">
-                  <div class="deck-frost-top" id="deckClockText">--:-- BJ &middot; --:-- NY</div>
-                  <div class="deck-frost-bot"><span>PERSONAL SPACE</span><span id="deckDateLabel">LOCAL &middot; PRIVATE</span></div>
-                </div>
               </div>
               <div class="sub-list" id="homeLinksGrid"></div>
             </article>
@@ -1977,8 +2052,13 @@
 
         <div class="pdf-subtabs" id="pdfSubTabs" role="tablist" aria-label="PDF 工具切换">
           <button type="button" class="wb-nav-tab active" data-pdf-sub="compress" role="tab" aria-selected="true">PDF 压缩</button>
-          <button type="button" class="wb-nav-tab" data-pdf-sub="img2pdf" role="tab" aria-selected="false">图片转 PDF</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="word2pdf" role="tab" aria-selected="false">Word 转 PDF</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="excel2pdf" role="tab" aria-selected="false">Excel 转 PDF</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="pdf2word" role="tab" aria-selected="false">PDF 转 Word</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="pdf2excel" role="tab" aria-selected="false">PDF 转 Excel</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="html2pdf" role="tab" aria-selected="false">HTML 转 PDF</button>
           <button type="button" class="wb-nav-tab" data-pdf-sub="pdf2img" role="tab" aria-selected="false">PDF 转图片</button>
+          <button type="button" class="wb-nav-tab" data-pdf-sub="img2pdf" role="tab" aria-selected="false">图片转 PDF</button>
           <button type="button" class="wb-nav-tab" data-pdf-sub="merge" role="tab" aria-selected="false">PDF 合并</button>
         </div>
 
@@ -1988,23 +2068,44 @@
             <input type="file" id="pdfCompInput" accept="application/pdf,.pdf" class="sr-only">
             <span class="pdf-drop-icon">PDF</span>
             <span class="pdf-drop-title">点击或拖拽 PDF 文件到此处</span>
-            <span class="pdf-drop-hint">类似 iLovePDF 的压缩模式，本地重采样后重新打包为 PDF</span>
+            <span class="pdf-drop-hint">默认高清压缩（160 DPI / 86%），也可选择「无损优化」保留 100% 矢量清晰文字</span>
           </label>
           <div id="pdfCompFileInfo" hidden></div>
 
           <div class="pdf-preset-grid" id="pdfCompPresets">
+            <button type="button" class="pdf-preset-card" data-preset="lossless">
+              <span class="pdf-preset-name">无损优化</span>
+              <span class="pdf-preset-desc">100% 原画质矢量文字 · 仅压缩结构流</span>
+            </button>
+            <button type="button" class="pdf-preset-card active" data-preset="hd">
+              <span class="pdf-preset-name">高清压缩（推荐）</span>
+              <span class="pdf-preset-desc">清晰锐利 · 160 DPI / 画质 86%</span>
+            </button>
+            <button type="button" class="pdf-preset-card" data-preset="balanced">
+              <span class="pdf-preset-name">均衡压缩</span>
+              <span class="pdf-preset-desc">体积更小 · 130 DPI / 画质 78%</span>
+            </button>
             <button type="button" class="pdf-preset-card" data-preset="extreme">
-              <span class="pdf-preset-name">极限压缩</span>
-              <span class="pdf-preset-desc">体积最小 · 清晰度较低（1.0x / Q48）</span>
+              <span class="pdf-preset-name">极限瘦身</span>
+              <span class="pdf-preset-desc">最小体积 · 105 DPI / 画质 62%</span>
             </button>
-            <button type="button" class="pdf-preset-card active" data-preset="recommended">
-              <span class="pdf-preset-name">推荐压缩</span>
-              <span class="pdf-preset-desc">画质与体积平衡（1.35x / Q68）</span>
-            </button>
-            <button type="button" class="pdf-preset-card" data-preset="light">
-              <span class="pdf-preset-name">轻度压缩</span>
-              <span class="pdf-preset-desc">较高清晰度 · 适中瘦身（1.75x / Q84）</span>
-            </button>
+          </div>
+
+          <div class="pdf-sliders-wrap" id="pdfCompSlidersWrap">
+            <div class="pdf-slider-item">
+              <div class="pdf-slider-head">
+                <label for="pdfCompDpiSlider">分辨率（DPI）</label>
+                <strong id="pdfCompDpiVal">160 DPI</strong>
+              </div>
+              <input type="range" id="pdfCompDpiSlider" class="pdf-range" min="100" max="240" step="10" value="160">
+            </div>
+            <div class="pdf-slider-item">
+              <div class="pdf-slider-head">
+                <label for="pdfCompQualitySlider">图片画质（JPEG）</label>
+                <strong id="pdfCompQualityVal">86%</strong>
+              </div>
+              <input type="range" id="pdfCompQualitySlider" class="pdf-range" min="50" max="95" step="1" value="86">
+            </div>
           </div>
 
           <div class="pdf-action-bar">
@@ -2015,6 +2116,128 @@
             <div class="todo-progress-fill" id="pdfCompProgressBar"></div>
           </div>
           <div class="pdf-result-box" id="pdfCompResult" hidden></div>
+        </div>
+
+        <!-- Word (.docx) to PDF Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-word2pdf" hidden>
+          <label class="pdf-dropzone" id="word2PdfDrop">
+            <input type="file" id="word2PdfInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only">
+            <span class="pdf-drop-icon" style="background:linear-gradient(135deg,rgba(59,130,246,.32),rgba(147,197,253,.4))">DOCX</span>
+            <span class="pdf-drop-title">点击或拖入 Word 文档（.docx）</span>
+            <span class="pdf-drop-hint">本地渲染预览，支持一键导出 PDF 或矢量高清另存为 PDF（可选中文本）</span>
+          </label>
+          <div id="word2PdfFileInfo" hidden></div>
+          <div class="pdf-action-bar">
+            <span class="pdf-status-text" id="word2PdfStatus">请选择 .docx 文件（老版 .doc 请先用 Word 另存为 .docx）</span>
+            <div class="pill-group">
+              <button type="button" class="card-pill-btn" id="word2PdfPrintBtn" disabled>矢量高清另存为 PDF</button>
+              <button type="button" class="hero-btn-dark" id="word2PdfDownloadBtn" disabled>一键生成 PDF</button>
+            </div>
+          </div>
+          <div class="pdf-preview-sheet" id="word2PdfPreview" hidden></div>
+          <div class="pdf-result-box" id="word2PdfResult" hidden></div>
+        </div>
+
+        <!-- Excel to PDF Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-excel2pdf" hidden>
+          <label class="pdf-dropzone" id="excel2PdfDrop">
+            <input type="file" id="excel2PdfInput" accept=".xlsx,.xls,.csv" class="sr-only">
+            <span class="pdf-drop-icon" style="background:linear-gradient(135deg,rgba(16,185,129,.32),rgba(190,242,100,.4))">XLSX</span>
+            <span class="pdf-drop-title">点击或拖入 Excel / CSV 表格（.xlsx / .xls / .csv）</span>
+            <span class="pdf-drop-hint">支持选择单个工作表或全部导出，默认横向 A4 排版更清晰</span>
+          </label>
+          <div id="excel2PdfFileInfo" hidden></div>
+          <div class="pdf-action-bar">
+            <div class="pdf-options-row">
+              <label class="pdf-opt-label">工作表
+                <select id="excelSheetSelect" class="wb-select" style="height:34px;" disabled>
+                  <option value="__ALL__">全部工作表</option>
+                </select>
+              </label>
+              <label class="pdf-opt-label">页面方向
+                <select id="excelOrientSelect" class="wb-select" style="height:34px;">
+                  <option value="landscape" selected>横向 A4（推荐）</option>
+                  <option value="portrait">纵向 A4</option>
+                </select>
+              </label>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="card-pill-btn" id="excel2PdfPrintBtn" disabled>矢量高清另存为 PDF</button>
+              <button type="button" class="hero-btn-dark" id="excel2PdfDownloadBtn" disabled>一键生成 PDF</button>
+            </div>
+          </div>
+          <span class="pdf-status-text" id="excel2PdfStatus">请选择 .xlsx / .xls / .csv 文件</span>
+          <div class="pdf-preview-sheet" id="excel2PdfPreview" hidden></div>
+          <div class="pdf-result-box" id="excel2PdfResult" hidden></div>
+        </div>
+
+        <!-- PDF to Word (.docx) Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-pdf2word" hidden>
+          <label class="pdf-dropzone" id="pdf2WordDrop">
+            <input type="file" id="pdf2WordInput" accept="application/pdf,.pdf" class="sr-only">
+            <span class="pdf-drop-icon" style="background:linear-gradient(135deg,rgba(96,165,250,.32),rgba(192,132,252,.38))">DOC</span>
+            <span class="pdf-drop-title">点击或拖入 PDF 文件提取为 Word（.docx）</span>
+            <span class="pdf-drop-hint">适合文本型 PDF，按行提取正文与分页生成可编辑 .docx 文档</span>
+          </label>
+          <div id="pdf2WordFileInfo" hidden></div>
+          <div class="pdf-action-bar">
+            <span class="pdf-status-text" id="pdf2WordStatus">请选择需要转换的 PDF 文件（纯扫描图片版不含可选文字）</span>
+            <button type="button" class="hero-btn-dark" id="pdf2WordStartBtn" disabled>提取为 Word (.docx)</button>
+          </div>
+          <div class="pdf-result-box" id="pdf2WordResult" hidden></div>
+        </div>
+
+        <!-- PDF to Excel (.xlsx) Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-pdf2excel" hidden>
+          <label class="pdf-dropzone" id="pdf2ExcelDrop">
+            <input type="file" id="pdf2ExcelInput" accept="application/pdf,.pdf" class="sr-only">
+            <span class="pdf-drop-icon" style="background:linear-gradient(135deg,rgba(52,211,153,.32),rgba(110,231,183,.38))">XLS</span>
+            <span class="pdf-drop-title">点击或拖入 PDF 文件提取为 Excel（.xlsx）</span>
+            <span class="pdf-drop-hint">按文字坐标智能分列还原表格，支持导出单表或分页工作表</span>
+          </label>
+          <div id="pdf2ExcelFileInfo" hidden></div>
+          <div class="pdf-action-bar">
+            <div class="pdf-options-row">
+              <label class="pdf-opt-label">工作表模式
+                <select id="pdf2ExcelMode" class="wb-select" style="height:34px;">
+                  <option value="merged">合并到单个工作表</option>
+                  <option value="perpage">每页一个工作表</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="hero-btn-dark" id="pdf2ExcelStartBtn" disabled>提取为 Excel (.xlsx)</button>
+          </div>
+          <span class="pdf-status-text" id="pdf2ExcelStatus">请选择需要提取表格的 PDF 文件</span>
+          <div class="pdf-preview-sheet" id="pdf2ExcelPreview" hidden></div>
+          <div class="pdf-result-box" id="pdf2ExcelResult" hidden></div>
+        </div>
+
+        <!-- HTML to PDF Panel -->
+        <div class="glass-card pdf-panel" id="pdfPanel-html2pdf" hidden>
+          <div class="pdf-action-bar">
+            <div class="pdf-options-row">
+              <label class="card-pill-btn" style="cursor:pointer;">
+                <input type="file" id="html2PdfFileInput" accept=".html,.htm,text/html" class="sr-only">
+                上传 .html 文件
+              </label>
+              <label class="pdf-opt-label">页面方向
+                <select id="htmlOrientSelect" class="wb-select" style="height:34px;">
+                  <option value="portrait" selected>纵向 A4</option>
+                  <option value="landscape">横向 A4</option>
+                </select>
+              </label>
+              <button type="button" class="card-pill-btn" id="html2PdfSampleBtn">填入示例</button>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="card-pill-btn" id="html2PdfPrintBtn">矢量高清另存为 PDF</button>
+              <button type="button" class="hero-btn-dark" id="html2PdfDownloadBtn">一键生成 PDF</button>
+            </div>
+          </div>
+          <label for="html2PdfTextarea" class="sr-only">HTML 代码</label>
+          <textarea id="html2PdfTextarea" class="pdf-html-textarea" placeholder="在此粘贴 HTML 代码，或点击上方上传 .html 文件（预览与导出均自动移除脚本以保安全）..."></textarea>
+          <span class="pdf-status-text" id="html2PdfStatus">实时安全预览（沙箱隔离，脚本不会执行）</span>
+          <iframe id="html2PdfFrame" class="pdf-preview-frame" sandbox="allow-same-origin allow-modals" title="HTML 转 PDF 安全预览"></iframe>
+          <div class="pdf-result-box" id="html2PdfResult" hidden></div>
         </div>
 
         <!-- Images to PDF Panel -->
@@ -2168,26 +2391,33 @@
     <div class="cmd-list" id="cmdList"></div>
   </dialog>
 
-  <!-- Hidden Owner Vault Dialog -->
+  <!-- Account & Admin Login Dialog -->
   <dialog class="cmd-dialog vault-dialog" id="vaultDialog" closedby="any" aria-labelledby="vaultTitle">
     <div class="vault-head">
-      <h2 id="vaultTitle">私有空间验证</h2>
-      <button type="button" class="link-del-btn" id="vaultCloseBtn" commandfor="vaultDialog" command="close" aria-label="关闭验证窗口">&times;</button>
+      <h2 id="vaultTitle">访客模式 · 账号登录</h2>
+      <button type="button" class="link-del-btn" id="vaultCloseBtn" commandfor="vaultDialog" command="close" aria-label="关闭账号窗口">&times;</button>
     </div>
 
     <form class="vault-body" id="vaultUnlockForm">
-      <p class="vault-hint">请输入访问口令以解锁私有模块。</p>
+      <p class="vault-hint">当前为访客模式（仅显示公共工作台工具）。管理员登录后将解锁私有空间。</p>
       <div class="vault-field">
-        <label for="vaultPassInput">访问口令</label>
-        <input type="password" id="vaultPassInput" class="wb-input" placeholder="输入口令..." autocomplete="current-password" required>
+        <label for="vaultPassInput">管理员口令</label>
+        <input type="password" id="vaultPassInput" class="wb-input" placeholder="输入管理员口令..." autocomplete="current-password" required>
       </div>
       <label class="vault-remember">
-        <input type="checkbox" id="vaultRemember">
-        <span>本设备保持解锁状态</span>
+        <input type="checkbox" id="vaultRemember" checked>
+        <span>在本设备长期保持登录</span>
       </label>
       <div class="vault-error" id="vaultError" role="alert"></div>
-      <button type="submit" class="hero-btn-dark" style="width:100%;">解锁进入</button>
+      <button type="submit" class="hero-btn-dark" style="width:100%;">登录管理员模式</button>
     </form>
+
+    <div class="vault-body" id="vaultAccountPanel" hidden>
+      <div class="vault-status-card">当前身份：管理员 · 私有空间已解锁</div>
+      <button type="button" class="hero-btn-dark" id="accGoPortfolioBtn" style="width:100%;">进入投资监控 &rarr;</button>
+      <button type="button" class="btn-ghost-neutral" id="accOpenChangeBtn">修改管理员口令</button>
+      <button type="button" class="btn-ghost-danger" id="accLogoutBtn">退出登录（切回访客模式）</button>
+    </div>
 
     <form class="vault-body" id="vaultChangeForm" hidden>
       <p class="vault-hint">修改后的口令哈希仅保存在当前浏览器本地。</p>
@@ -2205,6 +2435,7 @@
       </div>
       <div class="vault-error" id="vaultChangeError" role="alert"></div>
       <button type="submit" class="hero-btn-dark" style="width:100%;">保存新口令</button>
+      <button type="button" class="btn-ghost-neutral" id="vaultBackAccountBtn">返回</button>
     </form>
   </dialog>
 
@@ -2507,10 +2738,8 @@ function updateClockAndGreeting() {
   var nyStr = fmtTime("America/New_York");
   var bj = document.getElementById("clockBJ");
   var ny = document.getElementById("clockNY");
-  var deckClock = document.getElementById("deckClockText");
   if (bj) bj.textContent = bjStr;
   if (ny) ny.textContent = nyStr;
-  if (deckClock) deckClock.textContent = bjStr + " BJ · " + nyStr + " NY";
 
   var greeting = document.getElementById("heroGreeting");
   var dateEl = document.getElementById("heroDate");
@@ -2539,11 +2768,20 @@ function fmtSigned(v) {
 }
 function maskVal(s) { return privacyMode ? "••••" : s; }
 
+function updateAccountBtnUI() {
+  var btn = document.getElementById("accountBtn");
+  var dot = document.getElementById("accountOnlineDot");
+  if (dot) dot.hidden = !ownerUnlocked;
+  if (btn) {
+    btn.title = ownerUnlocked ? "已登录 · 管理员模式" : "访客模式 · 点击登录";
+    btn.setAttribute("aria-label", ownerUnlocked ? "管理员账号设置" : "登录管理员账号");
+  }
+}
+
 function renderOwnerPortfolioStrip() {
   var strip = document.getElementById("ownerPortfolioStrip");
-  var lockBtn = document.getElementById("lockVaultBtn");
   if (strip) strip.hidden = !ownerUnlocked;
-  if (lockBtn) lockBtn.hidden = !ownerUnlocked;
+  updateAccountBtnUI();
   if (!ownerUnlocked) return;
 
   var privBtn = document.getElementById("pfPrivacyBtn");
@@ -2655,6 +2893,7 @@ function openVaultDialog(mode) {
   var dialog = document.getElementById("vaultDialog");
   var title = document.getElementById("vaultTitle");
   var unlockForm = document.getElementById("vaultUnlockForm");
+  var accountPanel = document.getElementById("vaultAccountPanel");
   var changeForm = document.getElementById("vaultChangeForm");
   var err1 = document.getElementById("vaultError");
   var err2 = document.getElementById("vaultChangeError");
@@ -2662,17 +2901,27 @@ function openVaultDialog(mode) {
   if (err1) err1.textContent = "";
   if (err2) err2.textContent = "";
   if (mode === "change" && ownerUnlocked) {
-    if (title) title.textContent = "修改访问口令";
+    if (title) title.textContent = "修改管理员口令";
     unlockForm.hidden = true;
+    accountPanel.hidden = true;
     changeForm.hidden = false;
     changeForm.reset();
     if (!dialog.open) dialog.showModal();
     setTimeout(function() { document.getElementById("vaultOldPass").focus(); }, 10);
+  } else if (mode === "account" && ownerUnlocked) {
+    if (title) title.textContent = "管理员账号";
+    unlockForm.hidden = true;
+    accountPanel.hidden = false;
+    changeForm.hidden = true;
+    if (!dialog.open) dialog.showModal();
   } else {
-    if (title) title.textContent = "私有空间验证";
+    if (title) title.textContent = "访客模式 · 账号登录";
     unlockForm.hidden = false;
+    accountPanel.hidden = true;
     changeForm.hidden = true;
     unlockForm.reset();
+    var rem = document.getElementById("vaultRemember");
+    if (rem) rem.checked = true;
     if (!dialog.open) dialog.showModal();
     setTimeout(function() { document.getElementById("vaultPassInput").focus(); }, 10);
   }
@@ -2681,6 +2930,21 @@ function openVaultDialog(mode) {
 function initVault() {
   var dialog = document.getElementById("vaultDialog");
   enableDialogBackdropFallback(dialog);
+
+  var accBtn = document.getElementById("accountBtn");
+  if (accBtn) {
+    accBtn.addEventListener("click", function() {
+      openVaultDialog(ownerUnlocked ? "account" : "unlock");
+    });
+  }
+  var goPfBtn = document.getElementById("accGoPortfolioBtn");
+  if (goPfBtn) goPfBtn.addEventListener("click", function() { dialog.close(); navigateTo("portfolio"); });
+  var openChgBtn = document.getElementById("accOpenChangeBtn");
+  if (openChgBtn) openChgBtn.addEventListener("click", function() { openVaultDialog("change"); });
+  var accLogoutBtn = document.getElementById("accLogoutBtn");
+  if (accLogoutBtn) accLogoutBtn.addEventListener("click", function() { lockVault(); dialog.close(); });
+  var backBtn = document.getElementById("vaultBackAccountBtn");
+  if (backBtn) backBtn.addEventListener("click", function() { openVaultDialog("account"); });
 
   var unlockForm = document.getElementById("vaultUnlockForm");
   if (unlockForm) {
@@ -2715,33 +2979,8 @@ function initVault() {
     });
   }
 
-  // Discreet trigger 1: Triple-click brand logo within 1400ms
-  var brand = document.getElementById("brandTrigger");
-  var clickTimes = [];
-  if (brand) {
-    brand.addEventListener("click", function() {
-      var now = Date.now();
-      clickTimes = clickTimes.filter(function(t) { return now - t < 1400; });
-      clickTimes.push(now);
-      if (clickTimes.length >= 3) {
-        clickTimes = [];
-        if (ownerUnlocked) navigateTo("portfolio");
-        else openVaultDialog("unlock");
-      }
-    });
-  }
-
-  // Discreet trigger 2: Ctrl+Shift+P / Cmd+Shift+P
-  document.addEventListener("keydown", function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "p") {
-      e.preventDefault();
-      if (ownerUnlocked) navigateTo("portfolio");
-      else openVaultDialog("unlock");
-    }
-  });
-
   // Lock & change buttons
-  ["lockVaultBtn", "stripLockBtn", "portfolioLockBtn"].forEach(function(id) {
+  ["stripLockBtn", "portfolioLockBtn"].forEach(function(id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener("click", lockVault);
   });
@@ -2757,6 +2996,7 @@ function initVault() {
     });
   }
 
+  updateAccountBtnUI();
   if (ownerUnlocked) startOwnerSync();
 }
 
@@ -3179,10 +3419,25 @@ function initRssModule() {
 
 // --- PDF Toolkit Module (100% Client-Side, Lazy-Loaded) -------------------
 var pdfLibsPromise = null;
+var zipLibPromise = null;
+var xlsxLibPromise = null;
+var h2cLibPromise = null;
+var docxLibPromise = null;
+
 var pdfActiveSub = "compress";
-var compPreset = "recommended";
+var compPreset = "hd";
 var compFile = null;
 var compResultUrl = null;
+var wordFile = null;
+var wordResultUrl = null;
+var excelFile = null;
+var excelWorkbook = null;
+var excelResultUrl = null;
+var pdf2WordFile = null;
+var pdf2WordResultUrl = null;
+var pdf2ExcelFile = null;
+var pdf2ExcelResultUrl = null;
+var htmlResultUrl = null;
 var imgFiles = [];
 var imgResultUrl = null;
 var toImgFile = null;
@@ -3191,10 +3446,13 @@ var mergeFiles = [];
 var mergeResultUrl = null;
 
 var COMP_PRESETS = {
-  extreme: { scale: 1.0, quality: 0.48, label: "极限压缩" },
-  recommended: { scale: 1.35, quality: 0.68, label: "推荐压缩" },
-  light: { scale: 1.75, quality: 0.84, label: "轻度压缩" }
+  lossless: { lossless: true, label: "无损优化" },
+  hd: { dpi: 160, quality: 86, label: "高清压缩（推荐）" },
+  balanced: { dpi: 130, quality: 78, label: "均衡压缩" },
+  extreme: { dpi: 105, quality: 62, label: "极限瘦身" }
 };
+
+var PDF_TAB_IDS = ["compress", "word2pdf", "excel2pdf", "pdf2word", "pdf2excel", "html2pdf", "pdf2img", "img2pdf", "merge"];
 
 function loadScriptOnce(src) {
   return new Promise(function(resolve, reject) {
@@ -3211,25 +3469,75 @@ function loadScriptOnce(src) {
   });
 }
 
+function setEngineStatus(msg) {
+  var st = document.getElementById("pdfEngineStatus");
+  if (st) st.textContent = msg;
+}
+
 function ensurePdfLibs() {
   if (window.PDFLib && window.pdfjsLib) return Promise.resolve();
   if (!pdfLibsPromise) {
-    var st = document.getElementById("pdfEngineStatus");
-    if (st) st.textContent = "正在加载 PDF 处理引擎...";
+    setEngineStatus("正在加载 PDF 引擎...");
     pdfLibsPromise = Promise.all([
       loadScriptOnce("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"),
       loadScriptOnce("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js")
     ]).then(function() {
-      if (!window.PDFLib || !window.pdfjsLib) throw new Error("PDF 引擎未能正确初始化");
+      if (!window.PDFLib || !window.pdfjsLib) throw new Error("PDF 引擎未能初始化");
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-      if (st) st.textContent = "本地 PDF 引擎已就绪";
+      setEngineStatus("本地 PDF 引擎已就绪");
     }).catch(function(err) {
       pdfLibsPromise = null;
-      if (st) st.textContent = "引擎加载失败，请检查网络";
+      setEngineStatus("引擎加载失败，请检查网络");
       throw err;
     });
   }
   return pdfLibsPromise;
+}
+
+function ensureZipLib() {
+  if (window.JSZip) return Promise.resolve();
+  if (!zipLibPromise) {
+    zipLibPromise = loadScriptOnce("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js").catch(function(err) {
+      zipLibPromise = null;
+      throw err;
+    });
+  }
+  return zipLibPromise;
+}
+
+function ensureXlsxLib() {
+  if (window.XLSX) return Promise.resolve();
+  if (!xlsxLibPromise) {
+    xlsxLibPromise = loadScriptOnce("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js").catch(function(err) {
+      xlsxLibPromise = null;
+      throw err;
+    });
+  }
+  return xlsxLibPromise;
+}
+
+function ensureHtml2CanvasLib() {
+  if (window.html2canvas) return Promise.resolve();
+  if (!h2cLibPromise) {
+    h2cLibPromise = loadScriptOnce("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js").catch(function(err) {
+      h2cLibPromise = null;
+      throw err;
+    });
+  }
+  return h2cLibPromise;
+}
+
+function ensureDocxPreviewLib() {
+  if (window.docx && typeof window.docx.renderAsync === "function") return Promise.resolve();
+  if (!docxLibPromise) {
+    docxLibPromise = ensureZipLib().then(function() {
+      return loadScriptOnce("https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js");
+    }).catch(function(err) {
+      docxLibPromise = null;
+      throw err;
+    });
+  }
+  return docxLibPromise;
 }
 
 function switchPdfSubTab(sub) {
@@ -3239,7 +3547,7 @@ function switchPdfSubTab(sub) {
     b.classList.toggle("active", act);
     b.setAttribute("aria-selected", act ? "true" : "false");
   });
-  ["compress", "img2pdf", "pdf2img", "merge"].forEach(function(k) {
+  PDF_TAB_IDS.forEach(function(k) {
     var p = document.getElementById("pdfPanel-" + k);
     if (p) p.hidden = (k !== sub);
   });
@@ -3354,6 +3662,175 @@ function clearToImgOutputs() {
   if (dlAll) dlAll.hidden = true;
 }
 
+// --- PDF Shared Helpers ---------------------------------------------------
+function xmlEscape(str) {
+  return String(str == null ? "" : str)
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function stripScriptTags(rawHtml) {
+  var s = String(rawHtml || "");
+  s = s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  s = s.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+  return s;
+}
+
+async function canvasPagesToPdfBlob(canvases, landscape) {
+  await ensurePdfLibs();
+  var doc = await window.PDFLib.PDFDocument.create();
+  var pageW = landscape ? 841.89 : 595.28;
+  var pageH = landscape ? 595.28 : 841.89;
+  var margin = 24;
+  var innerW = pageW - margin * 2;
+  var innerH = pageH - margin * 2;
+
+  for (var i = 0; i < canvases.length; i++) {
+    var src = canvases[i];
+    if (!src || !src.width || !src.height) continue;
+    var sliceHeightPx = Math.max(100, Math.floor(src.width * (innerH / innerW)));
+    for (var sy = 0; sy < src.height; sy += sliceHeightPx) {
+      var sh = Math.min(sliceHeightPx, src.height - sy);
+      var slice = document.createElement("canvas");
+      slice.width = src.width;
+      slice.height = sh;
+      var sctx = slice.getContext("2d");
+      sctx.fillStyle = "#ffffff";
+      sctx.fillRect(0, 0, slice.width, slice.height);
+      sctx.drawImage(src, 0, sy, src.width, sh, 0, 0, src.width, sh);
+      var jpgBlob = await canvasToBlob(slice, "image/jpeg", 0.94);
+      var embedded = await doc.embedJpg(new Uint8Array(await jpgBlob.arrayBuffer()));
+      var drawW = innerW;
+      var drawH = innerW * (sh / src.width);
+      var page = doc.addPage([pageW, pageH]);
+      page.drawImage(embedded, {
+        x: margin,
+        y: pageH - margin - drawH,
+        width: drawW,
+        height: drawH
+      });
+    }
+  }
+  var bytes = await doc.save({ useObjectStreams: true });
+  return new Blob([bytes], { type: "application/pdf" });
+}
+
+function printHtmlAsVectorPdf(bodyHtml, extraCss, title, landscape) {
+  var frame = document.createElement("iframe");
+  frame.style.position = "fixed";
+  frame.style.right = "0";
+  frame.style.bottom = "0";
+  frame.style.width = "0";
+  frame.style.height = "0";
+  frame.style.border = "0";
+  frame.setAttribute("aria-hidden", "true");
+  var pageSize = landscape ? "A4 landscape" : "A4 portrait";
+  var docHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + escapeHtml(title || "export") + '</title>' +
+    '<style>@page { size: ' + pageSize + '; margin: 12mm; } body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #111827; background: #fff; }' +
+    'table { border-collapse: collapse; width: 100%; font-size: 11px; margin-bottom: 14px; } th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; } ' +
+    'tr:first-child td { background: #f1f5f9; font-weight: 600; } caption { text-align: left; font-weight: 700; margin: 6px 0; } ' +
+    (extraCss || "") + '</style></head><body>' + bodyHtml + '</body></html>';
+  frame.srcdoc = docHtml;
+  document.body.appendChild(frame);
+  frame.addEventListener("load", function() {
+    setTimeout(function() {
+      try {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+      } catch (e) {}
+      setTimeout(function() { frame.remove(); }, 60000);
+    }, 300);
+  });
+}
+
+function groupPdfTextItemsByLine(items, yTol) {
+  var tol = yTol || 3.5;
+  var rows = [];
+  items.forEach(function(it) {
+    var str = String(it.str || "");
+    if (!str.trim()) return;
+    var x = it.transform ? Number(it.transform[4]) : 0;
+    var y = it.transform ? Number(it.transform[5]) : 0;
+    var w = Number(it.width || 0);
+    var found = rows.find(function(r) { return Math.abs(r.y - y) <= tol; });
+    if (!found) {
+      found = { y: y, items: [] };
+      rows.push(found);
+    }
+    found.items.push({ x: x, y: y, w: w, str: str });
+  });
+  return rows.toSorted(function(a, b) { return b.y - a.y; }).map(function(r) {
+    return r.items.toSorted(function(a, b) { return a.x - b.x; });
+  });
+}
+
+async function buildSimpleDocxBlob(pageLines) {
+  await ensureZipLib();
+  var zip = new window.JSZip();
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '</Types>';
+  var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    '</Relationships>';
+  var bodyParts = [];
+  pageLines.forEach(function(lines, pIdx) {
+    if (pIdx > 0) {
+      bodyParts.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+    }
+    if (!lines.length) {
+      bodyParts.push('<w:p><w:r><w:t></w:t></w:r></w:p>');
+    } else {
+      lines.forEach(function(line) {
+        bodyParts.push('<w:p><w:r><w:t xml:space="preserve">' + xmlEscape(line) + '</w:t></w:r></w:p>');
+      });
+    }
+  });
+  var docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:body>' + bodyParts.join("") + '<w:sectPr/></w:body></w:document>';
+  zip.file("[Content_Types].xml", contentTypes);
+  zip.file("_rels/.rels", rootRels);
+  zip.file("word/document.xml", docXml);
+  return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+}
+
+function renderExcelPreviewFromWorkbook(wb, sheetChoice) {
+  var names = sheetChoice === "__ALL__" ? wb.SheetNames : [sheetChoice];
+  var html = names.map(function(name) {
+    var ws = wb.Sheets[name];
+    if (!ws) return "";
+    var rows = window.XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+    if (!rows.length) return '<div class="pdf-sheet-title">' + escapeHtml(name) + '（空表）</div>';
+    var trs = rows.slice(0, 120).map(function(row) {
+      var tds = row.map(function(cell) { return "<td>" + escapeHtml(cell) + "</td>"; }).join("");
+      return "<tr>" + tds + "</tr>";
+    }).join("");
+    return '<table class="pdf-excel-table"><caption>' + escapeHtml(name) + '</caption><tbody>' + trs + '</tbody></table>';
+  }).join("");
+  return html;
+}
+
+function updateCompSliderUI() {
+  var wrap = document.getElementById("pdfCompSlidersWrap");
+  var dpiSlider = document.getElementById("pdfCompDpiSlider");
+  var qSlider = document.getElementById("pdfCompQualitySlider");
+  var dpiVal = document.getElementById("pdfCompDpiVal");
+  var qVal = document.getElementById("pdfCompQualityVal");
+  var preset = COMP_PRESETS[compPreset];
+  if (wrap) wrap.hidden = !!(preset && preset.lossless);
+  if (dpiVal && dpiSlider) dpiVal.textContent = dpiSlider.value + " DPI";
+  if (qVal && qSlider) qVal.textContent = qSlider.value + "%";
+}
+
 function initPdfModule() {
   // Sub-tabs
   var tabs = document.getElementById("pdfSubTabs");
@@ -3371,16 +3848,28 @@ function initPdfModule() {
     navigateTo("pdf");
   });
 
-  // 1) Compress PDF
+  // 1) Compress PDF (Lossless + High-DPI + Custom Sliders)
   var compPresets = document.getElementById("pdfCompPresets");
+  var dpiSlider = document.getElementById("pdfCompDpiSlider");
+  var qSlider = document.getElementById("pdfCompQualitySlider");
   if (compPresets) {
     compPresets.addEventListener("click", function(e) {
       var c = e.target.closest("[data-preset]");
       if (!c) return;
       compPreset = c.getAttribute("data-preset");
       compPresets.querySelectorAll("[data-preset]").forEach(function(el) { el.classList.toggle("active", el === c); });
+      var p = COMP_PRESETS[compPreset];
+      if (p && !p.lossless) {
+        if (dpiSlider) dpiSlider.value = String(p.dpi);
+        if (qSlider) qSlider.value = String(p.quality);
+      }
+      updateCompSliderUI();
     });
   }
+  if (dpiSlider) dpiSlider.addEventListener("input", updateCompSliderUI);
+  if (qSlider) qSlider.addEventListener("input", updateCompSliderUI);
+  updateCompSliderUI();
+
   bindDropzone("pdfCompDrop", "pdfCompInput", function(files) {
     var f = files.find(function(x) { return x.type === "application/pdf" || /\.pdf$/i.test(x.name); });
     if (!f) return;
@@ -3394,6 +3883,7 @@ function initPdfModule() {
     document.getElementById("pdfCompStatus").textContent = "已选择文件，点击「开始压缩」";
     document.getElementById("pdfCompResult").hidden = true;
   });
+
   document.getElementById("pdfCompStartBtn").addEventListener("click", async function() {
     if (!compFile) return;
     var btn = this;
@@ -3401,50 +3891,415 @@ function initPdfModule() {
     var pWrap = document.getElementById("pdfCompProgressWrap");
     var pBar = document.getElementById("pdfCompProgressBar");
     var resBox = document.getElementById("pdfCompResult");
-    btn.disabled = true; resBox.hidden = true; pWrap.hidden = false; pBar.style.width = "4%";
+    btn.disabled = true; resBox.hidden = true; pWrap.hidden = false; pBar.style.width = "6%";
     try {
       st.textContent = "正在准备 PDF 压缩引擎...";
       await ensurePdfLibs();
-      var preset = COMP_PRESETS[compPreset] || COMP_PRESETS.recommended;
       var buf = await compFile.arrayBuffer();
-      var pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-      var outDoc = await window.PDFLib.PDFDocument.create();
-      for (var p = 1; p <= pdf.numPages; p++) {
-        st.textContent = "正在压缩第 " + p + " / " + pdf.numPages + " 页（" + preset.label + "）...";
-        var page = await pdf.getPage(p);
-        var baseVp = page.getViewport({ scale: 1 });
-        var renderVp = page.getViewport({ scale: preset.scale });
-        var canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.floor(renderVp.width));
-        canvas.height = Math.max(1, Math.floor(renderVp.height));
-        var ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
-        var jpgBlob = await canvasToBlob(canvas, "image/jpeg", preset.quality);
-        var jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
-        var embedded = await outDoc.embedJpg(jpgBytes);
-        var outPage = outDoc.addPage([baseVp.width, baseVp.height]);
-        outPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
-        pBar.style.width = Math.round((p / pdf.numPages) * 94) + "%";
+      var outName = compFile.name.replace(/\.pdf$/i, "") + "-compressed.pdf";
+      var outBlob, pageCount = 0, detailLabel = "";
+
+      if (compPreset === "lossless") {
+        st.textContent = "正在执行无损结构流压缩（保留 100% 矢量清晰文字）...";
+        var docLL = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+        pageCount = docLL.getPageCount();
+        pBar.style.width = "65%";
+        var llBytes = await docLL.save({ useObjectStreams: true, addDefaultPage: false });
+        outBlob = new Blob([llBytes], { type: "application/pdf" });
+        detailLabel = "无损优化（原画质矢量文字）";
+      } else {
+        var dpi = Number(dpiSlider ? dpiSlider.value : 160) || 160;
+        var qPct = Number(qSlider ? qSlider.value : 86) || 86;
+        var renderScale = dpi / 72;
+        var quality = qPct / 100;
+        detailLabel = dpi + " DPI / 画质 " + qPct + "%";
+        var pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+        pageCount = pdf.numPages;
+        var outDoc = await window.PDFLib.PDFDocument.create();
+        for (var p = 1; p <= pdf.numPages; p++) {
+          st.textContent = "正在压缩第 " + p + " / " + pdf.numPages + " 页（" + detailLabel + "）...";
+          var page = await pdf.getPage(p);
+          var baseVp = page.getViewport({ scale: 1 });
+          var renderVp = page.getViewport({ scale: renderScale });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.floor(renderVp.width));
+          canvas.height = Math.max(1, Math.floor(renderVp.height));
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+          var jpgBlob = await canvasToBlob(canvas, "image/jpeg", quality);
+          var embedded = await outDoc.embedJpg(new Uint8Array(await jpgBlob.arrayBuffer()));
+          var outPage = outDoc.addPage([baseVp.width, baseVp.height]);
+          outPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+          pBar.style.width = Math.round((p / pdf.numPages) * 94) + "%";
+        }
+        st.textContent = "正在打包 PDF...";
+        var outBytes = await outDoc.save({ useObjectStreams: true });
+        outBlob = new Blob([outBytes], { type: "application/pdf" });
       }
-      st.textContent = "正在生成 PDF 文件...";
-      var outBytes = await outDoc.save();
-      var outBlob = new Blob([outBytes], { type: "application/pdf" });
+
       if (compResultUrl) URL.revokeObjectURL(compResultUrl);
       compResultUrl = URL.createObjectURL(outBlob);
       var savedPct = ((compFile.size - outBlob.size) / compFile.size) * 100;
-      var outName = compFile.name.replace(/\.pdf$/i, "") + "-compressed.pdf";
       pBar.style.width = "100%";
       var note = savedPct > 0
-        ? ("体积减少 <strong>" + savedPct.toFixed(1) + "%</strong>（" + formatBytes(compFile.size) + " &rarr; " + formatBytes(outBlob.size) + "）")
-        : ("原文件已是极精简文本 PDF（" + formatBytes(compFile.size) + " &rarr; " + formatBytes(outBlob.size) + "），可尝试「极限压缩」");
-      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">压缩完成 · ' + pdf.numPages + ' 页</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">' + note + '</div></div>' +
+        ? ("体积减少 <strong>" + savedPct.toFixed(1) + "%</strong>（" + formatBytes(compFile.size) + " &rarr; " + formatBytes(outBlob.size) + "）· " + detailLabel)
+        : ("导出体积高于或接近原文件（" + formatBytes(compFile.size) + " &rarr; " + formatBytes(outBlob.size) + "），说明原文件已很精简，建议保留原文件或切换「无损优化」/ 适当调低 DPI");
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">压缩完成 · ' + pageCount + ' 页</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">' + note + '</div></div>' +
         '<a class="hero-btn-dark" href="' + escapeHtml(compResultUrl) + '" download="' + escapeHtml(outName) + '">下载压缩 PDF</a>';
       resBox.hidden = false;
       st.textContent = "处理完成";
     } catch (err) {
       st.textContent = "压缩失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+
+  // 2) Word (.docx) -> PDF
+  bindDropzone("word2PdfDrop", "word2PdfInput", async function(files) {
+    var f = files[0];
+    if (!f) return;
+    if (/\.doc$/i.test(f.name) && !/\.docx$/i.test(f.name)) {
+      document.getElementById("word2PdfStatus").textContent = "暂不支持老版二进制 .doc 格式，请先在 Word 中另存为 .docx 再上传。";
+      return;
+    }
+    wordFile = f;
+    var info = document.getElementById("word2PdfFileInfo");
+    var preview = document.getElementById("word2PdfPreview");
+    var st = document.getElementById("word2PdfStatus");
+    var dlBtn = document.getElementById("word2PdfDownloadBtn");
+    var prBtn = document.getElementById("word2PdfPrintBtn");
+    document.getElementById("word2PdfResult").hidden = true;
+    info.hidden = false;
+    info.innerHTML = '<span class="pdf-file-badge">' + escapeHtml(f.name) + ' · ' + formatBytes(f.size) + '</span>';
+    dlBtn.disabled = true; prBtn.disabled = true;
+    try {
+      st.textContent = "正在加载 Word 预览引擎（JSZip + docx-preview）...";
+      await ensureDocxPreviewLib();
+      preview.replaceChildren();
+      preview.hidden = false;
+      await window.docx.renderAsync(await f.arrayBuffer(), preview, null, {
+        inWrapper: true,
+        ignoreWidth: false,
+        breakPages: true
+      });
+      dlBtn.disabled = false; prBtn.disabled = false;
+      st.textContent = "预览已就绪：可点击「一键生成 PDF」或「矢量高清另存为 PDF」";
+    } catch (err) {
+      st.textContent = "解析失败：" + (err && err.message ? err.message : err);
+    }
+  });
+  document.getElementById("word2PdfPrintBtn").addEventListener("click", function() {
+    var preview = document.getElementById("word2PdfPreview");
+    if (!wordFile || !preview || preview.hidden) return;
+    var styles = Array.from(document.querySelectorAll("style")).map(function(s) { return s.textContent || ""; }).join("\n");
+    printHtmlAsVectorPdf(preview.innerHTML, styles, wordFile.name.replace(/\.docx$/i, ""), false);
+  });
+  document.getElementById("word2PdfDownloadBtn").addEventListener("click", async function() {
+    var preview = document.getElementById("word2PdfPreview");
+    if (!wordFile || !preview || preview.hidden) return;
+    var btn = this;
+    var st = document.getElementById("word2PdfStatus");
+    var resBox = document.getElementById("word2PdfResult");
+    btn.disabled = true; resBox.hidden = true;
+    try {
+      st.textContent = "正在加载高清渲染引擎...";
+      await ensureHtml2CanvasLib();
+      var sections = Array.from(preview.querySelectorAll("section.docx"));
+      var targets = sections.length ? sections : [preview];
+      var canvases = [];
+      for (var i = 0; i < targets.length; i++) {
+        st.textContent = "正在渲染第 " + (i + 1) + " / " + targets.length + " 页...";
+        var c = await window.html2canvas(targets[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+        canvases.push(c);
+      }
+      st.textContent = "正在生成 PDF...";
+      var blob = await canvasPagesToPdfBlob(canvases, false);
+      if (wordResultUrl) URL.revokeObjectURL(wordResultUrl);
+      wordResultUrl = URL.createObjectURL(blob);
+      var outName = wordFile.name.replace(/\.docx$/i, "") + ".pdf";
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">Word 转换完成</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">文件大小：' + formatBytes(blob.size) + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(wordResultUrl) + '" download="' + escapeHtml(outName) + '">下载 PDF</a>';
+      resBox.hidden = false;
+      st.textContent = "转换成功";
+    } catch (err) {
+      st.textContent = "生成失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+
+  // 3) Excel / CSV -> PDF
+  bindDropzone("excel2PdfDrop", "excel2PdfInput", async function(files) {
+    var f = files[0];
+    if (!f) return;
+    excelFile = f;
+    var info = document.getElementById("excel2PdfFileInfo");
+    var sel = document.getElementById("excelSheetSelect");
+    var preview = document.getElementById("excel2PdfPreview");
+    var st = document.getElementById("excel2PdfStatus");
+    var dlBtn = document.getElementById("excel2PdfDownloadBtn");
+    var prBtn = document.getElementById("excel2PdfPrintBtn");
+    document.getElementById("excel2PdfResult").hidden = true;
+    info.hidden = false;
+    info.innerHTML = '<span class="pdf-file-badge">' + escapeHtml(f.name) + ' · ' + formatBytes(f.size) + '</span>';
+    dlBtn.disabled = true; prBtn.disabled = true;
+    try {
+      st.textContent = "正在加载 Excel 解析引擎...";
+      await ensureXlsxLib();
+      excelWorkbook = window.XLSX.read(await f.arrayBuffer(), { type: "array" });
+      sel.innerHTML = '<option value="__ALL__">全部工作表 (' + excelWorkbook.SheetNames.length + ')</option>' +
+        excelWorkbook.SheetNames.map(function(n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("");
+      sel.disabled = false;
+      preview.innerHTML = renderExcelPreviewFromWorkbook(excelWorkbook, "__ALL__");
+      preview.hidden = false;
+      dlBtn.disabled = false; prBtn.disabled = false;
+      st.textContent = "解析成功，共 " + excelWorkbook.SheetNames.length + " 个工作表";
+    } catch (err) {
+      st.textContent = "解析失败：" + (err && err.message ? err.message : err);
+    }
+  });
+  document.getElementById("excelSheetSelect").addEventListener("change", function() {
+    if (!excelWorkbook) return;
+    var preview = document.getElementById("excel2PdfPreview");
+    preview.innerHTML = renderExcelPreviewFromWorkbook(excelWorkbook, this.value);
+  });
+  document.getElementById("excel2PdfPrintBtn").addEventListener("click", function() {
+    if (!excelWorkbook || !excelFile) return;
+    var landscape = document.getElementById("excelOrientSelect").value === "landscape";
+    var bodyHtml = renderExcelPreviewFromWorkbook(excelWorkbook, document.getElementById("excelSheetSelect").value);
+    printHtmlAsVectorPdf(bodyHtml, "", excelFile.name.replace(/\.(xlsx|xls|csv)$/i, ""), landscape);
+  });
+  document.getElementById("excel2PdfDownloadBtn").addEventListener("click", async function() {
+    var preview = document.getElementById("excel2PdfPreview");
+    if (!excelWorkbook || !excelFile || preview.hidden) return;
+    var btn = this;
+    var st = document.getElementById("excel2PdfStatus");
+    var resBox = document.getElementById("excel2PdfResult");
+    var landscape = document.getElementById("excelOrientSelect").value === "landscape";
+    btn.disabled = true; resBox.hidden = true;
+    try {
+      st.textContent = "正在加载高清渲染引擎...";
+      await ensureHtml2CanvasLib();
+      st.textContent = "正在将表格渲染为高清 A4 页面...";
+      var clone = preview.cloneNode(true);
+      clone.style.position = "fixed";
+      clone.style.left = "-9999px";
+      clone.style.top = "0";
+      clone.style.maxHeight = "none";
+      clone.style.overflow = "visible";
+      clone.style.width = landscape ? "1120px" : "790px";
+      clone.style.background = "#ffffff";
+      document.body.appendChild(clone);
+      var canvas = await window.html2canvas(clone, { scale: 2, backgroundColor: "#ffffff" });
+      clone.remove();
+      var blob = await canvasPagesToPdfBlob([canvas], landscape);
+      if (excelResultUrl) URL.revokeObjectURL(excelResultUrl);
+      excelResultUrl = URL.createObjectURL(blob);
+      var outName = excelFile.name.replace(/\.(xlsx|xls|csv)$/i, "") + ".pdf";
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">Excel 转换完成</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">文件大小：' + formatBytes(blob.size) + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(excelResultUrl) + '" download="' + escapeHtml(outName) + '">下载 PDF</a>';
+      resBox.hidden = false;
+      st.textContent = "转换成功";
+    } catch (err) {
+      st.textContent = "生成失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+
+  // 4) PDF -> Word (.docx)
+  bindDropzone("pdf2WordDrop", "pdf2WordInput", function(files) {
+    var f = files.find(function(x) { return x.type === "application/pdf" || /\.pdf$/i.test(x.name); });
+    if (!f) return;
+    pdf2WordFile = f;
+    var info = document.getElementById("pdf2WordFileInfo");
+    info.hidden = false;
+    info.innerHTML = '<span class="pdf-file-badge">' + escapeHtml(f.name) + ' · ' + formatBytes(f.size) + '</span>';
+    document.getElementById("pdf2WordStartBtn").disabled = false;
+    document.getElementById("pdf2WordStatus").textContent = "已选择文件，点击「提取为 Word (.docx)」";
+    document.getElementById("pdf2WordResult").hidden = true;
+  });
+  document.getElementById("pdf2WordStartBtn").addEventListener("click", async function() {
+    if (!pdf2WordFile) return;
+    var btn = this;
+    var st = document.getElementById("pdf2WordStatus");
+    var resBox = document.getElementById("pdf2WordResult");
+    btn.disabled = true; resBox.hidden = true;
+    try {
+      st.textContent = "正在加载 PDF 与 DOCX 引擎...";
+      await ensurePdfLibs();
+      var pdf = await window.pdfjsLib.getDocument({ data: await pdf2WordFile.arrayBuffer() }).promise;
+      var pageLines = [];
+      var totalChars = 0;
+      for (var p = 1; p <= pdf.numPages; p++) {
+        st.textContent = "正在提取第 " + p + " / " + pdf.numPages + " 页文字...";
+        var page = await pdf.getPage(p);
+        var tc = await page.getTextContent();
+        var grouped = groupPdfTextItemsByLine(tc.items, 3.5);
+        var lines = grouped.map(function(row) {
+          var s = "";
+          row.forEach(function(cell, idx) {
+            if (idx > 0) {
+              var prev = row[idx - 1];
+              if (cell.x - (prev.x + prev.w) > 6) s += " ";
+            }
+            s += cell.str;
+          });
+          return s.trim();
+        }).filter(Boolean);
+        lines.forEach(function(l) { totalChars += l.length; });
+        pageLines.push(lines);
+      }
+      st.textContent = "正在生成 .docx 文件...";
+      var blob = await buildSimpleDocxBlob(pageLines);
+      if (pdf2WordResultUrl) URL.revokeObjectURL(pdf2WordResultUrl);
+      pdf2WordResultUrl = URL.createObjectURL(blob);
+      var outName = pdf2WordFile.name.replace(/\.pdf$/i, "") + ".docx";
+      var warn = totalChars === 0 ? "未检测到可选中文字（可能是扫描图片型 PDF）" : ("已提取 " + pdf.numPages + " 页 · 约 " + totalChars + " 字符");
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">' + (totalChars === 0 ? "提取完成（无文本层）" : "转换完成") + '</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">' + warn + ' · ' + formatBytes(blob.size) + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(pdf2WordResultUrl) + '" download="' + escapeHtml(outName) + '">下载 .docx</a>';
+      resBox.hidden = false;
+      st.textContent = "处理完成";
+    } catch (err) {
+      st.textContent = "转换失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+
+  // 5) PDF -> Excel (.xlsx)
+  bindDropzone("pdf2ExcelDrop", "pdf2ExcelInput", function(files) {
+    var f = files.find(function(x) { return x.type === "application/pdf" || /\.pdf$/i.test(x.name); });
+    if (!f) return;
+    pdf2ExcelFile = f;
+    var info = document.getElementById("pdf2ExcelFileInfo");
+    info.hidden = false;
+    info.innerHTML = '<span class="pdf-file-badge">' + escapeHtml(f.name) + ' · ' + formatBytes(f.size) + '</span>';
+    document.getElementById("pdf2ExcelStartBtn").disabled = false;
+    document.getElementById("pdf2ExcelStatus").textContent = "已选择文件，点击「提取为 Excel (.xlsx)」";
+    document.getElementById("pdf2ExcelPreview").hidden = true;
+    document.getElementById("pdf2ExcelResult").hidden = true;
+  });
+  document.getElementById("pdf2ExcelStartBtn").addEventListener("click", async function() {
+    if (!pdf2ExcelFile) return;
+    var btn = this;
+    var st = document.getElementById("pdf2ExcelStatus");
+    var preview = document.getElementById("pdf2ExcelPreview");
+    var resBox = document.getElementById("pdf2ExcelResult");
+    var mode = document.getElementById("pdf2ExcelMode").value;
+    btn.disabled = true; resBox.hidden = true; preview.hidden = true;
+    try {
+      st.textContent = "正在加载 PDF 与 Excel 引擎...";
+      await Promise.all([ensurePdfLibs(), ensureXlsxLib()]);
+      var pdf = await window.pdfjsLib.getDocument({ data: await pdf2ExcelFile.arrayBuffer() }).promise;
+      var wb = window.XLSX.utils.book_new();
+      var mergedRows = [];
+      var previewRows = [];
+      for (var p = 1; p <= pdf.numPages; p++) {
+        st.textContent = "正在分析第 " + p + " / " + pdf.numPages + " 页表格坐标...";
+        var page = await pdf.getPage(p);
+        var tc = await page.getTextContent();
+        var grouped = groupPdfTextItemsByLine(tc.items, 4);
+        var aoa = grouped.map(function(row) {
+          var cells = [];
+          row.forEach(function(item) {
+            if (!cells.length) { cells.push({ text: item.str.trim(), endX: item.x + item.w }); return; }
+            var prev = cells[cells.length - 1];
+            var gap = item.x - prev.endX;
+            var avgChar = item.str.length ? Math.max(4, item.w / item.str.length) : 6;
+            if (gap > Math.max(12, avgChar * 1.6)) {
+              cells.push({ text: item.str.trim(), endX: item.x + item.w });
+            } else {
+              prev.text += (gap > 2 ? " " : "") + item.str.trim();
+              prev.endX = item.x + item.w;
+            }
+          });
+          return cells.map(function(c) { return c.text; });
+        });
+        if (!previewRows.length) previewRows = aoa.slice(0, 15);
+        if (mode === "perpage") {
+          var ws = window.XLSX.utils.aoa_to_sheet(aoa);
+          window.XLSX.utils.book_append_sheet(wb, ws, "Page_" + p);
+        } else {
+          mergedRows = mergedRows.concat(aoa);
+        }
+      }
+      if (mode === "merged") {
+        var mws = window.XLSX.utils.aoa_to_sheet(mergedRows);
+        window.XLSX.utils.book_append_sheet(wb, mws, "Sheet1");
+      }
+      var xlsxBytes = window.XLSX.write(wb, { bookType: "xlsx", type: "array" });
+      var blob = new Blob([xlsxBytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      if (pdf2ExcelResultUrl) URL.revokeObjectURL(pdf2ExcelResultUrl);
+      pdf2ExcelResultUrl = URL.createObjectURL(blob);
+      var outName = pdf2ExcelFile.name.replace(/\.pdf$/i, "") + ".xlsx";
+      if (previewRows.length) {
+        preview.innerHTML = '<table class="pdf-excel-table"><caption>提取预览（前 15 行）</caption><tbody>' +
+          previewRows.map(function(r) { return '<tr>' + r.map(function(c) { return '<td>' + escapeHtml(c) + '</td>'; }).join("") + '</tr>'; }).join("") +
+          '</tbody></table>';
+        preview.hidden = false;
+      }
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">Excel 提取完成 · ' + pdf.numPages + ' 页</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">文件大小：' + formatBytes(blob.size) + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(pdf2ExcelResultUrl) + '" download="' + escapeHtml(outName) + '">下载 .xlsx</a>';
+      resBox.hidden = false;
+      st.textContent = "处理完成";
+    } catch (err) {
+      st.textContent = "提取失败：" + (err && err.message ? err.message : err);
+    } finally { btn.disabled = false; }
+  });
+
+  // 6) HTML -> PDF (sandboxed iframe, scripts stripped)
+  var htmlArea = document.getElementById("html2PdfTextarea");
+  var htmlFrame = document.getElementById("html2PdfFrame");
+  function updateHtmlPreview() {
+    if (!htmlFrame) return;
+    var safe = stripScriptTags(htmlArea ? htmlArea.value : "");
+    var content = safe.trim()
+      ? safe
+      : '<div style="font-family:sans-serif;padding:24px;color:#64748b;">在此输入或上传 HTML 内容后将显示实时预览。</div>';
+    if (!/<html[\s>]/i.test(content)) {
+      content = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#111827;padding:20px;line-height:1.6;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #cbd5e1;padding:6px 8px;}</style></head><body>' + content + '</body></html>';
+    }
+    htmlFrame.srcdoc = content;
+  }
+  updateHtmlPreview();
+  if (htmlArea) htmlArea.addEventListener("input", updateHtmlPreview);
+  document.getElementById("html2PdfFileInput").addEventListener("change", async function() {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    htmlArea.value = await f.text();
+    updateHtmlPreview();
+    document.getElementById("html2PdfStatus").textContent = "已载入：" + f.name;
+    this.value = "";
+  });
+  document.getElementById("html2PdfSampleBtn").addEventListener("click", function() {
+    htmlArea.value = '<h1 style="margin:0 0 8px;">项目周报示例</h1>\n<p style="color:#475569;">这是一段可直接导出为高清 PDF 的 HTML 示例内容。</p>\n<table>\n  <tr><th>任务</th><th>状态</th><th>备注</th></tr>\n  <tr><td>工作台前端改版</td><td>已完成</td><td>毛玻璃卡片风格</td></tr>\n  <tr><td>PDF 工具箱升级</td><td>进行中</td><td>支持 Word/Excel 互转</td></tr>\n</table>';
+    updateHtmlPreview();
+  });
+  document.getElementById("html2PdfPrintBtn").addEventListener("click", function() {
+    var landscape = document.getElementById("htmlOrientSelect").value === "landscape";
+    var safe = stripScriptTags(htmlArea.value || "");
+    if (!safe.trim()) { document.getElementById("html2PdfStatus").textContent = "请先输入或上传 HTML 内容"; return; }
+    printHtmlAsVectorPdf(safe, "", "html-export", landscape);
+  });
+  document.getElementById("html2PdfDownloadBtn").addEventListener("click", async function() {
+    var btn = this;
+    var st = document.getElementById("html2PdfStatus");
+    var resBox = document.getElementById("html2PdfResult");
+    var landscape = document.getElementById("htmlOrientSelect").value === "landscape";
+    if (!htmlArea.value.trim()) { st.textContent = "请先输入或上传 HTML 内容"; return; }
+    btn.disabled = true; resBox.hidden = true;
+    try {
+      st.textContent = "正在加载高清渲染引擎...";
+      await ensureHtml2CanvasLib();
+      var docBody = htmlFrame.contentDocument && htmlFrame.contentDocument.body;
+      if (!docBody) throw new Error("无法读取预览内容");
+      st.textContent = "正在渲染 HTML 页面...";
+      var canvas = await window.html2canvas(docBody, { scale: 2, backgroundColor: "#ffffff" });
+      var blob = await canvasPagesToPdfBlob([canvas], landscape);
+      if (htmlResultUrl) URL.revokeObjectURL(htmlResultUrl);
+      htmlResultUrl = URL.createObjectURL(blob);
+      resBox.innerHTML = '<div><div style="font-weight:700;font-size:14px;">HTML 导出完成</div><div style="font-size:12px;color:var(--text-dim);margin-top:3px;">文件大小：' + formatBytes(blob.size) + '</div></div>' +
+        '<a class="hero-btn-dark" href="' + escapeHtml(htmlResultUrl) + '" download="webpage.pdf">下载 PDF</a>';
+      resBox.hidden = false;
+      st.textContent = "导出成功";
+    } catch (err) {
+      st.textContent = "导出失败：" + (err && err.message ? err.message : err);
     } finally { btn.disabled = false; }
   });
 
@@ -3839,12 +4694,19 @@ function initCommandPalette() {
       return { label: a.name, sub: a.group || "模块", run: function() { navigateTo(a.id); } };
     });
     items.push({ label: "PDF 压缩", sub: "PDF 工具", run: function() { switchPdfSubTab("compress"); navigateTo("pdf"); } });
-    items.push({ label: "图片转 PDF", sub: "PDF 工具", run: function() { switchPdfSubTab("img2pdf"); navigateTo("pdf"); } });
+    items.push({ label: "Word 转 PDF", sub: "PDF 工具", run: function() { switchPdfSubTab("word2pdf"); navigateTo("pdf"); } });
+    items.push({ label: "Excel 转 PDF", sub: "PDF 工具", run: function() { switchPdfSubTab("excel2pdf"); navigateTo("pdf"); } });
+    items.push({ label: "PDF 转 Word", sub: "PDF 工具", run: function() { switchPdfSubTab("pdf2word"); navigateTo("pdf"); } });
+    items.push({ label: "PDF 转 Excel", sub: "PDF 工具", run: function() { switchPdfSubTab("pdf2excel"); navigateTo("pdf"); } });
+    items.push({ label: "HTML 转 PDF", sub: "PDF 工具", run: function() { switchPdfSubTab("html2pdf"); navigateTo("pdf"); } });
     items.push({ label: "PDF 转图片", sub: "PDF 工具", run: function() { switchPdfSubTab("pdf2img"); navigateTo("pdf"); } });
+    items.push({ label: "图片转 PDF", sub: "PDF 工具", run: function() { switchPdfSubTab("img2pdf"); navigateTo("pdf"); } });
     items.push({ label: "PDF 合并", sub: "PDF 工具", run: function() { switchPdfSubTab("merge"); navigateTo("pdf"); } });
     items.push({ label: "切换明暗主题", sub: "操作", run: toggleTheme });
     if (ownerUnlocked) {
-      items.push({ label: "锁定并隐藏私有模块", sub: "安全", run: lockVault });
+      items.push({ label: "退出管理员登录", sub: "账号", run: lockVault });
+    } else {
+      items.push({ label: "管理员登录", sub: "账号", run: function() { openVaultDialog("unlock"); } });
     }
     return items;
   }
@@ -3931,11 +4793,6 @@ initCommandPalette();
 
 function routeFromHash() {
   var h = (window.location.hash || "").replace(/^#/, "");
-  if (h === "vault") {
-    navigateTo(ownerUnlocked ? "portfolio" : "home", false);
-    if (!ownerUnlocked) openVaultDialog("unlock");
-    return;
-  }
   if (h === "portfolio" && !ownerUnlocked) {
     navigateTo("home", false);
     openVaultDialog("unlock");
