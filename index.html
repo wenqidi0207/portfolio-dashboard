@@ -924,13 +924,175 @@
       font-size: 13px;
       padding: 0 13px;
       outline: none;
-      transition: border-color .15s, box-shadow .15s;
+      transition: border-color .15s, background .15s, box-shadow .15s;
+    }
+    .wb-select { cursor: pointer; }
+    .wb-select:hover {
+      border-color: var(--glass-border-hover);
+      background: var(--glass-strong);
     }
     .wb-select option { background: #161822; color: #f5f7ff; }
     :root[data-theme="light"] .wb-select option { background: #ffffff; color: #0b0e14; }
     .wb-input:focus, .wb-select:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Native Customizable Frosted-Glass Select (Chrome 135+, Edge 135+, Safari 27+) */
+    @supports (appearance: base-select) {
+      .wb-select,
+      .wb-select::picker(select) {
+        appearance: base-select;
+      }
+      .wb-select {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        white-space: nowrap;
+      }
+      .wb-select::picker-icon {
+        color: var(--text-dim);
+        transition: transform .2s var(--ease-smooth), color .16s;
+        margin-left: auto;
+        font-size: 11px;
+      }
+      .wb-select:open::picker-icon {
+        transform: rotate(180deg);
+        color: var(--accent);
+      }
+      .wb-select::picker(select) {
+        border: 1px solid var(--glass-border-hover);
+        border-radius: var(--radius-md);
+        background: var(--glass-strong);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        box-shadow: var(--glass-shadow-hover);
+        padding: 6px;
+        margin-top: 6px;
+        color: var(--text);
+        min-width: anchor-size(width);
+      }
+      .wb-select option {
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background .12s, color .12s;
+      }
+      .wb-select option:hover,
+      .wb-select option:focus {
+        background: var(--glass-subtle);
+      }
+      .wb-select option:checked {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .wb-select option::checkmark {
+        color: var(--accent);
+        font-size: 12px;
+        order: 1;
+        margin-left: auto;
+      }
+    }
+
+    /* Fallback Frosted-Glass Select Popover (browsers without base-select) */
+    .wb-cselect {
+      position: relative;
+      display: inline-block;
+      min-width: 0;
+    }
+    .wb-cselect.open { z-index: 220; }
+    .wb-cselect-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      background: var(--glass-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 0 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color .15s, background .15s, box-shadow .15s;
+    }
+    .wb-cselect-btn:hover:not(:disabled) {
+      border-color: var(--glass-border-hover);
+      background: var(--glass-strong);
+    }
+    .wb-cselect.open .wb-cselect-btn,
+    .wb-cselect-btn:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .wb-cselect-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .wb-cselect-chev {
+      color: var(--text-dim);
+      flex-shrink: 0;
+      transition: transform .2s var(--ease-smooth), color .15s;
+    }
+    .wb-cselect.open .wb-cselect-chev { transform: rotate(180deg); color: var(--accent); }
+    .wb-cselect-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 100%;
+      width: max-content;
+      max-width: 260px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid var(--glass-border-hover);
+      border-radius: var(--radius-md);
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: var(--glass-shadow-hover);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 230;
+    }
+    .wb-cselect.open .wb-cselect-menu { display: flex; }
+    .wb-cselect-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .12s, color .12s;
+    }
+    .wb-cselect-opt:hover { background: var(--glass-subtle); }
+    .wb-cselect-opt.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
     }
 
     /* Todo Module */
@@ -1447,11 +1609,11 @@
     .wb-iframe-link:hover { text-decoration: underline; }
     .wb-frame {
       width: 100%;
+      min-height: 860px;
       height: 860px;
       border: 0;
       display: block;
       background: transparent;
-      overflow: hidden;
     }
 
     /* Notes View */
@@ -2469,6 +2631,7 @@ var ownerUnlocked = false;
 var privacyMode = false;
 var portfolioMounted = false;
 var portfolioPollTimer = null;
+var portfolioResizeTimer = null;
 var cachedPortfolioData = null;
 var cachedMarketData = null;
 
@@ -2704,6 +2867,37 @@ function pingPortfolioHeight() {
   }
 }
 
+function syncPortfolioFrameHeight() {
+  var frame = document.getElementById("portfolioFrame");
+  if (!frame || activeAppId !== "portfolio" || !ownerUnlocked) return;
+  try {
+    var doc = frame.contentDocument;
+    if (doc && doc.body) {
+      var cont = doc.querySelector(".container");
+      var measured = cont ? Math.max(cont.scrollHeight || 0, cont.getBoundingClientRect().height || 0) : (doc.body.scrollHeight || 0);
+      var h = Math.ceil(measured + 32);
+      if (h > 200) {
+        frame.style.height = h + "px";
+        frame.style.overflow = "hidden";
+      }
+    }
+  } catch (e) {}
+  pingPortfolioHeight();
+}
+
+function startPortfolioResizeWatcher() {
+  if (portfolioResizeTimer) clearInterval(portfolioResizeTimer);
+  portfolioResizeTimer = setInterval(syncPortfolioFrameHeight, 450);
+  requestAnimationFrame(syncPortfolioFrameHeight);
+}
+
+function stopPortfolioResizeWatcher() {
+  if (portfolioResizeTimer) {
+    clearInterval(portfolioResizeTimer);
+    portfolioResizeTimer = null;
+  }
+}
+
 function mountPortfolioIfNeeded() {
   if (!ownerUnlocked || portfolioMounted) return;
   var mount = document.getElementById("portfolioMount");
@@ -2711,12 +2905,13 @@ function mountPortfolioIfNeeded() {
   var frame = document.createElement("iframe");
   frame.id = "portfolioFrame";
   frame.className = "wb-frame";
-  frame.src = "./portfolio.html?embed=1";
+  frame.src = "./portfolio.html?embed=1&v=4";
   frame.title = "Portfolio Monitor";
-  frame.setAttribute("scrolling", "no");
   frame.addEventListener("load", function() {
     broadcastThemeToIframes(getStoredScheme());
-    pingPortfolioHeight();
+    syncPortfolioFrameHeight();
+    setTimeout(syncPortfolioFrameHeight, 250);
+    setTimeout(syncPortfolioFrameHeight, 900);
   });
   mount.appendChild(frame);
   portfolioMounted = true;
@@ -2729,8 +2924,15 @@ window.addEventListener("message", function(event) {
   if (!msg || typeof msg !== "object") return;
   if (msg.type === "workbench-resize") {
     var h = Math.ceil(Number(msg.height) || 0);
-    if (h > 100) frame.style.height = Math.max(420, h) + "px";
+    if (h > 200) {
+      frame.style.height = Math.max(420, h) + "px";
+      frame.style.overflow = "hidden";
+    }
   }
+});
+
+window.addEventListener("resize", function() {
+  if (activeAppId === "portfolio" && ownerUnlocked) syncPortfolioFrameHeight();
 });
 
 function navigateTo(appId, updateHash) {
@@ -2746,7 +2948,9 @@ function navigateTo(appId, updateHash) {
   });
   if (app.id === "portfolio" && ownerUnlocked) {
     mountPortfolioIfNeeded();
-    requestAnimationFrame(pingPortfolioHeight);
+    startPortfolioResizeWatcher();
+  } else {
+    stopPortfolioResizeWatcher();
   }
   renderPillNav();
   if (updateHash !== false) {
@@ -2910,6 +3114,7 @@ function lockVault() {
     sessionStorage.removeItem(VAULT_UNLOCK_KEY);
   } catch (e) {}
   if (portfolioPollTimer) { clearInterval(portfolioPollTimer); portfolioPollTimer = null; }
+  stopPortfolioResizeWatcher();
   cachedPortfolioData = null;
   cachedMarketData = null;
   var mount = document.getElementById("portfolioMount");
@@ -4870,7 +5075,104 @@ initRssModule();
 initPdfModule();
 initNotesModule();
 initLinksModule();
+// --- Frosted-Glass Select Fallback (non-base-select browsers) -------------
+function initGlassSelectFallbacks() {
+  if (window.CSS && typeof CSS.supports === "function" && CSS.supports("appearance", "base-select")) {
+    return;
+  }
+  var wrappers = [];
+  function closeAll(except) {
+    wrappers.forEach(function(w) {
+      if (w !== except) {
+        w.classList.remove("open");
+        var b = w.querySelector(".wb-cselect-btn");
+        if (b) b.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  document.querySelectorAll("select.wb-select").forEach(function(sel) {
+    if (sel.dataset.enhanced === "1") return;
+    sel.dataset.enhanced = "1";
+    var wrap = document.createElement("div");
+    wrap.className = "wb-cselect";
+    if (sel.style.height) wrap.style.height = sel.style.height;
+    else wrap.style.height = "40px";
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add("sr-only");
+    sel.tabIndex = -1;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "wb-cselect-btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    if (sel.style.fontSize) btn.style.fontSize = sel.style.fontSize;
+
+    var lbl = document.createElement("span");
+    var chev = document.createElement("span");
+    chev.className = "wb-cselect-chev";
+    chev.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+    btn.appendChild(lbl);
+    btn.appendChild(chev);
+
+    var menu = document.createElement("div");
+    menu.className = "wb-cselect-menu";
+    menu.setAttribute("role", "listbox");
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    wrappers.push(wrap);
+
+    function sync() {
+      btn.disabled = sel.disabled;
+      var activeOpt = sel.options[sel.selectedIndex];
+      lbl.textContent = activeOpt ? activeOpt.textContent : "";
+      menu.replaceChildren();
+      Array.from(sel.options).forEach(function(opt) {
+        var oBtn = document.createElement("button");
+        oBtn.type = "button";
+        oBtn.className = "wb-cselect-opt" + (opt.value === sel.value ? " active" : "");
+        oBtn.setAttribute("role", "option");
+        oBtn.setAttribute("aria-selected", opt.value === sel.value ? "true" : "false");
+        var txt = document.createElement("span");
+        txt.textContent = opt.textContent;
+        oBtn.appendChild(txt);
+        if (opt.value === sel.value) {
+          var ck = document.createElement("span");
+          ck.textContent = "✓";
+          oBtn.appendChild(ck);
+        }
+        oBtn.addEventListener("click", function(e) {
+          e.stopPropagation();
+          sel.value = opt.value;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          sync();
+          closeAll(null);
+        });
+        menu.appendChild(oBtn);
+      });
+    }
+
+    btn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      if (btn.disabled) return;
+      var willOpen = !wrap.classList.contains("open");
+      closeAll(willOpen ? wrap : null);
+      wrap.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+
+    sel.addEventListener("change", sync);
+    new MutationObserver(sync).observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
+    sync();
+  });
+
+  document.addEventListener("click", function() { closeAll(null); });
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeAll(null); });
+}
+
 initCommandPalette();
+initGlassSelectFallbacks();
 
 function routeFromHash() {
   var h = (window.location.hash || "").replace(/^#/, "");
