@@ -23,7 +23,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolyline points='50 20 33 37 23 27 14 36' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='38 20 50 20 50 32' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1785,23 +1786,58 @@
       .reveal { opacity: 1; transform: none; }
     }
 
+    html, body { overflow-x: clip; }
     /* Embed mode when loaded inside Workbench shell (?embed=1) */
+    html[data-embed="1"],
+    html[data-embed="1"] body {
+      background: transparent !important;
+      background-image: none !important;
+      min-height: 0 !important;
+      height: auto !important;
+      overflow: hidden !important;
+    }
+    :root[data-embed="1"] body::before {
+      display: none !important;
+    }
     :root[data-embed="1"] .brand,
     :root[data-embed="1"] #themeBtn {
       display: none !important;
     }
     :root[data-embed="1"] .container {
-      padding: 0 22px 48px;
-      max-width: 100%;
+      padding: 0 0 44px !important;
+      max-width: 100% !important;
     }
     :root[data-embed="1"] .header {
-      padding: 12px 0;
-      margin-bottom: 18px;
+      position: static !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-bottom: 0 !important;
+      padding: 0 0 18px !important;
+      margin-bottom: 0 !important;
       justify-content: flex-end;
+      animation: none !important;
     }
     :root[data-embed="1"] .header-right {
       width: 100%;
       justify-content: space-between;
+    }
+    :root[data-embed="1"] .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    @media (max-width: 640px) {
+      :root[data-embed="1"] .container { padding: 0 0 36px !important; }
+      :root[data-embed="1"] .header-actions {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+    }
+    @media (max-width: 460px) {
+      .summary-card { padding: 12px; }
+      .summary-card .value, .summary-card.hero .value { font-size: 17px; }
+      .fx-market-list { grid-template-columns: 1fr; }
+      .fx-market-row { border-right: 0; border-bottom: 1px solid var(--border); }
+      .fx-market-row:last-child { border-bottom: 0; }
     }
 
     /* Ethereal Frosted-Glass Theme Alignment */
@@ -2408,7 +2444,7 @@ function initTheme() {
 }
 
 async function loadPortfolio() {
-  var res = await fetch(PORTFOLIO_FILE + "?t=" + Date.now());
+  var res = await fetch(PORTFOLIO_FILE + "?t=" + Date.now(), { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to load portfolio.json");
   portfolio = await res.json();
 }
@@ -2682,7 +2718,7 @@ async function readMarketSnapshot() {
   var endpoints = ["./api/market", "./data/market.json"];
   for (var i = 0; i < endpoints.length; i++) {
     try {
-      var response = await fetch(endpoints[i] + "?t=" + Date.now());
+      var response = await fetch(endpoints[i] + "?t=" + Date.now(), { cache: "no-store" });
       if (response.ok) return await response.json();
     } catch (e) {}
   }
@@ -4275,6 +4311,37 @@ setInterval(function() { fetchSnapshot(false); }, REFRESH_INTERVAL);
   }, { threshold: 0.08 });
   els.forEach(function(el) { el.classList.add("reveal"); io.observe(el); });
 })();
+var postEmbedHeight = function() {};
+(function initEmbedHeightSync() {
+  if (document.documentElement.getAttribute("data-embed") !== "1" || window.parent === window) return;
+  var lastH = 0;
+  var rafId = 0;
+  function sendNow(force) {
+    var cont = document.querySelector(".container");
+    var rectH = cont ? cont.getBoundingClientRect().height : document.body.scrollHeight;
+    var h = Math.ceil(rectH + 12);
+    if (h <= 100) return;
+    if (!force && Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ type: "workbench-resize", height: h }, "*"); } catch (e) {}
+  }
+  function schedule(force) {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(function() { rafId = 0; sendNow(force); });
+  }
+  postEmbedHeight = function(force) { schedule(!!force); };
+  var cont = document.querySelector(".container");
+  if (cont && "ResizeObserver" in window) {
+    new ResizeObserver(function() { schedule(false); }).observe(cont);
+  }
+  if (cont && "MutationObserver" in window) {
+    new MutationObserver(function() { schedule(false); }).observe(cont, { childList: true, subtree: true, attributes: true });
+  }
+  window.addEventListener("load", function() { schedule(true); });
+  window.addEventListener("resize", function() { schedule(true); });
+  setTimeout(function() { schedule(true); }, 150);
+  setTimeout(function() { schedule(true); }, 800);
+})();
 window.addEventListener("message", function(event) {
   if (event.source !== window.parent) return;
   var msg = event.data;
@@ -4282,6 +4349,8 @@ window.addEventListener("message", function(event) {
   if (msg.type === "workbench-theme") {
     var override = msg.override === "light" || msg.override === "dark" ? msg.override : null;
     applyTheme(override);
+  } else if (msg.type === "workbench-ping-height") {
+    postEmbedHeight(true);
   }
 });
   </script>

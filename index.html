@@ -20,7 +20,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236ee7b7'/%3E%3Cstop offset='50%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='16' height='16' rx='5' fill='%230b0d12' fill-opacity='0.88'/%3E%3Crect x='34' y='14' width='16' height='10' rx='4' fill='%230b0d12' fill-opacity='0.6'/%3E%3Crect x='14' y='34' width='16' height='16' rx='5' fill='%230b0d12' fill-opacity='0.6'/%3E%3Crect x='34' y='28' width='16' height='22' rx='5' fill='%230b0d12' fill-opacity='0.88'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -133,7 +134,7 @@
       --accent-soft: rgba(196, 181, 253, 0.16);
     }
 
-    html, body { min-height: 100%; }
+    html, body { min-height: 100%; overflow-x: clip; max-width: 100%; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
       background-color: var(--bg);
@@ -1432,31 +1433,11 @@
       color: var(--text-dim);
     }
 
-    /* Embedded Portfolio View */
-    .wb-iframe-wrap {
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: var(--glass-shadow);
-      display: flex;
-      flex-direction: column;
+    /* Seamless Embedded Portfolio View */
+    .wb-seamless-mount {
+      width: 100%;
+      min-width: 0;
     }
-    .wb-iframe-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px 20px;
-      border-bottom: 1px solid var(--glass-border);
-      background: var(--glass-subtle);
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-    .wb-iframe-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .wb-iframe-link {
       color: var(--accent);
       text-decoration: none;
@@ -1466,9 +1447,11 @@
     .wb-iframe-link:hover { text-decoration: underline; }
     .wb-frame {
       width: 100%;
-      min-height: calc(100vh - 150px);
+      height: 860px;
       border: 0;
+      display: block;
       background: transparent;
+      overflow: hidden;
     }
 
     /* Notes View */
@@ -1750,15 +1733,43 @@
       .links-form { grid-template-columns: 1fr; }
       .owner-strip-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
-      .wb-container { padding: 14px 14px 40px; }
+    @media (max-width: 640px) {
+      .wb-container { padding: 12px 12px 36px; }
+      .wb-topbar { gap: 10px; margin-bottom: 16px; }
+      .wb-pill-nav { padding: 4px; gap: 3px; -webkit-overflow-scrolling: touch; }
+      .wb-nav-tab { height: 34px; padding: 0 13px; font-size: 12.5px; }
       .wb-clock-pill { display: none; }
-      .wb-greeting { font-size: 26px; }
-      .hero-value { font-size: 32px; }
+      .wb-greeting { font-size: 24px; }
+      .glass-card { padding: 16px 15px; border-radius: 20px; }
+      .hero-aurora-card { padding: 20px 18px; min-height: 204px; border-radius: 20px; }
+      .hero-value { font-size: 30px; }
+      .hero-actions { gap: 8px; }
+      .hero-btn-dark, .hero-btn-glass { height: 38px; padding: 0 15px; font-size: 12.5px; }
+      .kpi-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 10px; }
+      .kpi-glass-card { padding: 14px 15px; border-radius: 18px; }
+      .kpi-val { font-size: 21px; }
+      .pdf-quick-grid { gap: 9px; }
+      .pdf-quick-tile { padding: 12px; }
+      .pdf-subtabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 18px; }
+      .pdf-subtabs::-webkit-scrollbar { display: none; }
+      .pdf-action-bar { flex-direction: column; align-items: stretch; }
+      .pdf-options-row { width: 100%; }
+      .pdf-opt-label { width: 100%; justify-content: space-between; }
+      .pdf-dropzone { padding: 28px 16px; }
+      .pdf-preview-sheet { padding: 10px; -webkit-overflow-scrolling: touch; }
+      .rss-controls { flex-direction: column; align-items: stretch; }
+      #rssSearchInput { width: 100% !important; flex: 1; }
+      .rss-grid { grid-template-columns: 1fr; }
       .donut-layout { flex-direction: column; align-items: flex-start; }
       .rss-mini-row { grid-template-columns: minmax(0, 1fr) auto; }
       .rss-src-pill { display: none; }
       .pdf-preset-grid { grid-template-columns: 1fr; }
+      .wb-input, .wb-select, .quick-note-area, .notes-body-input, .pdf-html-textarea { font-size: 16px; }
+    }
+    @media (max-width: 440px) {
+      .kpi-stack { grid-template-columns: 1fr; }
+      .pdf-quick-grid { grid-template-columns: 1fr; }
+      .todo-form { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -2363,19 +2374,9 @@
         <div class="links-grid" id="linksManageGrid"></div>
       </section>
 
-      <!-- Owner-Only Embedded Portfolio View -->
+      <!-- Owner-Only Seamless Embedded Portfolio View -->
       <section class="wb-view" id="view-portfolio" hidden aria-label="投资监控模块">
-        <div class="wb-iframe-wrap">
-          <div class="wb-iframe-bar">
-            <span>私有模块：<code>portfolio.html</code>（仅在解锁后加载）</span>
-            <div class="wb-iframe-actions">
-              <button type="button" class="card-pill-btn" id="changeVaultPassBtn">修改口令</button>
-              <button type="button" class="card-pill-btn" id="portfolioLockBtn">锁定隐藏</button>
-              <a href="portfolio.html" target="_blank" rel="noopener" class="wb-iframe-link">新窗口独立打开 &nearr;</a>
-            </div>
-          </div>
-          <div id="portfolioMount" style="display:flex;flex:1;"></div>
-        </div>
+        <div id="portfolioMount" class="wb-seamless-mount"></div>
       </section>
     </main>
   </div>
@@ -2696,6 +2697,13 @@ function renderPillNav() {
   }).join("");
 }
 
+function pingPortfolioHeight() {
+  var frame = document.getElementById("portfolioFrame");
+  if (frame && frame.contentWindow) {
+    try { frame.contentWindow.postMessage({ type: "workbench-ping-height" }, "*"); } catch (e) {}
+  }
+}
+
 function mountPortfolioIfNeeded() {
   if (!ownerUnlocked || portfolioMounted) return;
   var mount = document.getElementById("portfolioMount");
@@ -2703,12 +2711,27 @@ function mountPortfolioIfNeeded() {
   var frame = document.createElement("iframe");
   frame.id = "portfolioFrame";
   frame.className = "wb-frame";
-  frame.src = "portfolio.html?embed=1";
+  frame.src = "./portfolio.html?embed=1";
   frame.title = "Portfolio Monitor";
-  frame.addEventListener("load", function() { broadcastThemeToIframes(getStoredScheme()); });
+  frame.setAttribute("scrolling", "no");
+  frame.addEventListener("load", function() {
+    broadcastThemeToIframes(getStoredScheme());
+    pingPortfolioHeight();
+  });
   mount.appendChild(frame);
   portfolioMounted = true;
 }
+
+window.addEventListener("message", function(event) {
+  var frame = document.getElementById("portfolioFrame");
+  if (!frame || event.source !== frame.contentWindow) return;
+  var msg = event.data;
+  if (!msg || typeof msg !== "object") return;
+  if (msg.type === "workbench-resize") {
+    var h = Math.ceil(Number(msg.height) || 0);
+    if (h > 100) frame.style.height = Math.max(420, h) + "px";
+  }
+});
 
 function navigateTo(appId, updateHash) {
   if (appId === "portfolio" && !ownerUnlocked) {
@@ -2721,7 +2744,10 @@ function navigateTo(appId, updateHash) {
   document.querySelectorAll(".wb-view").forEach(function(sec) {
     sec.hidden = (sec.id !== "view-" + app.id);
   });
-  if (app.id === "portfolio" && ownerUnlocked) mountPortfolioIfNeeded();
+  if (app.id === "portfolio" && ownerUnlocked) {
+    mountPortfolioIfNeeded();
+    requestAnimationFrame(pingPortfolioHeight);
+  }
   renderPillNav();
   if (updateHash !== false) {
     try { history.replaceState(null, "", "#" + app.id); } catch (e) {}
@@ -2838,10 +2864,15 @@ async function loadOwnerPortfolioData() {
   if (!ownerUnlocked) return;
   try {
     var ts = Date.now();
-    var pRes = await fetch("portfolio.json?t=" + ts);
+    var pRes = await fetch("./portfolio.json?t=" + ts, { cache: "no-store" });
     if (pRes.ok) cachedPortfolioData = await pRes.json();
-    var mRes = await fetch("data/market.json?t=" + ts);
-    if (mRes.ok) cachedMarketData = await mRes.json();
+    var endpoints = ["./api/market", "./data/market.json"];
+    for (var i = 0; i < endpoints.length; i++) {
+      try {
+        var mRes = await fetch(endpoints[i] + "?t=" + ts, { cache: "no-store" });
+        if (mRes.ok) { cachedMarketData = await mRes.json(); break; }
+      } catch (err) {}
+    }
     renderOwnerPortfolioStrip();
   } catch (e) {
     var updatedEl = document.getElementById("pfMiniUpdated");
@@ -2979,13 +3010,9 @@ function initVault() {
     });
   }
 
-  // Lock & change buttons
-  ["stripLockBtn", "portfolioLockBtn"].forEach(function(id) {
-    var b = document.getElementById(id);
-    if (b) b.addEventListener("click", lockVault);
-  });
-  var chgBtn = document.getElementById("changeVaultPassBtn");
-  if (chgBtn) chgBtn.addEventListener("click", function() { openVaultDialog("change"); });
+  // Lock button on owner strip (account actions live inside #accountBtn dialog)
+  var stripLock = document.getElementById("stripLockBtn");
+  if (stripLock) stripLock.addEventListener("click", lockVault);
 
   var privBtn = document.getElementById("pfPrivacyBtn");
   if (privBtn) {
@@ -3321,22 +3348,28 @@ async function fetchRssFeeds(force) {
 
   var results = await Promise.allSettled(rssFeeds.map(async function(f) {
     var api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(f.url);
-    var res = await fetch(api);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    var data = await res.json();
-    if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Invalid feed");
-    return data.items.slice(0, 12).map(function(item) {
-      return {
-        feedId: f.id,
-        feedName: f.name || (data.feed && data.feed.title) || "RSS",
-        color: f.color || "#c084fc",
-        title: stripHtmlToText(item.title || "无标题", 120),
-        link: safeUrl(item.link || ""),
-        pubDate: item.pubDate || "",
-        author: stripHtmlToText(item.author || "", 32),
-        excerpt: stripHtmlToText(item.description || item.content || "", 130)
-      };
-    });
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function() { controller.abort(); }, 10000) : null;
+    try {
+      var res = await fetch(api, { signal: controller ? controller.signal : undefined });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var data = await res.json();
+      if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Invalid feed");
+      return data.items.slice(0, 12).map(function(item) {
+        return {
+          feedId: f.id,
+          feedName: f.name || (data.feed && data.feed.title) || "RSS",
+          color: f.color || "#c084fc",
+          title: stripHtmlToText(item.title || "无标题", 120),
+          link: safeUrl(item.link || ""),
+          pubDate: item.pubDate || "",
+          author: stripHtmlToText(item.author || "", 32),
+          excerpt: stripHtmlToText(item.description || item.content || "", 130)
+        };
+      });
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }));
 
   var merged = [];
@@ -3454,18 +3487,45 @@ var COMP_PRESETS = {
 
 var PDF_TAB_IDS = ["compress", "word2pdf", "excel2pdf", "pdf2word", "pdf2excel", "html2pdf", "pdf2img", "img2pdf", "merge"];
 
-function loadScriptOnce(src) {
+function loadScriptWithFallback(urls) {
+  var list = Array.isArray(urls) ? urls : [urls];
   return new Promise(function(resolve, reject) {
-    var existing = document.querySelector('script[data-lazy-src="' + src + '"]');
-    if (existing) { resolve(); return; }
-    var s = document.createElement("script");
-    s.src = src;
-    s.async = true;
-    s.crossOrigin = "anonymous";
-    s.setAttribute("data-lazy-src", src);
-    s.onload = function() { resolve(); };
-    s.onerror = function() { s.remove(); reject(new Error("加载脚本失败: " + src)); };
-    document.head.appendChild(s);
+    function tryIdx(i) {
+      if (i >= list.length) {
+        reject(new Error("所有 CDN 均加载失败"));
+        return;
+      }
+      var src = list[i];
+      var existing = document.querySelector('script[data-lazy-loaded="' + src + '"]');
+      if (existing) { resolve(src); return; }
+      var s = document.createElement("script");
+      var settled = false;
+      var timer = setTimeout(function() {
+        if (settled) return;
+        settled = true;
+        s.remove();
+        tryIdx(i + 1);
+      }, 12000);
+      s.src = src;
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.onload = function() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        s.setAttribute("data-lazy-loaded", src);
+        resolve(src);
+      };
+      s.onerror = function() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        s.remove();
+        tryIdx(i + 1);
+      };
+      document.head.appendChild(s);
+    }
+    tryIdx(0);
   });
 }
 
@@ -3479,11 +3539,20 @@ function ensurePdfLibs() {
   if (!pdfLibsPromise) {
     setEngineStatus("正在加载 PDF 引擎...");
     pdfLibsPromise = Promise.all([
-      loadScriptOnce("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"),
-      loadScriptOnce("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js")
-    ]).then(function() {
+      loadScriptWithFallback([
+        "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+        "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+      ]),
+      loadScriptWithFallback([
+        "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",
+        "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"
+      ])
+    ]).then(function(loaded) {
       if (!window.PDFLib || !window.pdfjsLib) throw new Error("PDF 引擎未能初始化");
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+      var pdfJsSrc = loaded[1] || "";
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = pdfJsSrc.indexOf("unpkg.com") !== -1
+        ? "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js"
+        : "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
       setEngineStatus("本地 PDF 引擎已就绪");
     }).catch(function(err) {
       pdfLibsPromise = null;
@@ -3497,7 +3566,10 @@ function ensurePdfLibs() {
 function ensureZipLib() {
   if (window.JSZip) return Promise.resolve();
   if (!zipLibPromise) {
-    zipLibPromise = loadScriptOnce("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js").catch(function(err) {
+    zipLibPromise = loadScriptWithFallback([
+      "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
+      "https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"
+    ]).catch(function(err) {
       zipLibPromise = null;
       throw err;
     });
@@ -3508,7 +3580,10 @@ function ensureZipLib() {
 function ensureXlsxLib() {
   if (window.XLSX) return Promise.resolve();
   if (!xlsxLibPromise) {
-    xlsxLibPromise = loadScriptOnce("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js").catch(function(err) {
+    xlsxLibPromise = loadScriptWithFallback([
+      "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+      "https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"
+    ]).catch(function(err) {
       xlsxLibPromise = null;
       throw err;
     });
@@ -3519,7 +3594,10 @@ function ensureXlsxLib() {
 function ensureHtml2CanvasLib() {
   if (window.html2canvas) return Promise.resolve();
   if (!h2cLibPromise) {
-    h2cLibPromise = loadScriptOnce("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js").catch(function(err) {
+    h2cLibPromise = loadScriptWithFallback([
+      "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+      "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"
+    ]).catch(function(err) {
       h2cLibPromise = null;
       throw err;
     });
@@ -3531,7 +3609,10 @@ function ensureDocxPreviewLib() {
   if (window.docx && typeof window.docx.renderAsync === "function") return Promise.resolve();
   if (!docxLibPromise) {
     docxLibPromise = ensureZipLib().then(function() {
-      return loadScriptOnce("https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js");
+      return loadScriptWithFallback([
+        "https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js",
+        "https://unpkg.com/docx-preview@0.3.3/dist/docx-preview.min.js"
+      ]);
     }).catch(function(err) {
       docxLibPromise = null;
       throw err;
