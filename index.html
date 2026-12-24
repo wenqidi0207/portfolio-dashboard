@@ -32,15 +32,17 @@
       --aurora-1: radial-gradient(circle at 12% 14%, rgba(110, 231, 183, 0.36), transparent 44%);
       --aurora-2: radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.38), transparent 46%);
       --aurora-3: radial-gradient(circle at 52% 96%, rgba(125, 211, 252, 0.32), transparent 50%);
-      --glass: rgba(255, 255, 255, 0.64);
-      --glass-strong: rgba(255, 255, 255, 0.80);
-      --glass-subtle: rgba(255, 255, 255, 0.44);
-      --glass-pill: rgba(255, 255, 255, 0.58);
-      --glass-border: rgba(15, 23, 42, 0.08);
-      --glass-border-hover: rgba(15, 23, 42, 0.16);
-      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --glass-shadow: 0 16px 40px rgba(31, 41, 55, 0.07), var(--glass-rim);
-      --glass-shadow-hover: 0 22px 50px rgba(31, 41, 55, 0.11), var(--glass-rim);
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-subtle: rgba(255, 255, 255, 0.46);
+      --glass-pill: rgba(255, 255, 255, 0.64);
+      --glass-border: rgba(15, 23, 42, 0.085);
+      --glass-border-hover: rgba(15, 23, 42, 0.17);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+      --glass-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -6px rgba(15, 23, 42, 0.08), 0 26px 52px -14px rgba(31, 41, 55, 0.10), var(--glass-rim);
+      --glass-shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.06), 0 16px 36px -6px rgba(15, 23, 42, 0.12), 0 34px 66px -14px rgba(31, 41, 55, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+      --tile-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      --tile-shadow-hover: 0 10px 24px -8px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.90);
       --text: #0b0e14;
       --text-dim: #5b6475;
       --pill-active-bg: #0b0e14;
@@ -80,9 +82,11 @@
         --glass-pill: rgba(255, 255, 255, 0.065);
         --glass-border: rgba(255, 255, 255, 0.10);
         --glass-border-hover: rgba(255, 255, 255, 0.22);
-        --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), var(--glass-rim);
-        --glass-shadow-hover: 0 26px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+        --glass-shadow: 0 2px 5px rgba(0, 0, 0, 0.34), 0 14px 34px -6px rgba(0, 0, 0, 0.48), 0 30px 66px -14px rgba(0, 0, 0, 0.58), var(--glass-rim);
+        --glass-shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.42), 0 20px 44px -6px rgba(0, 0, 0, 0.58), 0 38px 78px -14px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.38);
+        --tile-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        --tile-shadow-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
         --text: #f5f7ff;
         --text-dim: #9aa3b8;
         --pill-active-bg: #ffffff;
@@ -113,9 +117,11 @@
       --glass-pill: rgba(255, 255, 255, 0.065);
       --glass-border: rgba(255, 255, 255, 0.10);
       --glass-border-hover: rgba(255, 255, 255, 0.22);
-      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), var(--glass-rim);
-      --glass-shadow-hover: 0 26px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+      --glass-shadow: 0 2px 5px rgba(0, 0, 0, 0.34), 0 14px 34px -6px rgba(0, 0, 0, 0.48), 0 30px 66px -14px rgba(0, 0, 0, 0.58), var(--glass-rim);
+      --glass-shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.42), 0 20px 44px -6px rgba(0, 0, 0, 0.58), 0 38px 78px -14px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.38);
+      --tile-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --tile-shadow-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       --text: #f5f7ff;
       --text-dim: #9aa3b8;
       --pill-active-bg: #ffffff;
@@ -206,7 +212,7 @@
       backdrop-filter: blur(22px) saturate(155%);
       -webkit-backdrop-filter: blur(22px) saturate(155%);
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim);
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.16), var(--glass-rim);
       user-select: none;
     }
     .wb-brand-icon {
@@ -266,7 +272,7 @@
     .wb-nav-tab.active {
       background: var(--pill-active-bg);
       color: var(--pill-active-fg);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.28);
     }
     .wb-nav-live-dot {
       width: 6px;
@@ -293,7 +299,7 @@
       backdrop-filter: blur(22px) saturate(155%);
       -webkit-backdrop-filter: blur(22px) saturate(155%);
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim);
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.16), var(--glass-rim);
       font-family: var(--data-font);
       font-size: 11px;
       color: var(--text-dim);
@@ -322,8 +328,8 @@
       place-items: center;
       font-size: 15px;
       cursor: pointer;
-      box-shadow: var(--glass-rim);
-      transition: transform .18s var(--ease-smooth), border-color .18s, background .18s;
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.16), var(--glass-rim);
+      transition: transform .18s var(--ease-smooth), border-color .18s, background .18s, box-shadow .18s;
       flex-shrink: 0;
     }
     .wb-circle-btn:hover {
@@ -412,7 +418,7 @@
       padding: 26px 26px 22px;
       background: linear-gradient(128deg, #7ef6d5 0%, #8ff5b0 46%, #d9f99d 100%);
       color: #0b0d12;
-      box-shadow: 0 22px 54px rgba(110, 231, 183, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.14), 0 22px 52px -10px rgba(110, 231, 183, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2145,6 +2151,355 @@
         transition: none !important;
       }
     }
+    /* Inner Tile Depth + Mechanical Split-Flap Lottery Styles */
+    .pdf-quick-tile, .rss-mini-row, .sub-row, .todo-row, .rss-card, .link-card, .pdf-preset-card {
+      box-shadow: var(--tile-shadow);
+    }
+    .pdf-quick-tile:hover, .rss-mini-row:hover, .sub-row:hover, .todo-row:hover, .rss-card:hover, .link-card:hover, .pdf-preset-card:hover {
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    .lottery-stage-card {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(251, 113, 133, 0.12), transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(56, 189, 248, 0.14), transparent 48%),
+        var(--glass);
+    }
+    .lottery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .lottery-board {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px 26px;
+      padding: 28px 18px 24px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 60%), rgba(10, 11, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.52), 0 12px 30px -10px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] .lottery-board {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(11, 14, 20, 0.94));
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+    .flip-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .flip-zone-label {
+      font-family: var(--data-font);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(245, 247, 255, 0.78);
+    }
+    .flip-zone-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .flip-zone.zone-red .flip-zone-dot { background: #fb7185; box-shadow: 0 0 10px rgba(251, 113, 133, 0.85); }
+    .flip-zone.zone-blue .flip-zone-dot { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.85); }
+    .flip-zone-cards {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .lottery-divider {
+      width: 1px;
+      height: 92px;
+      align-self: flex-end;
+      margin-bottom: 8px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    }
+
+    /* Authentic Fliqlo-style 3D Split-Flap Tile */
+    .flip-card {
+      --fc-w: 82px;
+      --fc-h: 108px;
+      --fc-font: 48px;
+      --fc-bg-top: #26262a;
+      --fc-bg-bot: #1f1f23;
+      --fc-fg: #e5e7eb;
+      --fc-accent: #fb7185;
+      position: relative;
+      width: var(--fc-w);
+      height: var(--fc-h);
+      border-radius: 16px;
+      perspective: 520px;
+      cursor: pointer;
+      user-select: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      font-family: var(--data-font);
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.65), 0 3px 6px rgba(0, 0, 0, 0.45);
+      transition: transform .18s var(--ease-smooth), box-shadow .2s var(--ease-smooth);
+    }
+    .flip-card.is-blue {
+      --fc-accent: #38bdf8;
+      --fc-fg: #dbeafe;
+    }
+    .flip-card.is-red {
+      --fc-accent: #fb7185;
+      --fc-fg: #ffe4e6;
+    }
+    .flip-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -6px rgba(0, 0, 0, 0.72), 0 0 0 1px color-mix(in srgb, var(--fc-accent) 45%, transparent);
+    }
+    .flip-card::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 0;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: var(--fc-accent);
+      opacity: .9;
+      z-index: 6;
+      pointer-events: none;
+    }
+    /* Center horizontal split seam + side hinge notches */
+    .flip-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: #09090b;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .flip-hinge {
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 12px;
+      margin-top: -6px;
+      background: #0f1014;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .flip-hinge.left { left: -2px; }
+    .flip-hinge.right { right: -2px; }
+
+    .flip-half, .flip-flap {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-half.top, .flip-flap.flap-top {
+      top: 0;
+      border-radius: 16px 16px 0 0;
+      background: linear-gradient(180deg, #323238 0%, var(--fc-bg-top) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .flip-half.bottom, .flip-flap.flap-bottom {
+      bottom: 0;
+      border-radius: 0 0 16px 16px;
+      background: linear-gradient(180deg, var(--fc-bg-bot) 0%, #17171b 100%);
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+    }
+    .flip-half span, .flip-flap span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 200%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fc-font);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: var(--fc-h);
+      color: var(--fc-fg);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .flip-half.top span, .flip-flap.flap-top span { top: 0; }
+    .flip-half.bottom span, .flip-flap.flap-bottom span { top: -100%; }
+
+    .flip-flap.flap-top {
+      transform-origin: center bottom;
+      z-index: 3;
+      transform: rotateX(0deg);
+    }
+    .flip-flap.flap-bottom {
+      transform-origin: center top;
+      z-index: 2;
+      transform: rotateX(90deg);
+    }
+    .flip-card.flipping .flip-flap.flap-top {
+      animation: flapTopDown 140ms ease-in forwards;
+    }
+    .flip-card.flipping .flip-flap.flap-bottom {
+      animation: flapBottomUp 150ms cubic-bezier(.22, .85, .32, 1) 120ms forwards;
+    }
+    @keyframes flapTopDown {
+      0% { transform: rotateX(0deg); filter: brightness(1); }
+      100% { transform: rotateX(-90deg); filter: brightness(.55); }
+    }
+    @keyframes flapBottomUp {
+      0% { transform: rotateX(90deg); filter: brightness(.65); }
+      100% { transform: rotateX(0deg); filter: brightness(1); }
+    }
+    @keyframes flipBounce {
+      0% { transform: scale(1); }
+      42% { transform: translateY(-5px) scale(1.05); box-shadow: 0 18px 34px -6px rgba(0, 0, 0, 0.72), 0 0 0 2px var(--fc-accent), 0 0 22px color-mix(in srgb, var(--fc-accent) 45%, transparent); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .flip-card.settled {
+      animation: flipBounce .36s var(--ease-smooth);
+    }
+
+    .lottery-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .lottery-status {
+      text-align: center;
+      font-family: var(--data-font);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .lottery-ball-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .lotto-pill {
+      display: inline-grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-family: var(--data-font);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: #232327;
+      border-top: 2px solid #fb7185;
+      color: #ffe4e6;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+    .lotto-pill.blue {
+      border-top-color: #38bdf8;
+      color: #dbeafe;
+    }
+    .lottery-hist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--tile-shadow);
+    }
+    .lottery-hist-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--data-font);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    /* Homepage Mini Flip Preview */
+    .home-lotto-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 14px 10px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86), rgba(11, 14, 20, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+    }
+    .mini-flip-tile {
+      position: relative;
+      width: 34px;
+      height: 44px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #2d2d33 0%, #242429 49%, #19191d 51%, #1f1f24 100%);
+      border-top: 2px solid #fb7185;
+      color: #ffe4e6;
+      font-family: var(--data-font);
+      font-size: 16px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+    }
+    .mini-flip-tile::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.85);
+    }
+    .mini-flip-tile.blue {
+      border-top-color: #38bdf8;
+      color: #dbeafe;
+    }
+    @media (max-width: 720px) {
+      .lottery-divider { display: none; }
+      .lottery-board { flex-direction: column; align-items: center; padding: 20px 12px; gap: 18px; }
+      .flip-card {
+        --fc-w: 54px;
+        --fc-h: 72px;
+        --fc-font: 28px;
+        border-radius: 12px;
+      }
+      .flip-half.top, .flip-flap.flap-top { border-radius: 12px 12px 0 0; }
+      .flip-half.bottom, .flip-flap.flap-bottom { border-radius: 0 0 12px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flip-card.flipping .flip-flap.flap-top,
+      .flip-card.flipping .flip-flap.flap-bottom,
+      .flip-card.settled {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2331,6 +2686,19 @@
               <label for="quickNoteInput" class="sr-only">快速便签</label>
               <textarea id="quickNoteInput" class="quick-note-area" placeholder="记下想法或灵感，自动同步到「随手便签」模块..."></textarea>
               <div style="margin-top:8px;font-size:11px;color:var(--text-dim);font-family:var(--data-font);" id="quickNoteStatus">本地自动保存</div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-head">
+                <div class="card-title">幸运选号</div>
+                <div class="card-head-actions">
+                  <button type="button" class="card-pill-btn active" id="homeLottoSsqBtn" data-home-lotto="ssq">双色球</button>
+                  <button type="button" class="card-pill-btn" id="homeLottoDltBtn" data-home-lotto="dlt">大乐透</button>
+                  <button type="button" class="card-pill-btn" data-go="lottery">展开 &rsaquo;</button>
+                </div>
+              </div>
+              <div class="home-lotto-row" id="homeLotteryRow"></div>
+              <button type="button" class="hero-btn-dark" id="homeLotteryRollBtn" style="width:100%;height:38px;">翻页摇一注</button>
             </article>
           </div>
         </div>
@@ -2711,6 +3079,64 @@
         </div>
       </section>
 
+      <!-- Lottery Split-Flap Picker Module -->
+      <section class="wb-view" id="view-lottery" hidden aria-label="幸运翻页选号">
+        <div class="module-head">
+          <div>
+            <h1 class="module-title">幸运翻页选号</h1>
+            <div class="module-sub">双色球 / 大乐透真随机翻页机选（基于 Web Crypto API，仅供娱乐参考）</div>
+          </div>
+          <div class="wb-status-chip" id="lotteryRuleChip">双色球 · 红球 01–33 选 6 + 蓝球 01–16 选 1</div>
+        </div>
+
+        <div class="glass-card lottery-stage-card">
+          <div class="lottery-toolbar">
+            <div class="pill-group" id="lotteryModeTabs" role="tablist" aria-label="彩种切换">
+              <button type="button" class="card-pill-btn active" data-lotto-mode="ssq" role="tab" aria-selected="true">双色球 (6+1)</button>
+              <button type="button" class="card-pill-btn" data-lotto-mode="dlt" role="tab" aria-selected="false">大乐透 (5+2)</button>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="card-pill-btn" id="lotterySoundBtn" aria-pressed="false">音效：关</button>
+              <button type="button" class="card-pill-btn" id="lotteryCopyBtn">复制号码</button>
+            </div>
+          </div>
+
+          <div class="lottery-board" id="lotteryBoard">
+            <div class="flip-zone zone-red">
+              <span class="flip-zone-label"><span class="flip-zone-dot" aria-hidden="true"></span><span id="lotteryRedLabel">红球前区 (6)</span></span>
+              <div class="flip-zone-cards" id="lotteryRedCards"></div>
+            </div>
+            <div class="lottery-divider" aria-hidden="true"></div>
+            <div class="flip-zone zone-blue">
+              <span class="flip-zone-label"><span class="flip-zone-dot" aria-hidden="true"></span><span id="lotteryBlueLabel">蓝球后区 (1)</span></span>
+              <div class="flip-zone-cards" id="lotteryBlueCards"></div>
+            </div>
+          </div>
+
+          <div class="lottery-actions">
+            <button type="button" class="hero-btn-dark" id="lotteryRollBtn" style="min-width:168px;">开始翻页选号</button>
+            <button type="button" class="card-pill-btn" id="lotteryBatch5Btn" style="height:42px;padding:0 18px;font-size:13px;">机选 5 注</button>
+          </div>
+          <div class="lottery-status" id="lotteryStatus">点击「开始翻页选号」或按空格键启动，点击单张翻页牌可单独重摇</div>
+        </div>
+
+        <div class="glass-card" id="lotteryBatchCard" hidden style="margin-top:18px;">
+          <div class="card-head">
+            <div class="card-title">本次 5 注机选</div>
+            <button type="button" class="card-pill-btn" id="lotteryCopyBatchBtn">复制全部 5 注</button>
+          </div>
+          <div class="todo-list" id="lotteryBatchList"></div>
+        </div>
+
+        <div class="glass-card" style="margin-top:18px;">
+          <div class="card-head">
+            <div class="card-title">选号历史 <span class="card-count" id="lotteryHistCount">0</span></div>
+            <button type="button" class="card-pill-btn" id="lotteryClearHistBtn">清空记录</button>
+          </div>
+          <div class="todo-list" id="lotteryHistoryList"></div>
+        </div>
+      </section>
+
       <!-- Notes View -->
       <section class="wb-view" id="view-notes" hidden aria-label="随手便签模块">
         <div class="notes-layout">
@@ -2821,6 +3247,7 @@ var WORKBENCH_APPS = [
   { id: "todo", name: "待办清单", group: "工具", type: "builtin" },
   { id: "rss", name: "RSS 资讯", group: "工具", type: "builtin" },
   { id: "pdf", name: "PDF 工具", group: "工具", type: "builtin" },
+  { id: "lottery", name: "幸运选号", group: "工具", type: "builtin" },
   { id: "notes", name: "随手便签", group: "工具", type: "builtin" },
   { id: "links", name: "常用导航", group: "工具", type: "builtin" },
   { id: "portfolio", name: "投资监控", group: "私有", type: "iframe", src: "portfolio.html?embed=1", live: true, ownerOnly: true }
@@ -3117,7 +3544,7 @@ function mountPortfolioIfNeeded() {
   var frame = document.createElement("iframe");
   frame.id = "portfolioFrame";
   frame.className = "wb-frame";
-  frame.src = "./portfolio.html?embed=1&v=5";
+  frame.src = "./portfolio.html?embed=1&v=6";
   frame.title = "Portfolio Monitor";
   frame.addEventListener("load", function() {
     broadcastThemeToIframes(getStoredScheme());
@@ -5200,6 +5627,8 @@ function initCommandPalette() {
     items.push({ label: "PDF 转图片", sub: "PDF 工具", run: function() { switchPdfSubTab("pdf2img"); navigateTo("pdf"); } });
     items.push({ label: "图片转 PDF", sub: "PDF 工具", run: function() { switchPdfSubTab("img2pdf"); navigateTo("pdf"); } });
     items.push({ label: "PDF 合并", sub: "PDF 工具", run: function() { switchPdfSubTab("merge"); navigateTo("pdf"); } });
+    items.push({ label: "双色球翻页机选", sub: "幸运选号", run: function() { if (typeof setLotteryMode === "function") setLotteryMode("ssq"); navigateTo("lottery"); } });
+    items.push({ label: "大乐透翻页机选", sub: "幸运选号", run: function() { if (typeof setLotteryMode === "function") setLotteryMode("dlt"); navigateTo("lottery"); } });
     items.push({ label: "切换明暗主题", sub: "操作", run: toggleTheme });
     if (ownerUnlocked) {
       items.push({ label: "退出管理员登录", sub: "账号", run: lockVault });
@@ -5285,6 +5714,444 @@ initVault();
 initTodoModule();
 initRssModule();
 initPdfModule();
+// --- Mechanical Split-Flap Lottery Module (双色球 / 大乐透) ---------------
+var LOTTERY_KEY = "workbench-lottery-history-v1";
+var LOTTERY_RULES = {
+  ssq: { name: "双色球", redMax: 33, redCount: 6, blueMax: 16, blueCount: 1, chip: "双色球 · 红球 01–33 选 6 + 蓝球 01–16 选 1" },
+  dlt: { name: "大乐透", redMax: 35, redCount: 5, blueMax: 12, blueCount: 2, chip: "大乐透 · 前区 01–35 选 5 + 后区 01–12 选 2" }
+};
+var lotteryMode = "ssq";
+var lotteryCurrent = { red: [3, 9, 14, 21, 27, 32], blue: [8] };
+var lotteryHistory = [];
+var lotteryBatchSets = [];
+var lotterySoundOn = false;
+var lotteryRolling = false;
+var lotteryTimers = [];
+var lotteryAudioCtx = null;
+
+function pad2(n) { return String(n).padStart(2, "0"); }
+
+function cryptoRandInt(min, max) {
+  var range = max - min + 1;
+  if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+    var limit = Math.floor(0x100000000 / range) * range;
+    var buf = new Uint32Array(1);
+    do { window.crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return min + (buf[0] % range);
+  }
+  return min + Math.floor(Math.random() * range);
+}
+
+function drawUniqueSorted(min, max, count) {
+  var picked = [];
+  while (picked.length < count) {
+    var n = cryptoRandInt(min, max);
+    if (picked.indexOf(n) === -1) picked.push(n);
+  }
+  return picked.toSorted(function(a, b) { return a - b; });
+}
+
+function drawLotterySet(mode) {
+  var rule = LOTTERY_RULES[mode] || LOTTERY_RULES.ssq;
+  return {
+    mode: mode,
+    red: drawUniqueSorted(1, rule.redMax, rule.redCount),
+    blue: drawUniqueSorted(1, rule.blueMax, rule.blueCount),
+    ts: Date.now()
+  };
+}
+
+function formatLotteryText(entry) {
+  var rule = LOTTERY_RULES[entry.mode] || LOTTERY_RULES.ssq;
+  return rule.name + " " + entry.red.map(pad2).join(" ") + " + " + entry.blue.map(pad2).join(" ");
+}
+
+function playFlipTick(accent) {
+  if (!lotterySoundOn) return;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!lotteryAudioCtx) lotteryAudioCtx = new AC();
+    if (lotteryAudioCtx.state === "suspended") lotteryAudioCtx.resume();
+    var osc = lotteryAudioCtx.createOscillator();
+    var gain = lotteryAudioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(accent ? 520 : 210, lotteryAudioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(accent ? 190 : 85, lotteryAudioCtx.currentTime + 0.045);
+    gain.gain.setValueAtTime(accent ? 0.09 : 0.032, lotteryAudioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, lotteryAudioCtx.currentTime + 0.05);
+    osc.connect(gain);
+    gain.connect(lotteryAudioCtx.destination);
+    osc.start();
+    osc.stop(lotteryAudioCtx.currentTime + 0.055);
+  } catch (e) {}
+}
+
+function loadLotteryHistory() {
+  try {
+    var raw = JSON.parse(localStorage.getItem(LOTTERY_KEY) || "null");
+    if (Array.isArray(raw)) lotteryHistory = raw.slice(0, 20);
+  } catch (e) {}
+}
+
+function saveLotteryHistory() {
+  try { localStorage.setItem(LOTTERY_KEY, JSON.stringify(lotteryHistory.slice(0, 20))); } catch (e) {}
+}
+
+function clearLotteryTimers() {
+  lotteryTimers.forEach(function(id) { clearInterval(id); clearTimeout(id); });
+  lotteryTimers = [];
+  lotteryRolling = false;
+  var rollBtn = document.getElementById("lotteryRollBtn");
+  if (rollBtn) { rollBtn.disabled = false; rollBtn.textContent = "开始翻页选号"; }
+  var hBtn = document.getElementById("homeLotteryRollBtn");
+  if (hBtn) { hBtn.disabled = false; hBtn.textContent = "翻页摇一注"; }
+}
+
+function buildFlipCardEl(valStr, zone, idx) {
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "flip-card " + (zone === "blue" ? "is-blue" : "is-red");
+  btn.setAttribute("data-zone", zone);
+  btn.setAttribute("data-idx", String(idx));
+  btn.setAttribute("aria-label", (zone === "blue" ? "后区第" : "前区第") + (idx + 1) + "球 " + valStr + "，点击单独重摇");
+  btn.dataset.val = valStr;
+  btn.innerHTML =
+    '<span class="flip-hinge left" aria-hidden="true"></span>' +
+    '<span class="flip-hinge right" aria-hidden="true"></span>' +
+    '<span class="flip-half top"><span>' + valStr + '</span></span>' +
+    '<span class="flip-half bottom"><span>' + valStr + '</span></span>' +
+    '<span class="flip-flap flap-top"><span>' + valStr + '</span></span>' +
+    '<span class="flip-flap flap-bottom"><span>' + valStr + '</span></span>';
+  return btn;
+}
+
+function triggerCardFlip(card, nextValStr, settle) {
+  if (!card) return;
+  var oldVal = card.dataset.val || nextValStr;
+  var topStatic = card.querySelector(".flip-half.top span");
+  var botStatic = card.querySelector(".flip-half.bottom span");
+  var topFlap = card.querySelector(".flip-flap.flap-top span");
+  var botFlap = card.querySelector(".flip-flap.flap-bottom span");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  card.dataset.val = nextValStr;
+  if (reduceMotion) {
+    if (topStatic) topStatic.textContent = nextValStr;
+    if (botStatic) botStatic.textContent = nextValStr;
+    if (topFlap) topFlap.textContent = nextValStr;
+    if (botFlap) botFlap.textContent = nextValStr;
+    return;
+  }
+  card.classList.remove("flipping", "settled");
+  if (topFlap) topFlap.textContent = oldVal;
+  if (botStatic) botStatic.textContent = oldVal;
+  if (topStatic) topStatic.textContent = nextValStr;
+  if (botFlap) botFlap.textContent = nextValStr;
+  void card.offsetWidth;
+  card.classList.add("flipping");
+  var tid = setTimeout(function() {
+    if (botStatic) botStatic.textContent = nextValStr;
+    if (topFlap) topFlap.textContent = nextValStr;
+    card.classList.remove("flipping");
+    if (settle) {
+      card.classList.remove("settled");
+      void card.offsetWidth;
+      card.classList.add("settled");
+    }
+  }, 260);
+  lotteryTimers.push(tid);
+}
+
+function renderLotteryBoard() {
+  var rule = LOTTERY_RULES[lotteryMode];
+  var chip = document.getElementById("lotteryRuleChip");
+  var rLbl = document.getElementById("lotteryRedLabel");
+  var bLbl = document.getElementById("lotteryBlueLabel");
+  var rHost = document.getElementById("lotteryRedCards");
+  var bHost = document.getElementById("lotteryBlueCards");
+  if (chip) chip.textContent = rule.chip;
+  if (rLbl) rLbl.textContent = (lotteryMode === "dlt" ? "前区 (" : "红球前区 (") + rule.redCount + ")";
+  if (bLbl) bLbl.textContent = (lotteryMode === "dlt" ? "后区 (" : "蓝球后区 (") + rule.blueCount + ")";
+  if (rHost) {
+    rHost.replaceChildren();
+    lotteryCurrent.red.forEach(function(n, i) { rHost.appendChild(buildFlipCardEl(pad2(n), "red", i)); });
+  }
+  if (bHost) {
+    bHost.replaceChildren();
+    lotteryCurrent.blue.forEach(function(n, i) { bHost.appendChild(buildFlipCardEl(pad2(n), "blue", i)); });
+  }
+  document.querySelectorAll("#lotteryModeTabs [data-lotto-mode]").forEach(function(b) {
+    var act = b.getAttribute("data-lotto-mode") === lotteryMode;
+    b.classList.toggle("active", act);
+    b.setAttribute("aria-selected", act ? "true" : "false");
+  });
+  var hs = document.getElementById("homeLottoSsqBtn");
+  var hd = document.getElementById("homeLottoDltBtn");
+  if (hs) hs.classList.toggle("active", lotteryMode === "ssq");
+  if (hd) hd.classList.toggle("active", lotteryMode === "dlt");
+  renderHomeLotteryRow();
+}
+
+function renderHomeLotteryRow() {
+  var row = document.getElementById("homeLotteryRow");
+  if (!row) return;
+  row.replaceChildren();
+  lotteryCurrent.red.forEach(function(n) {
+    var el = document.createElement("span");
+    el.className = "mini-flip-tile";
+    el.textContent = pad2(n);
+    row.appendChild(el);
+  });
+  lotteryCurrent.blue.forEach(function(n) {
+    var el = document.createElement("span");
+    el.className = "mini-flip-tile blue";
+    el.textContent = pad2(n);
+    row.appendChild(el);
+  });
+}
+
+function renderLotteryHistory() {
+  var list = document.getElementById("lotteryHistoryList");
+  var cnt = document.getElementById("lotteryHistCount");
+  if (cnt) cnt.textContent = String(lotteryHistory.length);
+  if (!list) return;
+  if (!lotteryHistory.length) {
+    list.innerHTML = '<div class="empty-state">暂无选号记录，点击上方「开始翻页选号」生成第一注。</div>';
+    return;
+  }
+  list.innerHTML = lotteryHistory.map(function(entry, idx) {
+    var rule = LOTTERY_RULES[entry.mode] || LOTTERY_RULES.ssq;
+    var pills = entry.red.map(function(n) { return '<span class="lotto-pill">' + pad2(n) + '</span>'; }).join("") +
+      entry.blue.map(function(n) { return '<span class="lotto-pill blue">' + pad2(n) + '</span>'; }).join("");
+    var tStr = new Date(entry.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return '<div class="lottery-hist-row">' +
+      '<div class="lottery-ball-row"><span class="tag-pill">' + escapeHtml(rule.name) + '</span>' + pills + '</div>' +
+      '<div class="lottery-hist-meta"><span>' + escapeHtml(tStr) + '</span>' +
+      '<button type="button" class="card-pill-btn" data-copy-hist="' + idx + '">复制</button></div>' +
+    '</div>';
+  }).join("");
+}
+
+function renderLotteryBatch() {
+  var card = document.getElementById("lotteryBatchCard");
+  var list = document.getElementById("lotteryBatchList");
+  if (!card || !list) return;
+  if (!lotteryBatchSets.length) { card.hidden = true; return; }
+  card.hidden = false;
+  list.innerHTML = lotteryBatchSets.map(function(entry, idx) {
+    var pills = entry.red.map(function(n) { return '<span class="lotto-pill">' + pad2(n) + '</span>'; }).join("") +
+      entry.blue.map(function(n) { return '<span class="lotto-pill blue">' + pad2(n) + '</span>'; }).join("");
+    return '<div class="lottery-hist-row">' +
+      '<div class="lottery-ball-row"><span class="tag-pill">第 ' + (idx + 1) + ' 注</span>' + pills + '</div>' +
+      '<button type="button" class="card-pill-btn" data-copy-batch="' + idx + '">复制</button>' +
+    '</div>';
+  }).join("");
+}
+
+function copyTextWithNotice(text, msgEl, okMsg) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(text).then(function() {
+      if (msgEl) msgEl.textContent = okMsg;
+    }).catch(function() {
+      if (msgEl) msgEl.textContent = "复制失败，请手动选中复制";
+    });
+  } else if (msgEl) {
+    msgEl.textContent = text;
+  }
+}
+
+function setLotteryMode(mode) {
+  if (!LOTTERY_RULES[mode]) return;
+  clearLotteryTimers();
+  lotteryMode = mode;
+  var next = drawLotterySet(mode);
+  lotteryCurrent = { red: next.red, blue: next.blue };
+  lotteryBatchSets = [];
+  renderLotteryBoard();
+  renderLotteryBatch();
+  var st = document.getElementById("lotteryStatus");
+  if (st) st.textContent = "已切换为「" + LOTTERY_RULES[mode].name + "」，点击「开始翻页选号」启动";
+}
+
+function rollLotteryAll() {
+  if (lotteryRolling) return;
+  lotteryRolling = true;
+  var rule = LOTTERY_RULES[lotteryMode];
+  var target = drawLotterySet(lotteryMode);
+  var rollBtn = document.getElementById("lotteryRollBtn");
+  var hBtn = document.getElementById("homeLotteryRollBtn");
+  var st = document.getElementById("lotteryStatus");
+  if (rollBtn) { rollBtn.disabled = true; rollBtn.textContent = "翻页选号中..."; }
+  if (hBtn) { hBtn.disabled = true; hBtn.textContent = "正在翻页..."; }
+  if (st) st.textContent = "正在为你随机翻牌...";
+
+  var cards = Array.from(document.querySelectorAll("#lotteryBoard .flip-card"));
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finalVals = target.red.concat(target.blue);
+
+  if (reduceMotion || activeAppId !== "lottery") {
+    lotteryCurrent = { red: target.red, blue: target.blue };
+    renderLotteryBoard();
+    lotteryHistory.unshift(target);
+    if (lotteryHistory.length > 20) lotteryHistory = lotteryHistory.slice(0, 20);
+    saveLotteryHistory();
+    renderLotteryHistory();
+    clearLotteryTimers();
+    if (st) st.textContent = "已生成：" + formatLotteryText(target);
+    return;
+  }
+
+  cards.forEach(function(card, idx) {
+    var zone = card.getAttribute("data-zone");
+    var maxNum = zone === "blue" ? rule.blueMax : rule.redMax;
+    var stopAt = 580 + idx * 210;
+    var iv = setInterval(function() {
+      triggerCardFlip(card, pad2(cryptoRandInt(1, maxNum)), false);
+      if (idx === 0) playFlipTick(false);
+    }, 82);
+    lotteryTimers.push(iv);
+
+    var to = setTimeout(function() {
+      clearInterval(iv);
+      triggerCardFlip(card, pad2(finalVals[idx]), true);
+      playFlipTick(true);
+      if (idx === cards.length - 1) {
+        var fin = setTimeout(function() {
+          lotteryCurrent = { red: target.red, blue: target.blue };
+          renderHomeLotteryRow();
+          lotteryHistory.unshift(target);
+          if (lotteryHistory.length > 20) lotteryHistory = lotteryHistory.slice(0, 20);
+          saveLotteryHistory();
+          renderLotteryHistory();
+          clearLotteryTimers();
+          if (st) st.textContent = "已锁定：" + formatLotteryText(target) + "（点击单张牌可单独重摇）";
+        }, 320);
+        lotteryTimers.push(fin);
+      }
+    }, stopAt);
+    lotteryTimers.push(to);
+  });
+}
+
+function rerollSingleBall(zone, idx) {
+  if (lotteryRolling) return;
+  var rule = LOTTERY_RULES[lotteryMode];
+  var arr = zone === "blue" ? lotteryCurrent.blue : lotteryCurrent.red;
+  var maxNum = zone === "blue" ? rule.blueMax : rule.redMax;
+  var nextNum = arr[idx];
+  for (var tries = 0; tries < 40; tries++) {
+    var cand = cryptoRandInt(1, maxNum);
+    if (arr.indexOf(cand) === -1) { nextNum = cand; break; }
+  }
+  arr[idx] = nextNum;
+  var card = document.querySelector('#lotteryBoard .flip-card[data-zone="' + zone + '"][data-idx="' + idx + '"]');
+  triggerCardFlip(card, pad2(nextNum), true);
+  playFlipTick(true);
+  renderHomeLotteryRow();
+  var st = document.getElementById("lotteryStatus");
+  if (st) st.textContent = "已重摇单球：" + formatLotteryText({ mode: lotteryMode, red: lotteryCurrent.red, blue: lotteryCurrent.blue });
+}
+
+function initLotteryModule() {
+  loadLotteryHistory();
+  var initSet = drawLotterySet(lotteryMode);
+  lotteryCurrent = { red: initSet.red, blue: initSet.blue };
+  renderLotteryBoard();
+  renderLotteryHistory();
+
+  var tabs = document.getElementById("lotteryModeTabs");
+  if (tabs) {
+    tabs.addEventListener("click", function(e) {
+      var b = e.target.closest("[data-lotto-mode]");
+      if (b) setLotteryMode(b.getAttribute("data-lotto-mode"));
+    });
+  }
+  document.addEventListener("click", function(e) {
+    var hb = e.target.closest("[data-home-lotto]");
+    if (hb) setLotteryMode(hb.getAttribute("data-home-lotto"));
+  });
+  var rollBtn = document.getElementById("lotteryRollBtn");
+  if (rollBtn) rollBtn.addEventListener("click", rollLotteryAll);
+  var hRoll = document.getElementById("homeLotteryRollBtn");
+  if (hRoll) hRoll.addEventListener("click", function() {
+    navigateTo("lottery");
+    setTimeout(rollLotteryAll, 120);
+  });
+  var board = document.getElementById("lotteryBoard");
+  if (board) {
+    board.addEventListener("click", function(e) {
+      var card = e.target.closest(".flip-card");
+      if (!card) return;
+      rerollSingleBall(card.getAttribute("data-zone"), Number(card.getAttribute("data-idx")));
+    });
+  }
+  var b5 = document.getElementById("lotteryBatch5Btn");
+  if (b5) {
+    b5.addEventListener("click", function() {
+      if (lotteryRolling) return;
+      lotteryBatchSets = [];
+      for (var i = 0; i < 5; i++) lotteryBatchSets.push(drawLotterySet(lotteryMode));
+      lotteryHistory = lotteryBatchSets.toReversed().concat(lotteryHistory).slice(0, 20);
+      saveLotteryHistory();
+      renderLotteryBatch();
+      renderLotteryHistory();
+      var st = document.getElementById("lotteryStatus");
+      if (st) st.textContent = "已为你机选 5 注「" + LOTTERY_RULES[lotteryMode].name + "」";
+    });
+  }
+  var sBtn = document.getElementById("lotterySoundBtn");
+  if (sBtn) {
+    sBtn.addEventListener("click", function() {
+      lotterySoundOn = !lotterySoundOn;
+      sBtn.textContent = lotterySoundOn ? "音效：开" : "音效：关";
+      sBtn.classList.toggle("active", lotterySoundOn);
+      sBtn.setAttribute("aria-pressed", lotterySoundOn ? "true" : "false");
+      if (lotterySoundOn) playFlipTick(true);
+    });
+  }
+  var cBtn = document.getElementById("lotteryCopyBtn");
+  if (cBtn) {
+    cBtn.addEventListener("click", function() {
+      copyTextWithNotice(formatLotteryText({ mode: lotteryMode, red: lotteryCurrent.red, blue: lotteryCurrent.blue }), document.getElementById("lotteryStatus"), "已复制当前号码到剪贴板");
+    });
+  }
+  var cbBtn = document.getElementById("lotteryCopyBatchBtn");
+  if (cbBtn) {
+    cbBtn.addEventListener("click", function() {
+      var all = lotteryBatchSets.map(formatLotteryText).join("\n");
+      copyTextWithNotice(all, document.getElementById("lotteryStatus"), "已复制全部 5 注号码");
+    });
+  }
+  var clBtn = document.getElementById("lotteryClearHistBtn");
+  if (clBtn) {
+    clBtn.addEventListener("click", function() {
+      lotteryHistory = [];
+      saveLotteryHistory();
+      renderLotteryHistory();
+    });
+  }
+  document.addEventListener("click", function(e) {
+    var ch = e.target.closest("[data-copy-hist]");
+    if (ch) {
+      var ent = lotteryHistory[Number(ch.getAttribute("data-copy-hist"))];
+      if (ent) copyTextWithNotice(formatLotteryText(ent), document.getElementById("lotteryStatus"), "已复制历史号码");
+    }
+    var cb = e.target.closest("[data-copy-batch]");
+    if (cb) {
+      var ent2 = lotteryBatchSets[Number(cb.getAttribute("data-copy-batch"))];
+      if (ent2) copyTextWithNotice(formatLotteryText(ent2), document.getElementById("lotteryStatus"), "已复制该注号码");
+    }
+  });
+  document.addEventListener("keydown", function(e) {
+    if (activeAppId !== "lottery" || e.code !== "Space") return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") return;
+    e.preventDefault();
+    rollLotteryAll();
+  });
+}
+
+initLotteryModule();
 initNotesModule();
 initLinksModule();
 // --- Frosted-Glass Select Fallback (non-base-select browsers) -------------
