@@ -1933,6 +1933,218 @@
       .pdf-quick-grid { grid-template-columns: 1fr; }
       .todo-form { grid-template-columns: 1fr; }
     }
+
+    /* Ethereal Glass Motion Pack */
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1.5%, 0) scale(1.06); }
+      50% { transform: translate3d(1.5%, 2%, 0) scale(1.11); }
+      100% { transform: translate3d(2.5%, -1%, 0) scale(1.07); }
+    }
+    @keyframes viewGlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes orbBreath {
+      from { opacity: .68; transform: scale(1) translate3d(0, 0, 0); }
+      to { opacity: 1; transform: scale(1.14) translate3d(-10px, 8px, 0); }
+    }
+    @keyframes brandAura {
+      from { box-shadow: 0 0 12px rgba(167, 255, 235, 0.25); }
+      to { box-shadow: 0 0 22px rgba(196, 181, 253, 0.55); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px rgba(74, 222, 128, 0.72); }
+      50% { opacity: .6; transform: scale(.86); box-shadow: 0 0 16px rgba(74, 222, 128, 0.95); }
+    }
+    @keyframes checkPop {
+      0% { transform: scale(.82); }
+      60% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    @keyframes progressSheen {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes donutDraw {
+      from { opacity: 0; transform: rotate(-118deg) scale(.92); }
+      to { opacity: 1; transform: rotate(-90deg) scale(1); }
+    }
+    @keyframes itemFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    body::before {
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .wb-brand-icon {
+      animation: brandAura 4s ease-in-out infinite alternate;
+      transition: transform .28s var(--ease-smooth);
+    }
+    .wb-brand:hover .wb-brand-icon {
+      transform: scale(1.07) rotate(-5deg);
+    }
+    .wb-ambient-dot {
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+    .wb-view:not([hidden]) {
+      animation: viewGlide .32s var(--ease-smooth) backwards;
+    }
+
+    /* Home Bento Staggered Rise (backwards so no stacking context traps dropdowns) */
+    #view-home .hero-aurora-card { animation: cardRise .45s var(--ease-smooth) .03s backwards; }
+    #view-home .kpi-stack .kpi-glass-card:nth-child(1) { animation: cardRise .45s var(--ease-smooth) .08s backwards; }
+    #view-home .kpi-stack .kpi-glass-card:nth-child(2) { animation: cardRise .45s var(--ease-smooth) .13s backwards; }
+    #view-home .analytics-duo > *:nth-child(1) { animation: cardRise .48s var(--ease-smooth) .18s backwards; }
+    #view-home .analytics-duo > *:nth-child(2) { animation: cardRise .48s var(--ease-smooth) .23s backwards; }
+    #view-home .ethereal-left > .glass-card { animation: cardRise .48s var(--ease-smooth) .28s backwards; }
+    #view-home .ethereal-right > .glass-card:nth-child(1) { animation: cardRise .48s var(--ease-smooth) .14s backwards; }
+    #view-home .ethereal-right > .glass-card:nth-child(2) { animation: cardRise .48s var(--ease-smooth) .22s backwards; }
+
+    .hero-aurora-card::after {
+      animation: orbBreath 7s ease-in-out infinite alternate;
+    }
+    .hero-aurora-card {
+      transition: transform .26s var(--ease-smooth), box-shadow .26s var(--ease-smooth);
+    }
+    .hero-aurora-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 64px rgba(110, 231, 183, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Pointer-tracked Glass Spotlight (no overflow:hidden so dropdowns never clip) */
+    @media (hover: hover) and (pointer: fine) {
+      .glass-card.is-lit,
+      .kpi-glass-card.is-lit {
+        background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(196, 181, 253, 0.14), transparent 55%);
+      }
+      .kpi-glass-card.tint-mint.is-lit {
+        background-image:
+          radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 231, 183, 0.22), transparent 58%),
+          radial-gradient(circle at 100% 0%, rgba(110, 231, 183, 0.16), transparent 60%);
+      }
+      .kpi-glass-card.tint-violet.is-lit {
+        background-image:
+          radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(196, 181, 253, 0.24), transparent 58%),
+          radial-gradient(circle at 100% 0%, rgba(196, 181, 253, 0.18), transparent 62%);
+      }
+      .glass-card.violet-card.is-lit {
+        background-image:
+          radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(196, 181, 253, 0.22), transparent 56%),
+          radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.22), transparent 55%);
+      }
+    }
+
+    /* Micro-interactions */
+    .pdf-tile-icon, .pdf-drop-icon, .sub-arrow {
+      transition: transform .22s var(--ease-smooth);
+    }
+    .pdf-quick-tile:hover .pdf-tile-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+    .pdf-dropzone:hover .pdf-drop-icon,
+    .pdf-dropzone.dragover .pdf-drop-icon {
+      transform: translateY(-4px) scale(1.06);
+    }
+    .sub-row:hover .sub-arrow,
+    .rss-card:hover .rss-card-foot span:last-child {
+      transform: translate(2px, -2px);
+    }
+    .rss-card-foot span:last-child {
+      display: inline-block;
+      transition: transform .2s var(--ease-smooth);
+    }
+    .todo-check:checked {
+      animation: checkPop .24s var(--ease-smooth);
+    }
+    .todo-progress-fill {
+      background: linear-gradient(90deg, #6ee7b7, #bef264, #c084fc, #6ee7b7);
+      background-size: 200% 100%;
+      animation: progressSheen 4s linear infinite;
+    }
+    #todoDonutWrap svg circle:not(:first-child) {
+      transform-origin: 74px 74px;
+      animation: donutDraw .7s var(--ease-smooth) backwards;
+    }
+    .todo-row, .rss-card {
+      animation: itemFade .26s var(--ease-smooth) backwards;
+    }
+    .rss-mini-row:nth-child(1) { animation: itemFade .28s var(--ease-smooth) .04s backwards; }
+    .rss-mini-row:nth-child(2) { animation: itemFade .28s var(--ease-smooth) .09s backwards; }
+    .rss-mini-row:nth-child(3) { animation: itemFade .28s var(--ease-smooth) .14s backwards; }
+    .rss-mini-row:nth-child(4) { animation: itemFade .28s var(--ease-smooth) .19s backwards; }
+    .pdf-quick-tile:active, .rss-mini-row:active, .wb-nav-tab:active {
+      transform: scale(.97);
+    }
+
+    /* Smooth Top-Layer Dialog Open/Close (@starting-style + allow-discrete) */
+    dialog.cmd-dialog {
+      opacity: 0;
+      transform: translateY(-10px) scale(.97);
+      transition:
+        opacity .22s var(--ease-smooth),
+        transform .24s var(--ease-smooth),
+        display .22s allow-discrete,
+        overlay .22s allow-discrete;
+    }
+    dialog.cmd-dialog[open] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @starting-style {
+      dialog.cmd-dialog[open] {
+        opacity: 0;
+        transform: translateY(-10px) scale(.97);
+      }
+    }
+    dialog.cmd-dialog::backdrop {
+      background: rgba(5, 6, 12, 0);
+      backdrop-filter: blur(0px);
+      transition:
+        background .22s var(--ease-smooth),
+        backdrop-filter .22s var(--ease-smooth),
+        display .22s allow-discrete,
+        overlay .22s allow-discrete;
+    }
+    dialog.cmd-dialog[open]::backdrop {
+      background: rgba(5, 6, 12, 0.54);
+      backdrop-filter: blur(6px);
+    }
+    @starting-style {
+      dialog.cmd-dialog[open]::backdrop {
+        background: rgba(5, 6, 12, 0);
+        backdrop-filter: blur(0px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      .wb-brand-icon,
+      .wb-ambient-dot,
+      .wb-view:not([hidden]),
+      #view-home .hero-aurora-card,
+      #view-home .kpi-stack .kpi-glass-card,
+      #view-home .analytics-duo > *,
+      #view-home .ethereal-left > .glass-card,
+      #view-home .ethereal-right > .glass-card,
+      .hero-aurora-card::after,
+      .todo-check:checked,
+      .todo-progress-fill,
+      #todoDonutWrap svg circle,
+      .todo-row,
+      .rss-card,
+      .rss-mini-row {
+        animation: none !important;
+      }
+      dialog.cmd-dialog, dialog.cmd-dialog::backdrop {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2905,7 +3117,7 @@ function mountPortfolioIfNeeded() {
   var frame = document.createElement("iframe");
   frame.id = "portfolioFrame";
   frame.className = "wb-frame";
-  frame.src = "./portfolio.html?embed=1&v=4";
+  frame.src = "./portfolio.html?embed=1&v=5";
   frame.title = "Portfolio Monitor";
   frame.addEventListener("load", function() {
     broadcastThemeToIframes(getStoredScheme());
@@ -5172,7 +5384,41 @@ function initGlassSelectFallbacks() {
 }
 
 initCommandPalette();
+// --- Pointer-Tracked Glass Spotlight -------------------------------------
+function initGlassMotion() {
+  if (!window.matchMedia) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var litCard = null;
+  var raf = 0;
+  var lastEvent = null;
+  function update() {
+    raf = 0;
+    if (!lastEvent) return;
+    var target = lastEvent.target && lastEvent.target.closest ? lastEvent.target.closest(".glass-card, .kpi-glass-card") : null;
+    if (litCard && litCard !== target) {
+      litCard.classList.remove("is-lit");
+      litCard = null;
+    }
+    if (target) {
+      var rect = target.getBoundingClientRect();
+      target.style.setProperty("--mx", (lastEvent.clientX - rect.left).toFixed(1) + "px");
+      target.style.setProperty("--my", (lastEvent.clientY - rect.top).toFixed(1) + "px");
+      target.classList.add("is-lit");
+      litCard = target;
+    }
+  }
+  document.addEventListener("pointermove", function(e) {
+    lastEvent = e;
+    if (!raf) raf = requestAnimationFrame(update);
+  }, { passive: true });
+  document.addEventListener("pointerleave", function() {
+    if (litCard) { litCard.classList.remove("is-lit"); litCard = null; }
+  });
+}
+
 initGlassSelectFallbacks();
+initGlassMotion();
 
 function routeFromHash() {
   var h = (window.location.hash || "").replace(/^#/, "");
