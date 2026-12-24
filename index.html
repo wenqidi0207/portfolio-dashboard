@@ -2239,11 +2239,12 @@
       --fc-bg-bot: #1f1f23;
       --fc-fg: #e5e7eb;
       --fc-accent: #fb7185;
+      --flip-half: 85ms;
       position: relative;
       width: var(--fc-w);
       height: var(--fc-h);
       border-radius: 16px;
-      perspective: 520px;
+      perspective: 340px;
       cursor: pointer;
       user-select: none;
       border: 0;
@@ -2253,6 +2254,20 @@
       box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.65), 0 3px 6px rgba(0, 0, 0, 0.45);
       transition: transform .18s var(--ease-smooth), box-shadow .2s var(--ease-smooth);
     }
+    .flip-card.mini {
+      --fc-w: 38px;
+      --fc-h: 50px;
+      --fc-font: 20px;
+      border-radius: 9px;
+      perspective: 240px;
+      box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+    .flip-card.mini .flip-half.top,
+    .flip-card.mini .flip-flap.flap-top { border-radius: 9px 9px 0 0; }
+    .flip-card.mini .flip-half.bottom,
+    .flip-card.mini .flip-flap.flap-bottom { border-radius: 0 0 9px 9px; }
+    .flip-card.mini::before { left: 7px; right: 7px; height: 2px; }
+    .flip-card.mini .flip-hinge { width: 3px; height: 7px; margin-top: -3.5px; }
     .flip-card.is-blue {
       --fc-accent: #38bdf8;
       --fc-fg: #dbeafe;
@@ -2274,8 +2289,8 @@
       height: 2.5px;
       border-radius: 0 0 4px 4px;
       background: var(--fc-accent);
-      opacity: .9;
-      z-index: 6;
+      opacity: .92;
+      z-index: 8;
       pointer-events: none;
     }
     /* Center horizontal split seam + side hinge notches */
@@ -2288,8 +2303,8 @@
       height: 2px;
       margin-top: -1px;
       background: #09090b;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
-      z-index: 5;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.10);
+      z-index: 7;
       pointer-events: none;
     }
     .flip-hinge {
@@ -2299,9 +2314,9 @@
       height: 12px;
       margin-top: -6px;
       background: #0f1014;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 2px;
-      z-index: 6;
+      z-index: 8;
       pointer-events: none;
     }
     .flip-hinge.left { left: -2px; }
@@ -2316,17 +2331,18 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
+    .flip-half.top, .flip-half.bottom { z-index: 1; }
     .flip-half.top, .flip-flap.flap-top {
       top: 0;
       border-radius: 16px 16px 0 0;
-      background: linear-gradient(180deg, #323238 0%, var(--fc-bg-top) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, #35353c 0%, var(--fc-bg-top) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
     .flip-half.bottom, .flip-flap.flap-bottom {
       bottom: 0;
       border-radius: 0 0 16px 16px;
-      background: linear-gradient(180deg, var(--fc-bg-bot) 0%, #17171b 100%);
-      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+      background: linear-gradient(180deg, var(--fc-bg-bot) 0%, #15151a 100%);
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.55);
     }
     .flip-half span, .flip-flap span {
       position: absolute;
@@ -2349,35 +2365,69 @@
 
     .flip-flap.flap-top {
       transform-origin: center bottom;
-      z-index: 3;
+      z-index: 5;
       transform: rotateX(0deg);
     }
     .flip-flap.flap-bottom {
       transform-origin: center top;
-      z-index: 2;
+      z-index: 4;
       transform: rotateX(90deg);
     }
-    .flip-card.flipping .flip-flap.flap-top {
-      animation: flapTopDown 140ms ease-in forwards;
+    /* Dynamic fold crease shadow overlays */
+    .flip-flap.flap-top::after,
+    .flip-flap.flap-bottom::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.82));
+      opacity: 0;
+      pointer-events: none;
     }
-    .flip-card.flipping .flip-flap.flap-bottom {
-      animation: flapBottomUp 150ms cubic-bezier(.22, .85, .32, 1) 120ms forwards;
+    .flip-flap.flap-bottom::after {
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.82));
+    }
+
+    .flip-card.flipping-fast { --flip-half: 85ms; }
+    .flip-card.flipping-slow { --flip-half: 200ms; }
+    .flip-card.flipping-fast .flip-flap.flap-top,
+    .flip-card.flipping-slow .flip-flap.flap-top {
+      animation: flapTopDown var(--flip-half) ease-in forwards;
+    }
+    .flip-card.flipping-fast .flip-flap.flap-top::after,
+    .flip-card.flipping-slow .flip-flap.flap-top::after {
+      animation: flapShadowIn var(--flip-half) ease-in forwards;
+    }
+    .flip-card.flipping-fast .flip-flap.flap-bottom,
+    .flip-card.flipping-slow .flip-flap.flap-bottom {
+      animation: flapBottomUp var(--flip-half) cubic-bezier(.2, .85, .3, 1.08) var(--flip-half) forwards;
+    }
+    .flip-card.flipping-fast .flip-flap.flap-bottom::after,
+    .flip-card.flipping-slow .flip-flap.flap-bottom::after {
+      animation: flapShadowOut var(--flip-half) ease-out var(--flip-half) forwards;
     }
     @keyframes flapTopDown {
-      0% { transform: rotateX(0deg); filter: brightness(1); }
-      100% { transform: rotateX(-90deg); filter: brightness(.55); }
+      0% { transform: rotateX(0deg); }
+      100% { transform: rotateX(-90deg); }
     }
     @keyframes flapBottomUp {
-      0% { transform: rotateX(90deg); filter: brightness(.65); }
-      100% { transform: rotateX(0deg); filter: brightness(1); }
+      0% { transform: rotateX(90deg); }
+      100% { transform: rotateX(0deg); }
+    }
+    @keyframes flapShadowIn {
+      0% { opacity: 0; }
+      100% { opacity: .72; }
+    }
+    @keyframes flapShadowOut {
+      0% { opacity: .72; }
+      100% { opacity: 0; }
     }
     @keyframes flipBounce {
       0% { transform: scale(1); }
-      42% { transform: translateY(-5px) scale(1.05); box-shadow: 0 18px 34px -6px rgba(0, 0, 0, 0.72), 0 0 0 2px var(--fc-accent), 0 0 22px color-mix(in srgb, var(--fc-accent) 45%, transparent); }
+      40% { transform: translateY(-6px) scale(1.06); box-shadow: 0 20px 36px -6px rgba(0, 0, 0, 0.76), 0 0 0 2px var(--fc-accent), 0 0 24px color-mix(in srgb, var(--fc-accent) 52%, transparent); }
       100% { transform: translateY(0) scale(1); }
     }
     .flip-card.settled {
-      animation: flipBounce .36s var(--ease-smooth);
+      animation: flipBounce .38s var(--ease-smooth);
     }
 
     .lottery-actions {
@@ -2493,13 +2543,7 @@
       .flip-half.top, .flip-flap.flap-top { border-radius: 12px 12px 0 0; }
       .flip-half.bottom, .flip-flap.flap-bottom { border-radius: 0 0 12px 12px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .flip-card.flipping .flip-flap.flap-top,
-      .flip-card.flipping .flip-flap.flap-bottom,
-      .flip-card.settled {
-        animation: none !important;
-      }
-    }
+    /* Note: explicit user-triggered flip-card animations intentionally remain active */
   </style>
 </head>
 <body>
@@ -5801,6 +5845,9 @@ function saveLotteryHistory() {
 function clearLotteryTimers() {
   lotteryTimers.forEach(function(id) { clearInterval(id); clearTimeout(id); });
   lotteryTimers = [];
+  document.querySelectorAll(".flip-card").forEach(function(c) {
+    if (c._flipTimer) { clearTimeout(c._flipTimer); c._flipTimer = null; }
+  });
   lotteryRolling = false;
   var rollBtn = document.getElementById("lotteryRollBtn");
   if (rollBtn) { rollBtn.disabled = false; rollBtn.textContent = "开始翻页选号"; }
@@ -5808,13 +5855,13 @@ function clearLotteryTimers() {
   if (hBtn) { hBtn.disabled = false; hBtn.textContent = "翻页摇一注"; }
 }
 
-function buildFlipCardEl(valStr, zone, idx) {
+function buildFlipCardEl(valStr, zone, idx, isMini) {
   var btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "flip-card " + (zone === "blue" ? "is-blue" : "is-red");
+  btn.className = "flip-card " + (zone === "blue" ? "is-blue" : "is-red") + (isMini ? " mini" : "");
   btn.setAttribute("data-zone", zone);
   btn.setAttribute("data-idx", String(idx));
-  btn.setAttribute("aria-label", (zone === "blue" ? "后区第" : "前区第") + (idx + 1) + "球 " + valStr + "，点击单独重摇");
+  btn.setAttribute("aria-label", (zone === "blue" ? "后区第" : "前区第") + (idx + 1) + "球 " + valStr + (isMini ? "" : "，点击单独重摇"));
   btn.dataset.val = valStr;
   btn.innerHTML =
     '<span class="flip-hinge left" aria-hidden="true"></span>' +
@@ -5826,40 +5873,44 @@ function buildFlipCardEl(valStr, zone, idx) {
   return btn;
 }
 
-function triggerCardFlip(card, nextValStr, settle) {
+function triggerCardFlip(card, nextValStr, opts) {
   if (!card) return;
+  var slow = !!(opts && opts.slow);
+  var settle = !!(opts && opts.settle);
+  var halfMs = slow ? 200 : 85;
+  var totalMs = halfMs * 2 + 16;
+
+  if (card._flipTimer) {
+    clearTimeout(card._flipTimer);
+    card._flipTimer = null;
+  }
+
   var oldVal = card.dataset.val || nextValStr;
   var topStatic = card.querySelector(".flip-half.top span");
   var botStatic = card.querySelector(".flip-half.bottom span");
   var topFlap = card.querySelector(".flip-flap.flap-top span");
   var botFlap = card.querySelector(".flip-flap.flap-bottom span");
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   card.dataset.val = nextValStr;
-  if (reduceMotion) {
-    if (topStatic) topStatic.textContent = nextValStr;
-    if (botStatic) botStatic.textContent = nextValStr;
-    if (topFlap) topFlap.textContent = nextValStr;
-    if (botFlap) botFlap.textContent = nextValStr;
-    return;
-  }
-  card.classList.remove("flipping", "settled");
+  card.classList.remove("flipping-fast", "flipping-slow", "settled");
   if (topFlap) topFlap.textContent = oldVal;
   if (botStatic) botStatic.textContent = oldVal;
   if (topStatic) topStatic.textContent = nextValStr;
   if (botFlap) botFlap.textContent = nextValStr;
   void card.offsetWidth;
-  card.classList.add("flipping");
-  var tid = setTimeout(function() {
+  card.classList.add(slow ? "flipping-slow" : "flipping-fast");
+
+  card._flipTimer = setTimeout(function() {
+    card._flipTimer = null;
     if (botStatic) botStatic.textContent = nextValStr;
     if (topFlap) topFlap.textContent = nextValStr;
-    card.classList.remove("flipping");
+    card.classList.remove("flipping-fast", "flipping-slow");
     if (settle) {
       card.classList.remove("settled");
       void card.offsetWidth;
       card.classList.add("settled");
     }
-  }, 260);
-  lotteryTimers.push(tid);
+  }, totalMs);
 }
 
 function renderLotteryBoard() {
@@ -5896,17 +5947,11 @@ function renderHomeLotteryRow() {
   var row = document.getElementById("homeLotteryRow");
   if (!row) return;
   row.replaceChildren();
-  lotteryCurrent.red.forEach(function(n) {
-    var el = document.createElement("span");
-    el.className = "mini-flip-tile";
-    el.textContent = pad2(n);
-    row.appendChild(el);
+  lotteryCurrent.red.forEach(function(n, i) {
+    row.appendChild(buildFlipCardEl(pad2(n), "red", i, true));
   });
-  lotteryCurrent.blue.forEach(function(n) {
-    var el = document.createElement("span");
-    el.className = "mini-flip-tile blue";
-    el.textContent = pad2(n);
-    row.appendChild(el);
+  lotteryCurrent.blue.forEach(function(n, i) {
+    row.appendChild(buildFlipCardEl(pad2(n), "blue", i, true));
   });
 }
 
@@ -5973,7 +6018,7 @@ function setLotteryMode(mode) {
   if (st) st.textContent = "已切换为「" + LOTTERY_RULES[mode].name + "」，点击「开始翻页选号」启动";
 }
 
-function rollLotteryAll() {
+function rollLotteryBoard(containerSelector) {
   if (lotteryRolling) return;
   lotteryRolling = true;
   var rule = LOTTERY_RULES[lotteryMode];
@@ -5983,54 +6028,66 @@ function rollLotteryAll() {
   var st = document.getElementById("lotteryStatus");
   if (rollBtn) { rollBtn.disabled = true; rollBtn.textContent = "翻页选号中..."; }
   if (hBtn) { hBtn.disabled = true; hBtn.textContent = "正在翻页..."; }
-  if (st) st.textContent = "正在为你随机翻牌...";
+  if (st) st.textContent = "正在为你机械翻牌...";
 
-  var cards = Array.from(document.querySelectorAll("#lotteryBoard .flip-card"));
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cards = Array.from(document.querySelectorAll(containerSelector + " .flip-card"));
   var finalVals = target.red.concat(target.blue);
 
-  if (reduceMotion || activeAppId !== "lottery") {
+  if (!cards.length) {
     lotteryCurrent = { red: target.red, blue: target.blue };
     renderLotteryBoard();
-    lotteryHistory.unshift(target);
-    if (lotteryHistory.length > 20) lotteryHistory = lotteryHistory.slice(0, 20);
-    saveLotteryHistory();
-    renderLotteryHistory();
     clearLotteryTimers();
-    if (st) st.textContent = "已生成：" + formatLotteryText(target);
     return;
   }
 
   cards.forEach(function(card, idx) {
     var zone = card.getAttribute("data-zone");
     var maxNum = zone === "blue" ? rule.blueMax : rule.redMax;
-    var stopAt = 580 + idx * 210;
+    var stopAt = 680 + idx * 240;
+
+    // Immediate first flip on click for instant tactile feedback
+    triggerCardFlip(card, pad2(cryptoRandInt(1, maxNum)), { slow: false, settle: false });
+
+    // 195ms tick > 170ms fast flip duration so every single flip completes cleanly
     var iv = setInterval(function() {
-      triggerCardFlip(card, pad2(cryptoRandInt(1, maxNum)), false);
+      triggerCardFlip(card, pad2(cryptoRandInt(1, maxNum)), { slow: false, settle: false });
       if (idx === 0) playFlipTick(false);
-    }, 82);
+    }, 195);
     lotteryTimers.push(iv);
 
     var to = setTimeout(function() {
       clearInterval(iv);
-      triggerCardFlip(card, pad2(finalVals[idx]), true);
-      playFlipTick(true);
-      if (idx === cards.length - 1) {
-        var fin = setTimeout(function() {
-          lotteryCurrent = { red: target.red, blue: target.blue };
-          renderHomeLotteryRow();
-          lotteryHistory.unshift(target);
-          if (lotteryHistory.length > 20) lotteryHistory = lotteryHistory.slice(0, 20);
-          saveLotteryHistory();
-          renderLotteryHistory();
-          clearLotteryTimers();
-          if (st) st.textContent = "已锁定：" + formatLotteryText(target) + "（点击单张牌可单独重摇）";
-        }, 320);
-        lotteryTimers.push(fin);
-      }
+      var land = setTimeout(function() {
+        triggerCardFlip(card, pad2(finalVals[idx]), { slow: true, settle: true });
+        playFlipTick(true);
+        if (idx === cards.length - 1) {
+          var fin = setTimeout(function() {
+            lotteryCurrent = { red: target.red, blue: target.blue };
+            if (containerSelector === "#lotteryBoard") renderHomeLotteryRow();
+            else {
+              var rHost = document.getElementById("lotteryRedCards");
+              var bHost = document.getElementById("lotteryBlueCards");
+              if (rHost) { rHost.replaceChildren(); lotteryCurrent.red.forEach(function(n, i) { rHost.appendChild(buildFlipCardEl(pad2(n), "red", i)); }); }
+              if (bHost) { bHost.replaceChildren(); lotteryCurrent.blue.forEach(function(n, i) { bHost.appendChild(buildFlipCardEl(pad2(n), "blue", i)); }); }
+            }
+            lotteryHistory.unshift(target);
+            if (lotteryHistory.length > 20) lotteryHistory = lotteryHistory.slice(0, 20);
+            saveLotteryHistory();
+            renderLotteryHistory();
+            clearLotteryTimers();
+            if (st) st.textContent = "已锁定：" + formatLotteryText(target) + "（点击单张牌可单独重摇）";
+          }, 480);
+          lotteryTimers.push(fin);
+        }
+      }, 40);
+      lotteryTimers.push(land);
     }, stopAt);
     lotteryTimers.push(to);
   });
+}
+
+function rollLotteryAll() {
+  rollLotteryBoard("#lotteryBoard");
 }
 
 function rerollSingleBall(zone, idx) {
@@ -6045,7 +6102,7 @@ function rerollSingleBall(zone, idx) {
   }
   arr[idx] = nextNum;
   var card = document.querySelector('#lotteryBoard .flip-card[data-zone="' + zone + '"][data-idx="' + idx + '"]');
-  triggerCardFlip(card, pad2(nextNum), true);
+  triggerCardFlip(card, pad2(nextNum), { slow: true, settle: true });
   playFlipTick(true);
   renderHomeLotteryRow();
   var st = document.getElementById("lotteryStatus");
@@ -6074,8 +6131,7 @@ function initLotteryModule() {
   if (rollBtn) rollBtn.addEventListener("click", rollLotteryAll);
   var hRoll = document.getElementById("homeLotteryRollBtn");
   if (hRoll) hRoll.addEventListener("click", function() {
-    navigateTo("lottery");
-    setTimeout(rollLotteryAll, 120);
+    rollLotteryBoard("#homeLotteryRow");
   });
   var board = document.getElementById("lotteryBoard");
   if (board) {
