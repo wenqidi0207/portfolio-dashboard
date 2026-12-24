@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:38:23.962Z",
+  "updatedAt": "2026-12-24T19:53:12.675Z",
   "quotes": {
     "VTI": {
       "price": 364.76,
@@ -8,7 +8,7 @@
       "changePct": 0.7318,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:37:50.000Z"
+      "quoteTime": "2026-12-24T19:51:43.000Z"
     },
     "VXUS": {
       "price": 85.985,
@@ -25,7 +25,7 @@
       "changePct": 0.0399,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:36:56.000Z"
+      "quoteTime": "2026-12-24T19:52:06.000Z"
     },
     "QQQM": {
       "price": 280.42,
@@ -34,7 +34,7 @@
       "changePct": 0.5486,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:34:08.000Z"
+      "quoteTime": "2026-12-24T19:52:18.000Z"
     },
     "DRAM": {
       "price": 40.38,
@@ -43,7 +43,7 @@
       "changePct": -1.2472,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:37:26.000Z"
+      "quoteTime": "2026-12-24T19:52:40.000Z"
     },
     "TQQQ": {
       "price": 81.98,
@@ -60,7 +60,7 @@
       "changePct": 0.7457,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:38:16.000Z"
+      "quoteTime": "2026-12-24T19:52:44.000Z"
     },
     "AAPL": {
       "price": 345.71,
@@ -69,7 +69,7 @@
       "changePct": 0.9579,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:38:00.000Z"
+      "quoteTime": "2026-12-24T19:51:28.000Z"
     },
     "MSFT": {
       "price": 466.67,
@@ -78,7 +78,7 @@
       "changePct": 1.4037,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:37:51.000Z"
+      "quoteTime": "2026-12-24T19:52:46.000Z"
     },
     "ORCL": {
       "price": 120.07,
@@ -87,7 +87,7 @@
       "changePct": 1.9097,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:37:11.000Z"
+      "quoteTime": "2026-12-24T19:50:19.000Z"
     },
     "KO": {
       "price": 94.09,
@@ -96,7 +96,7 @@
       "changePct": 0.5342,
       "changeAvailable": true,
       "source": "Finnhub",
-      "quoteTime": "2026-12-24T19:29:37.000Z"
+      "quoteTime": "2026-12-24T19:45:45.000Z"
     }
   },
   "history": {
