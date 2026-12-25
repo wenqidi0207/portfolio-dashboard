@@ -2768,31 +2768,116 @@
       background: rgba(99, 102, 241, 0.16);
     }
 
-    /* --- Countdown / Anniversary Card --- */
+    /* --- Countdown / Anniversary Card (Upgraded Liquid Glass) --- */
+    .cd-head-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cd-cal-pill {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-subtle);
+      color: var(--text-dim);
+      font-family: var(--data-font);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cd-cal-pill:hover {
+      background: var(--glass-strong);
+      color: var(--text);
+      border-color: var(--glass-border-hover);
+    }
+    .cd-pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 26px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      font-family: var(--data-font);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-pager[hidden] { display: none; }
+    .cd-page-btn {
+      width: 20px;
+      height: 20px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+    .cd-page-btn:hover { background: rgba(79, 70, 229, 0.14); color: #4f46e5; }
+    html[data-theme="dark"] .cd-page-btn:hover { background: rgba(129, 140, 248, 0.24); color: #e0e7ff; }
+    .cd-page-text {
+      padding: 0 3px;
+      user-select: none;
+    }
+
     .cd-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
+      min-height: 0;
     }
     .cd-item {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
-      border-radius: 15px;
+      padding: 10px 12px;
+      border-radius: 16px;
       background: var(--glass-subtle);
       border: 1px solid var(--glass-border);
       box-shadow: var(--tile-shadow);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
     .cd-item:hover {
       transform: translateY(-1px);
+      background: var(--glass-strong);
       border-color: var(--glass-border-hover);
       box-shadow: var(--tile-shadow-hover);
     }
+    .cd-item.is-pinned {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.28), var(--glass-subtle));
+    }
+    html[data-theme="dark"] .cd-item.is-pinned {
+      border-color: rgba(251, 191, 36, 0.34);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), var(--glass-subtle));
+    }
+    .cd-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+    }
     .cd-item-left {
       min-width: 0;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -2800,16 +2885,27 @@
     .cd-item-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
+    }
+    .cd-emoji {
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .cd-pin-mark {
+      font-size: 10px;
+      line-height: 1;
+      flex-shrink: 0;
+      opacity: 0.9;
     }
     .cd-tag {
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
+      padding: 1.5px 6.5px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       background: rgba(79, 70, 229, 0.12);
       color: #4f46e5;
@@ -2823,68 +2919,225 @@
     .cd-tag[data-tag="旅行"] { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
     .cd-tag[data-tag="目标"] { background: rgba(245, 158, 11, 0.16); color: #d97706; }
     .cd-tag[data-tag="纪念日"] { background: rgba(168, 85, 247, 0.14); color: #7c3aed; }
+    .cd-tag[data-tag="恋爱"] { background: rgba(236, 72, 153, 0.15); color: #db2777; }
+    .cd-tag[data-tag="节日"] { background: rgba(249, 115, 22, 0.15); color: #ea580c; }
     html[data-theme="dark"] .cd-tag[data-tag="发薪"] { color: #6ee7b7; }
     html[data-theme="dark"] .cd-tag[data-tag="生日"] { color: #fda4af; }
     html[data-theme="dark"] .cd-tag[data-tag="旅行"] { color: #7dd3fc; }
     html[data-theme="dark"] .cd-tag[data-tag="目标"] { color: #fcd34d; }
     html[data-theme="dark"] .cd-tag[data-tag="纪念日"] { color: #d8b4fe; }
+    html[data-theme="dark"] .cd-tag[data-tag="恋爱"] { color: #f9a8d4; }
+    html[data-theme="dark"] .cd-tag[data-tag="节日"] { color: #fdba74; }
     .cd-item-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      min-width: 0;
     }
     .cd-item-meta {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-dim);
       font-family: var(--data-font);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cd-milestone-hint {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cd-prog-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .cd-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5, #a855f7, #fb7185);
+      transition: width 0.35s var(--ease-smooth);
+    }
+    .cd-prog-fill.is-today {
+      background: linear-gradient(90deg, #f59e0b, #fb7185, #6366f1);
+    }
+    .cd-prog-fill.is-past {
+      background: linear-gradient(90deg, #94a3b8, #cbd5e1);
     }
     .cd-item-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
+    .cd-days-stack {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
     .cd-badge-days {
-      padding: 4px 10px;
+      padding: 3.5px 9px;
       border-radius: 999px;
       font-family: var(--data-font);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(99, 102, 241, 0.18));
       color: #4f46e5;
       white-space: nowrap;
+      border: 0;
     }
     html[data-theme="dark"] .cd-badge-days { color: #c7d2fe; }
     .cd-badge-days.cd-today {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      background: linear-gradient(135deg, #f43f5e, #fb923c);
       color: #fff;
-      box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.55);
+      cursor: pointer;
+      box-shadow: 0 4px 12px -4px rgba(244, 63, 94, 0.55);
     }
     .cd-badge-days.cd-past {
       background: rgba(148, 163, 184, 0.16);
       color: var(--text-dim);
     }
-    .cd-del-btn {
-      width: 24px;
-      height: 24px;
+    .cd-live-clock {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-family: var(--data-font);
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ea580c;
+      background: rgba(251, 146, 60, 0.14);
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .cd-live-clock { color: #fdba74; background: rgba(251, 146, 60, 0.20); }
+    .cd-item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .cd-act-btn {
+      width: 22px;
+      height: 22px;
       border: 0;
       border-radius: 50%;
       background: transparent;
       color: var(--text-dim);
-      font-size: 15px;
+      font-size: 12px;
       line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: background 0.16s ease, color 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
     }
-    .cd-del-btn:hover {
-      background: rgba(244, 63, 94, 0.12);
+    .cd-act-btn:hover {
+      background: rgba(79, 70, 229, 0.14);
+      color: #4f46e5;
+      transform: scale(1.08);
+    }
+    html[data-theme="dark"] .cd-act-btn:hover { background: rgba(129, 140, 248, 0.24); color: #e0e7ff; }
+    .cd-act-btn.cd-del-btn { font-size: 14px; }
+    .cd-act-btn.cd-del-btn:hover {
+      background: rgba(244, 63, 94, 0.14);
       color: #e11d48;
+    }
+
+    /* Countdown Create/Edit Dialog Extras */
+    .cd-dialog { width: min(468px, calc(100vw - 24px)); }
+    .cd-preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cd-preset-chip {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+    .cd-preset-chip:hover {
+      background: var(--glass-strong);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+    .cd-emoji-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cd-emoji-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-subtle);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .cd-emoji-btn:hover { transform: scale(1.08); background: var(--glass-strong); }
+    .cd-emoji-btn.active {
+      border-color: #4f46e5;
+      background: rgba(79, 70, 229, 0.15);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.18);
+    }
+    .cd-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cd-insight-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(244, 63, 94, 0.07));
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .cd-insight-card strong { color: #4f46e5; }
+    html[data-theme="dark"] .cd-insight-card strong { color: #c7d2fe; }
+    .cd-fun-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .cd-fun-actions .btn-ghost-neutral,
+    .cd-fun-actions .btn-ghost-danger {
+      height: 34px;
+      padding: 0 11px;
+      font-size: 12px;
+      flex: 1 1 auto;
+    }
+    .cd-dialog-status {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      min-height: 16px;
+      text-align: center;
+    }
+    @media (max-width: 520px) {
+      .cd-two-col { grid-template-columns: 1fr; }
     }
 
     /* --- Shared Sub-tab Bar for Image & Tools (Liquid Glass) --- */
@@ -3727,48 +3980,74 @@
       .focus-main-row { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
 
-    /* 2. Countdown Widget Adaptive */
+    /* 2. Countdown Widget Adaptive (Zero Clipping Across S / M / L) */
     .ios-widget[data-size="m"] .cd-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
       height: 100%;
     }
     .ios-widget[data-size="m"] .cd-item {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       justify-content: space-between;
-      padding: 12px 13px;
+      gap: 5px;
+      padding: 10px 12px;
       height: 100%;
     }
     .ios-widget[data-size="m"] .cd-item-right {
       width: 100%;
       justify-content: space-between;
     }
+    .ios-widget[data-size="m"] .cd-milestone-hint { display: none; }
     .ios-widget[data-size="s"] .cd-list {
       height: 100%;
     }
     .ios-widget[data-size="s"] .cd-item {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       justify-content: space-between;
+      gap: 6px;
       height: 100%;
-      padding: 12px 13px;
+      padding: 10px 12px;
     }
     .ios-widget[data-size="s"] .cd-badge-days {
-      font-size: 15px;
-      padding: 5px 12px;
+      font-size: 13.5px;
+      padding: 4px 10px;
     }
     .ios-widget[data-size="s"] .cd-item-right {
       width: 100%;
       justify-content: space-between;
     }
+    .ios-widget[data-size="s"] .cd-milestone-hint,
+    .ios-widget[data-size="s"] .cd-live-clock,
+    .ios-widget[data-size="s"] .cd-tag,
+    .ios-widget[data-size="s"] .cd-fun-btn { display: none; }
+    .ios-widget[data-size="s"] #cdAddBtn { padding: 0 8px; }
+    .ios-widget[data-size="s"] .cd-cal-pill { display: none; }
     .ios-widget[data-size="l"] .cd-list {
       flex: 1;
+      height: 100%;
       overflow-y: auto;
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      padding-right: 2px;
     }
-    .ios-widget[data-size="l"] .cd-list::-webkit-scrollbar { display: none; }
+    .ios-widget[data-size="l"] .cd-item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 10px 12px;
+    }
+    .ios-widget[data-size="l"] .cd-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ios-widget[data-size="l"] .cd-item-right {
+      justify-content: space-between;
+      width: 100%;
+    }
 
     /* 3. Stats Donut Widget Adaptive */
     .wg-donut-box {
@@ -4174,9 +4453,17 @@
               <div class="wg-title-wrap">
                 <span class="wg-icon-dot" style="background:linear-gradient(135deg,#f43f5e,#fb923c);">★</span>
                 <span class="wg-title">纪念日 &middot; 倒数日</span>
-                <span class="card-count" id="cdCountBadge"></span>
+                <span class="card-count wg-hide-s" id="cdCountBadge"></span>
               </div>
-              <button type="button" class="card-pill-btn" id="cdAddBtn">+ 添加</button>
+              <div class="cd-head-tools">
+                <button type="button" class="cd-cal-pill wg-hide-s" id="cdTimeProgressPill" title="点击切换今年 / 本月 / 本周进度">--</button>
+                <div class="cd-pager" id="cdPager" hidden aria-label="倒数日翻页">
+                  <button type="button" class="cd-page-btn" id="cdPrevBtn" aria-label="上一页">&lsaquo;</button>
+                  <span class="cd-page-text" id="cdPageText">1/1</span>
+                  <button type="button" class="cd-page-btn" id="cdNextBtn" aria-label="下一页">&rsaquo;</button>
+                </div>
+                <button type="button" class="card-pill-btn" id="cdAddBtn">+ 添加</button>
+              </div>
             </div>
             <div class="wg-body">
               <div class="cd-list" id="homeCountdownList"></div>
@@ -5495,40 +5782,80 @@
     </form>
   </dialog>
 
-  <!-- Countdown / Anniversary Dialog -->
-  <dialog class="cmd-dialog vault-dialog" id="countdownDialog" closedby="any" aria-labelledby="cdDialogTitle">
+  <!-- Countdown / Anniversary Create & Edit Dialog -->
+  <dialog class="cmd-dialog vault-dialog cd-dialog" id="countdownDialog" closedby="any" aria-labelledby="cdDialogTitle">
     <div class="vault-head">
       <h2 id="cdDialogTitle">添加纪念日 / 倒数日</h2>
       <button type="button" class="link-del-btn" id="cdCloseBtn" commandfor="countdownDialog" command="close" aria-label="关闭倒数日窗口">&times;</button>
     </div>
     <form class="vault-body" id="cdForm">
+      <input type="hidden" id="cdEditIdInput" value="">
+
+      <div id="cdPresetRow" class="cd-preset-row" aria-label="常用模板一键填充"></div>
+
       <div class="vault-field">
-        <label for="cdTitleInput">事件名称</label>
-        <input type="text" id="cdTitleInput" class="wb-input" placeholder="如：妈妈生日、本月发薪日、日本旅行" maxlength="40" required>
+        <label for="cdEmojiInput">图标 Emoji</label>
+        <div class="cd-emoji-row">
+          <input type="text" id="cdEmojiInput" class="wb-input" value="🎯" maxlength="4" style="width:52px;text-align:center;font-size:18px;padding:0;" aria-label="自定义图标">
+          <div id="cdEmojiPicker" class="cd-emoji-row" style="flex:1;"></div>
+        </div>
       </div>
+
+      <div class="cd-two-col">
+        <div class="vault-field">
+          <label for="cdTitleInput">事件名称</label>
+          <input type="text" id="cdTitleInput" class="wb-input" placeholder="如：妈妈生日、本月发薪日" maxlength="40" required>
+        </div>
+        <div class="vault-field">
+          <label for="cdDateInput">目标日期</label>
+          <input type="date" id="cdDateInput" class="wb-input" required>
+        </div>
+      </div>
+
+      <div class="cd-two-col">
+        <div class="vault-field">
+          <label for="cdTagSelect">分类标签</label>
+          <select id="cdTagSelect" class="wb-select">
+            <option value="目标">目标</option>
+            <option value="发薪">发薪</option>
+            <option value="生日">生日</option>
+            <option value="旅行">旅行</option>
+            <option value="纪念日">纪念日</option>
+            <option value="恋爱">恋爱</option>
+            <option value="节日">节日</option>
+          </select>
+        </div>
+        <div class="vault-field">
+          <label for="cdRepeatSelect">重复方式</label>
+          <select id="cdRepeatSelect" class="wb-select">
+            <option value="none">一次性日期</option>
+            <option value="monthly">每月重复（如发薪日）</option>
+            <option value="yearly">每年重复（如生日/纪念日）</option>
+          </select>
+        </div>
+      </div>
+
       <div class="vault-field">
-        <label for="cdDateInput">目标日期</label>
-        <input type="date" id="cdDateInput" class="wb-input" required>
+        <label for="cdNoteInput">心愿 / 备注（选填）</label>
+        <input type="text" id="cdNoteInput" class="wb-input" placeholder="如：准备礼物和蛋糕，或本次旅行预算" maxlength="80">
       </div>
-      <div class="vault-field">
-        <label for="cdTagSelect">分类标签</label>
-        <select id="cdTagSelect" class="wb-select">
-          <option value="目标">目标</option>
-          <option value="发薪">发薪</option>
-          <option value="生日">生日</option>
-          <option value="旅行">旅行</option>
-          <option value="纪念日">纪念日</option>
-        </select>
+
+      <label class="vault-remember">
+        <input type="checkbox" id="cdPinCheck">
+        <span>置顶到小组件首位</span>
+      </label>
+
+      <div class="cd-insight-card" id="cdInsightBox">选择日期后自动计算工作日、星期几与百日里程碑</div>
+
+      <button type="submit" class="hero-btn-dark" id="cdSaveBtn" style="width:100%;">保存倒数日</button>
+
+      <div class="cd-fun-actions" id="cdFunActionsRow">
+        <button type="button" class="btn-ghost-neutral" id="cdCelebrateBtn">🎉 放礼花</button>
+        <button type="button" class="btn-ghost-neutral" id="cdCopyTextBtn">复制趣味文案</button>
+        <button type="button" class="btn-ghost-neutral" id="cdSharePngBtn">生成纪念卡 PNG</button>
+        <button type="button" class="btn-ghost-danger" id="cdDeleteInDialogBtn" hidden>删除</button>
       </div>
-      <div class="vault-field">
-        <label for="cdRepeatSelect">重复方式</label>
-        <select id="cdRepeatSelect" class="wb-select">
-          <option value="none">一次性日期</option>
-          <option value="monthly">每月重复（如发薪日）</option>
-          <option value="yearly">每年重复（如生日/纪念日）</option>
-        </select>
-      </div>
-      <button type="submit" class="hero-btn-dark" style="width:100%;">保存倒数日</button>
+      <div class="cd-dialog-status" id="cdDialogStatus"></div>
     </form>
   </dialog>
 
@@ -8959,10 +9286,30 @@ initLotteryModule();
 initNotesModule();
 initLinksModule();
 
-// --- Countdown / Anniversary Module ---------------------------------------
+// --- Countdown / Anniversary Module (Editable, Paged & Interactive) -------
 var countdowns = [];
+var cdPageIndex = 0;
+var cdCalMode = "year"; // "year" | "month" | "week"
+var cdLiveTimer = null;
+var cdTodayAutoCelebrated = false;
+
+var CD_TAG_EMOJI = {
+  "发薪": "💰",
+  "生日": "🎂",
+  "旅行": "✈️",
+  "目标": "🎯",
+  "纪念日": "💖",
+  "恋爱": "❤️",
+  "节日": "🎆"
+};
+var CD_EMOJI_CHOICES = ["💰", "🎂", "✈️", "🎯", "💖", "❤️", "🎆", "🏖️", "🎓", "🏠", "🎮", "🍀"];
+var CD_WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
 function pad2(n) { return String(n).padStart(2, "0"); }
+
+function formatLocalIsoDate(d) {
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
 
 function parseLocalDateParts(dateStr) {
   var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
@@ -8975,14 +9322,55 @@ function clampDayInMonth(y, mo, day) {
   return Math.min(day, maxDay);
 }
 
+function getCdEmoji(item) {
+  if (item && item.emoji) return item.emoji;
+  return CD_TAG_EMOJI[item && item.tag] || "🎯";
+}
+
+function countWorkdaysAndWeekends(fromDate, toDate) {
+  var workdays = 0;
+  var weekends = 0;
+  var diff = Math.round((toDate.getTime() - fromDate.getTime()) / 86400000);
+  if (diff <= 0 || diff > 730) return { workdays: 0, weekends: 0 };
+  var cur = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
+  for (var i = 1; i <= diff; i++) {
+    cur.setDate(cur.getDate() + 1);
+    var dow = cur.getDay();
+    if (dow === 0 || dow === 6) weekends++;
+    else workdays++;
+  }
+  return { workdays: workdays, weekends: weekends };
+}
+
+function computeNextMilestone(originDate, nowDate) {
+  var elapsed = Math.round((nowDate.getTime() - originDate.getTime()) / 86400000);
+  if (elapsed < 0) return null;
+  var milestones = [100, 200, 300, 365, 500, 520, 666, 730, 888, 1000, 1095, 1314, 1500, 1825, 2000, 3000, 3650, 5000, 10000];
+  var targetDays = milestones.find(function(m) { return m > elapsed; });
+  if (!targetDays) {
+    targetDays = (Math.floor(elapsed / 1000) + 1) * 1000;
+  }
+  var daysUntil = targetDays - elapsed;
+  var mDate = new Date(originDate.getFullYear(), originDate.getMonth(), originDate.getDate() + targetDays);
+  return { targetDays: targetDays, daysUntil: daysUntil, dateStr: formatLocalIsoDate(mDate) };
+}
+
 function calcCountdownMeta(item, refDate) {
   var parts = parseLocalDateParts(item && item.date);
-  if (!parts) return { diffDays: 99999, nextDateStr: "", status: "past" };
-  var now = refDate ? new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate()) : (function() {
-    var t = new Date();
-    return new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  })();
+  if (!parts) {
+    return {
+      diffDays: 99999, nextDateStr: "", status: "past", weekday: "",
+      progressPct: 0, elapsedDays: 0, anniversaryNum: 0,
+      workdaysLeft: 0, weekendsLeft: 0, nextMilestone: null
+    };
+  }
+  var now = refDate
+    ? new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate())
+    : (function() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); })();
+  var origin = new Date(parts.y, parts.mo - 1, parts.d);
   var target;
+  var cycleStart = origin;
+
   if (item.repeat === "monthly") {
     var cd = clampDayInMonth(now.getFullYear(), now.getMonth() + 1, parts.d);
     target = new Date(now.getFullYear(), now.getMonth(), cd);
@@ -8991,19 +9379,307 @@ function calcCountdownMeta(item, refDate) {
       var ny = now.getFullYear() + (nm > 12 ? 1 : 0);
       var nmo = nm > 12 ? 1 : nm;
       target = new Date(ny, nmo - 1, clampDayInMonth(ny, nmo, parts.d));
+      cycleStart = new Date(now.getFullYear(), now.getMonth(), cd);
+    } else {
+      var pm = now.getMonth();
+      var py = now.getFullYear() - (pm === 0 ? 1 : 0);
+      var pmo = pm === 0 ? 12 : pm;
+      cycleStart = new Date(py, pmo - 1, clampDayInMonth(py, pmo, parts.d));
     }
   } else if (item.repeat === "yearly") {
     target = new Date(now.getFullYear(), parts.mo - 1, clampDayInMonth(now.getFullYear(), parts.mo, parts.d));
     if (target.getTime() < now.getTime()) {
+      cycleStart = target;
       target = new Date(now.getFullYear() + 1, parts.mo - 1, clampDayInMonth(now.getFullYear() + 1, parts.mo, parts.d));
+    } else {
+      cycleStart = new Date(now.getFullYear() - 1, parts.mo - 1, clampDayInMonth(now.getFullYear() - 1, parts.mo, parts.d));
     }
   } else {
-    target = new Date(parts.y, parts.mo - 1, parts.d);
+    target = origin;
   }
+
   var diffDays = Math.round((target.getTime() - now.getTime()) / 86400000);
-  var nextDateStr = target.getFullYear() + "-" + pad2(target.getMonth() + 1) + "-" + pad2(target.getDate());
+  var nextDateStr = formatLocalIsoDate(target);
+  var weekday = CD_WEEKDAYS[target.getDay()];
   var status = diffDays === 0 ? "today" : (diffDays > 0 ? "upcoming" : "past");
-  return { diffDays: diffDays, nextDateStr: nextDateStr, status: status };
+  var elapsedDays = Math.max(0, Math.round((now.getTime() - origin.getTime()) / 86400000));
+  var anniversaryNum = (item.repeat === "yearly" && origin.getTime() < now.getTime())
+    ? Math.max(1, target.getFullYear() - origin.getFullYear())
+    : 0;
+
+  var progressPct = 100;
+  if (status === "upcoming") {
+    if (item.repeat === "monthly" || item.repeat === "yearly") {
+      var span = Math.max(1, Math.round((target.getTime() - cycleStart.getTime()) / 86400000));
+      var gone = Math.max(0, Math.round((now.getTime() - cycleStart.getTime()) / 86400000));
+      progressPct = Math.max(2, Math.min(99, Math.round((gone / span) * 100)));
+    } else {
+      var createdBase = item.createdAt ? new Date(item.createdAt) : null;
+      var startDay = createdBase && createdBase.getTime() < target.getTime()
+        ? new Date(createdBase.getFullYear(), createdBase.getMonth(), createdBase.getDate())
+        : new Date(target.getFullYear(), target.getMonth(), target.getDate() - 30);
+      var oneSpan = Math.max(1, Math.round((target.getTime() - startDay.getTime()) / 86400000));
+      var oneGone = Math.max(0, Math.round((now.getTime() - startDay.getTime()) / 86400000));
+      progressPct = Math.max(4, Math.min(98, Math.round((oneGone / oneSpan) * 100)));
+    }
+  } else if (status === "past") {
+    progressPct = 100;
+  }
+
+  var ww = status === "upcoming" ? countWorkdaysAndWeekends(now, target) : { workdays: 0, weekends: 0 };
+  var nextMilestone = (item.repeat === "none" && status === "past") || (item.repeat === "yearly" && origin.getTime() < now.getTime())
+    ? computeNextMilestone(origin, now)
+    : null;
+
+  return {
+    diffDays: diffDays,
+    nextDateStr: nextDateStr,
+    status: status,
+    weekday: weekday,
+    progressPct: progressPct,
+    elapsedDays: elapsedDays,
+    anniversaryNum: anniversaryNum,
+    workdaysLeft: ww.workdays,
+    weekendsLeft: ww.weekends,
+    nextMilestone: nextMilestone
+  };
+}
+
+function calcCalendarProgress(mode, refDate) {
+  var now = refDate || new Date();
+  if (mode === "month") {
+    var totalM = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    var pctM = Math.round(((now.getDate() - 1 + now.getHours() / 24) / totalM) * 100);
+    return { label: "本月 " + pctM + "%", pct: pctM };
+  }
+  if (mode === "week") {
+    var dow = now.getDay() === 0 ? 7 : now.getDay();
+    var pctW = Math.round((((dow - 1) + now.getHours() / 24) / 7) * 100);
+    return { label: "本周 " + pctW + "%", pct: pctW };
+  }
+  var startY = new Date(now.getFullYear(), 0, 1).getTime();
+  var endY = new Date(now.getFullYear() + 1, 0, 1).getTime();
+  var pctY = (((now.getTime() - startY) / (endY - startY)) * 100).toFixed(1);
+  return { label: "今年 " + pctY + "%", pct: Number(pctY) };
+}
+
+function formatCountdownLiveClock(nextDateStr, nowDate) {
+  var p = parseLocalDateParts(nextDateStr);
+  if (!p) return "";
+  var now = nowDate || new Date();
+  var targetMs = new Date(p.y, p.mo - 1, p.d, 0, 0, 0).getTime();
+  var rem = Math.max(0, Math.floor((targetMs - now.getTime()) / 1000));
+  var hh = Math.floor((rem % 86400) / 3600);
+  var mm = Math.floor((rem % 3600) / 60);
+  var ss = rem % 60;
+  return pad2(hh) + ":" + pad2(mm) + ":" + pad2(ss);
+}
+
+function buildCountdownHint(item, meta) {
+  if (meta.status === "today") {
+    return item.note ? item.note : "✨ 就是今天，点击放个礼花庆祝一下吧！";
+  }
+  if (meta.status === "upcoming") {
+    if (meta.anniversaryNum > 0) {
+      return "第 " + meta.anniversaryNum + " 周年 · 已累计 " + meta.elapsedDays + " 天";
+    }
+    if (meta.diffDays <= 365 && (meta.workdaysLeft > 0 || meta.weekendsLeft > 0)) {
+      return "还剩 " + meta.workdaysLeft + " 个工作日 · " + meta.weekendsLeft + " 个休息日";
+    }
+    return item.note || (meta.weekday + " · 周期进度 " + meta.progressPct + "%");
+  }
+  if (meta.nextMilestone) {
+    return "距第 " + meta.nextMilestone.targetDays + " 天纪念日还有 " + meta.nextMilestone.daysUntil + " 天";
+  }
+  return item.note || ("已过去 " + meta.elapsedDays + " 天");
+}
+
+function buildCountdownShareText(item, refDate) {
+  var meta = calcCountdownMeta(item, refDate);
+  var emoji = getCdEmoji(item);
+  var lines = [emoji + " " + (item.title || "纪念日")];
+  if (meta.status === "today") {
+    lines.push("🎉 就是今天！（" + meta.nextDateStr + " " + meta.weekday + "）");
+  } else if (meta.status === "upcoming") {
+    lines.push("⏳ 还有 " + meta.diffDays + " 天（" + meta.nextDateStr + " " + meta.weekday + "）");
+    if (meta.diffDays <= 365) {
+      lines.push("💼 还剩 " + meta.workdaysLeft + " 个工作日 / " + meta.weekendsLeft + " 个休息日");
+    }
+    lines.push("📊 当前进度：" + meta.progressPct + "%");
+  } else {
+    lines.push("🕰️ 已经过去 " + Math.abs(meta.diffDays) + " 天（起始于 " + item.date + "）");
+    if (meta.nextMilestone) {
+      lines.push("✨ 距第 " + meta.nextMilestone.targetDays + " 天还有 " + meta.nextMilestone.daysUntil + " 天（" + meta.nextMilestone.dateStr + "）");
+    }
+  }
+  if (item.note) lines.push("💬 " + item.note);
+  return lines.join("\n");
+}
+
+function launchConfettiBurst(originEl) {
+  var rect = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
+  var cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+  var cy = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.38;
+
+  var cv = document.createElement("canvas");
+  cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;";
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(window.innerWidth * dpr);
+  cv.height = Math.round(window.innerHeight * dpr);
+  document.body.appendChild(cv);
+  var ctx = cv.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  var colors = ["#6366f1", "#fb7185", "#34d399", "#fbbf24", "#38bdf8", "#c084fc", "#f97316"];
+  var pieces = [];
+  for (var i = 0; i < 88; i++) {
+    var angle = Math.random() * Math.PI * 2;
+    var speed = 4 + Math.random() * 11;
+    pieces.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - (4 + Math.random() * 4),
+      w: 5 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.28,
+      color: colors[i % colors.length],
+      alpha: 1
+    });
+  }
+
+  var start = performance.now();
+  var duration = 2200;
+  function frame(now) {
+    var t = now - start;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    pieces.forEach(function(p) {
+      p.vy += 0.28;
+      p.vx *= 0.985;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      p.alpha = Math.max(0, 1 - Math.max(0, t - 1200) / 1000);
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (t < duration) requestAnimationFrame(frame);
+    else cv.remove();
+  }
+  requestAnimationFrame(frame);
+}
+
+async function exportCountdownCardPng(item) {
+  var meta = calcCountdownMeta(item);
+  var w = 900, h = 520;
+  var cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  var ctx = cv.getContext("2d");
+
+  // Aurora gradient wallpaper
+  var bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#e0e7ff");
+  bg.addColorStop(0.5, "#fce7f3");
+  bg.addColorStop(1, "#ccfbf1");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  var orb1 = ctx.createRadialGradient(180, 110, 20, 180, 110, 320);
+  orb1.addColorStop(0, "rgba(99,102,241,0.42)");
+  orb1.addColorStop(1, "rgba(99,102,241,0)");
+  ctx.fillStyle = orb1; ctx.fillRect(0, 0, w, h);
+
+  var orb2 = ctx.createRadialGradient(730, 410, 20, 730, 410, 340);
+  orb2.addColorStop(0, "rgba(251,113,133,0.36)");
+  orb2.addColorStop(1, "rgba(251,113,133,0)");
+  ctx.fillStyle = orb2; ctx.fillRect(0, 0, w, h);
+
+  // Frosted Liquid Glass card slab
+  function rrect(x, y, rw, rh, rad) {
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + rw - rad, y);
+    ctx.quadraticCurveTo(x + rw, y, x + rw, y + rad);
+    ctx.lineTo(x + rw, y + rh - rad);
+    ctx.quadraticCurveTo(x + rw, y + rh, x + rw - rad, y + rh);
+    ctx.lineTo(x + rad, y + rh);
+    ctx.quadraticCurveTo(x, y + rh, x, y + rh - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+  ctx.save();
+  ctx.shadowColor = "rgba(30, 41, 59, 0.14)";
+  ctx.shadowBlur = 44;
+  ctx.shadowOffsetY = 18;
+  rrect(64, 56, w - 128, h - 112, 36);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
+  ctx.fill();
+  ctx.restore();
+
+  rrect(64, 56, w - 128, h - 112, 36);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+  ctx.stroke();
+
+  // Content
+  ctx.fillStyle = "#4f46e5";
+  ctx.font = "700 22px 'Plus Jakarta Sans','Microsoft YaHei',sans-serif";
+  ctx.fillText(getCdEmoji(item) + "  " + (item.tag || "目标"), 118, 128);
+
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "800 42px 'Plus Jakarta Sans','Microsoft YaHei',sans-serif";
+  ctx.fillText(String(item.title || "未命名").slice(0, 18), 118, 190);
+
+  var bigText = meta.status === "today" ? "就是今天" : (meta.status === "upcoming" ? ("还有 " + meta.diffDays + " 天") : ("已过 " + Math.abs(meta.diffDays) + " 天"));
+  ctx.fillStyle = meta.status === "today" ? "#e11d48" : "#4f46e5";
+  ctx.font = "800 72px 'JetBrains Mono','Microsoft YaHei',sans-serif";
+  ctx.fillText(bigText, 118, 294);
+
+  ctx.fillStyle = "#475569";
+  ctx.font = "600 22px 'JetBrains Mono','Microsoft YaHei',sans-serif";
+  var repTxt = item.repeat === "monthly" ? " · 每月重复" : (item.repeat === "yearly" ? " · 每年重复" : "");
+  ctx.fillText(meta.nextDateStr + " " + meta.weekday + repTxt, 118, 344);
+
+  // Progress track
+  var barX = 118, barY = 374, barW = w - 236, barH = 12;
+  rrect(barX, barY, barW, barH, 6);
+  ctx.fillStyle = "rgba(15, 23, 42, 0.10)";
+  ctx.fill();
+  var fillW = Math.max(12, Math.round((meta.progressPct / 100) * barW));
+  rrect(barX, barY, fillW, barH, 6);
+  var pGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+  pGrad.addColorStop(0, "#4f46e5");
+  pGrad.addColorStop(1, "#fb7185");
+  ctx.fillStyle = pGrad;
+  ctx.fill();
+
+  ctx.fillStyle = "#64748b";
+  ctx.font = "600 20px 'Plus Jakarta Sans','Microsoft YaHei',sans-serif";
+  ctx.fillText(buildCountdownHint(item, meta), 118, 424);
+
+  var blob = await canvasToBlob(cv, "image/png", 1);
+  downloadBlobFile(blob, "countdown-" + String(item.title || "card").replace(/[\\/:*?"<>|]/g, "_") + ".png");
+}
+
+function getSortedCountdowns() {
+  return countdowns.map(function(item) {
+    return { item: item, meta: calcCountdownMeta(item) };
+  }).toSorted(function(a, b) {
+    var aPin = a.item.pinned ? 1 : 0;
+    var bPin = b.item.pinned ? 1 : 0;
+    if (aPin !== bPin) return bPin - aPin;
+    var aPast = a.meta.status === "past" ? 1 : 0;
+    var bPast = b.meta.status === "past" ? 1 : 0;
+    if (aPast !== bPast) return aPast - bPast;
+    if (aPast === 0) return a.meta.diffDays - b.meta.diffDays;
+    return Math.abs(a.meta.diffDays) - Math.abs(b.meta.diffDays);
+  });
 }
 
 function loadCountdowns() {
@@ -9013,8 +9689,8 @@ function loadCountdowns() {
   } catch (e) {}
   var now = new Date();
   countdowns = [
-    { id: "cd_payday", title: "本月发薪日", date: now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-15", tag: "发薪", repeat: "monthly" },
-    { id: "cd_newyear", title: "新年倒计时", date: (now.getFullYear() + 1) + "-01-01", tag: "旅行", repeat: "yearly" }
+    { id: "cd_payday", emoji: "💰", title: "本月发薪日", date: now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-15", tag: "发薪", repeat: "monthly", note: "又到发工资啦", pinned: false },
+    { id: "cd_newyear", emoji: "🎆", title: "新年倒计时", date: (now.getFullYear() + 1) + "-01-01", tag: "节日", repeat: "yearly", note: "新的一年一起加油", pinned: false }
   ];
 }
 
@@ -9023,12 +9699,38 @@ function saveCountdowns() {
   if (typeof markLocalDataDirty === "function") markLocalDataDirty();
 }
 
+function updateCalendarProgressPill() {
+  var pill = document.getElementById("cdTimeProgressPill");
+  if (!pill) return;
+  var info = calcCalendarProgress(cdCalMode);
+  pill.textContent = info.label;
+}
+
+function updateLiveCountdownClocks() {
+  if (activeAppId !== "home" || document.hidden) return;
+  var now = new Date();
+  document.querySelectorAll("#homeCountdownList [data-cd-live-date]").forEach(function(el) {
+    var dStr = el.getAttribute("data-cd-live-date");
+    if (dStr) el.textContent = formatCountdownLiveClock(dStr, now);
+  });
+}
+
+function startCdLiveClock() {
+  if (cdLiveTimer) return;
+  cdLiveTimer = setInterval(updateLiveCountdownClocks, 1000);
+}
+
 function renderCountdowns() {
+  updateCalendarProgressPill();
   var listEl = document.getElementById("homeCountdownList");
   var badge = document.getElementById("cdCountBadge");
+  var pager = document.getElementById("cdPager");
+  var pageText = document.getElementById("cdPageText");
   if (badge) badge.textContent = countdowns.length ? String(countdowns.length) : "";
   if (!listEl) return;
+
   if (!countdowns.length) {
+    if (pager) pager.hidden = true;
     var empty = document.createElement("div");
     empty.className = "empty-state";
     empty.style.padding = "14px 8px";
@@ -9036,114 +9738,473 @@ function renderCountdowns() {
     listEl.replaceChildren(empty);
     return;
   }
-  var sorted = countdowns.map(function(item) {
-    return { item: item, meta: calcCountdownMeta(item) };
-  }).toSorted(function(a, b) {
-    var aPast = a.meta.status === "past" ? 1 : 0;
-    var bPast = b.meta.status === "past" ? 1 : 0;
-    if (aPast !== bPast) return aPast - bPast;
-    if (aPast === 0) return a.meta.diffDays - b.meta.diffDays;
-    return Math.abs(a.meta.diffDays) - Math.abs(b.meta.diffDays);
-  });
 
+  var sorted = getSortedCountdowns();
   var cdCard = document.getElementById("homeCountdownCard");
   var cdSz = (cdCard && cdCard.getAttribute("data-size")) || "m";
-  var cdMax = cdSz === "s" ? 1 : (cdSz === "m" ? 2 : 5);
+  var perPage = cdSz === "s" ? 1 : (cdSz === "m" ? 2 : sorted.length);
+  var totalPages = Math.max(1, Math.ceil(sorted.length / perPage));
+  if (cdPageIndex >= totalPages) cdPageIndex = totalPages - 1;
+  if (cdPageIndex < 0) cdPageIndex = 0;
+
+  if (pager && pageText) {
+    pager.hidden = totalPages <= 1;
+    pageText.textContent = (cdPageIndex + 1) + "/" + totalPages;
+  }
+
+  var slice = sorted.slice(cdPageIndex * perPage, (cdPageIndex + 1) * perPage);
+  var hasToday = false;
+  var hasLiveClock = false;
+  var now = new Date();
   var frag = document.createDocumentFragment();
-  sorted.slice(0, cdMax).forEach(function(pair) {
+
+  slice.forEach(function(pair) {
     var it = pair.item;
     var meta = pair.meta;
-    var row = document.createElement("div");
-    row.className = "cd-item";
+    if (meta.status === "today") hasToday = true;
 
+    var row = document.createElement("div");
+    row.className = "cd-item" + (it.pinned ? " is-pinned" : "");
+    row.setAttribute("role", "button");
+    row.tabIndex = 0;
+    row.title = "点击编辑「" + (it.title || "") + "」或查看详情";
+    row.addEventListener("click", function() { openCountdownDialog(it.id); });
+    row.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCountdownDialog(it.id); }
+    });
+
+    // Top row: emoji + tag + pin + title
     var left = document.createElement("div");
     left.className = "cd-item-left";
     var titleRow = document.createElement("div");
     titleRow.className = "cd-item-title-row";
+
+    var em = document.createElement("span");
+    em.className = "cd-emoji";
+    em.textContent = getCdEmoji(it);
+    titleRow.appendChild(em);
+
+    if (it.pinned) {
+      var pin = document.createElement("span");
+      pin.className = "cd-pin-mark";
+      pin.title = "已置顶";
+      pin.textContent = "📌";
+      titleRow.appendChild(pin);
+    }
+
     var tag = document.createElement("span");
     tag.className = "cd-tag";
     tag.setAttribute("data-tag", it.tag || "目标");
     tag.textContent = it.tag || "目标";
+    titleRow.appendChild(tag);
+
     var title = document.createElement("span");
     title.className = "cd-item-title";
     title.textContent = it.title || "未命名";
-    titleRow.appendChild(tag);
     titleRow.appendChild(title);
 
     var metaEl = document.createElement("div");
     metaEl.className = "cd-item-meta";
     var repLabel = it.repeat === "monthly" ? " · 每月" : (it.repeat === "yearly" ? " · 每年" : "");
-    metaEl.textContent = meta.nextDateStr + repLabel;
+    metaEl.textContent = meta.nextDateStr + " " + meta.weekday + repLabel;
+
     left.appendChild(titleRow);
     left.appendChild(metaEl);
 
+    if (cdSz === "l") {
+      var hint = document.createElement("div");
+      hint.className = "cd-milestone-hint";
+      hint.textContent = buildCountdownHint(it, meta);
+      left.appendChild(hint);
+    }
+
+    // Cycle progress bar
+    var progTrack = document.createElement("div");
+    progTrack.className = "cd-prog-track";
+    var progFill = document.createElement("div");
+    progFill.className = "cd-prog-fill" + (meta.status === "today" ? " is-today" : (meta.status === "past" ? " is-past" : ""));
+    progFill.style.width = meta.progressPct + "%";
+    progTrack.appendChild(progFill);
+
+    // Bottom / Right row: badge + optional live HH:MM:SS + quick actions
     var right = document.createElement("div");
     right.className = "cd-item-right";
-    var days = document.createElement("span");
+
+    var daysStack = document.createElement("div");
+    daysStack.className = "cd-days-stack";
+
+    var days = document.createElement(meta.status === "today" ? "button" : "span");
+    if (meta.status === "today") days.type = "button";
     days.className = "cd-badge-days" + (meta.status === "today" ? " cd-today" : (meta.status === "past" ? " cd-past" : ""));
-    if (meta.status === "today") days.textContent = "就是今天";
-    else if (meta.status === "upcoming") days.textContent = "还有 " + meta.diffDays + " 天";
-    else days.textContent = "已过 " + Math.abs(meta.diffDays) + " 天";
+    if (meta.status === "today") {
+      days.textContent = "🎉 今天!";
+      days.title = "点击放礼花庆祝";
+      days.addEventListener("click", function(e) {
+        e.stopPropagation();
+        launchConfettiBurst(days);
+      });
+    } else if (meta.status === "upcoming") {
+      days.textContent = "还有 " + meta.diffDays + " 天";
+    } else {
+      days.textContent = "已过 " + Math.abs(meta.diffDays) + " 天";
+    }
+    daysStack.appendChild(days);
+
+    if (meta.status === "upcoming" && meta.diffDays >= 1 && meta.diffDays <= 7) {
+      hasLiveClock = true;
+      var lc = document.createElement("span");
+      lc.className = "cd-live-clock";
+      lc.setAttribute("data-cd-live-date", meta.nextDateStr);
+      lc.textContent = formatCountdownLiveClock(meta.nextDateStr, now);
+      daysStack.appendChild(lc);
+    }
+
+    var acts = document.createElement("div");
+    acts.className = "cd-item-actions";
+
+    var editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "cd-act-btn";
+    editBtn.title = "编辑";
+    editBtn.setAttribute("aria-label", "编辑 " + (it.title || ""));
+    editBtn.textContent = "✎";
+    editBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      openCountdownDialog(it.id);
+    });
 
     var del = document.createElement("button");
     del.type = "button";
-    del.className = "cd-del-btn";
+    del.className = "cd-act-btn cd-del-btn";
+    del.title = "删除";
     del.setAttribute("aria-label", "删除 " + (it.title || ""));
     del.textContent = "×";
-    del.addEventListener("click", function() {
+    del.addEventListener("click", function(e) {
+      e.stopPropagation();
       countdowns = countdowns.filter(function(x) { return x.id !== it.id; });
       saveCountdowns();
       renderCountdowns();
     });
 
-    right.appendChild(days);
-    right.appendChild(del);
+    acts.appendChild(editBtn);
+    acts.appendChild(del);
+
+    right.appendChild(daysStack);
+    right.appendChild(acts);
+
     row.appendChild(left);
+    row.appendChild(progTrack);
     row.appendChild(right);
     frag.appendChild(row);
   });
+
   listEl.replaceChildren(frag);
+  if (hasLiveClock) startCdLiveClock();
+  if (hasToday && !cdTodayAutoCelebrated) {
+    cdTodayAutoCelebrated = true;
+    setTimeout(function() {
+      var card = document.getElementById("homeCountdownCard");
+      if (activeAppId === "home" && card) launchConfettiBurst(card);
+    }, 650);
+  }
 }
 
-function openCountdownDialog() {
+function getDraftCountdownFromDialog() {
+  return {
+    id: (document.getElementById("cdEditIdInput").value || "").trim(),
+    emoji: (document.getElementById("cdEmojiInput").value || "").trim() || "🎯",
+    title: (document.getElementById("cdTitleInput").value || "").trim() || "未命名",
+    date: (document.getElementById("cdDateInput").value || "").trim(),
+    tag: document.getElementById("cdTagSelect").value || "目标",
+    repeat: document.getElementById("cdRepeatSelect").value || "none",
+    note: (document.getElementById("cdNoteInput").value || "").trim(),
+    pinned: !!document.getElementById("cdPinCheck").checked
+  };
+}
+
+function updateCountdownDialogInsight() {
+  var box = document.getElementById("cdInsightBox");
+  if (!box) return;
+  var draft = getDraftCountdownFromDialog();
+  if (!parseLocalDateParts(draft.date)) {
+    box.textContent = "选择日期后自动计算工作日、星期几与百日里程碑";
+    return;
+  }
+  var meta = calcCountdownMeta(draft);
+  var line = "";
+  if (meta.status === "today") {
+    line = "🎉 就是今天（" + meta.weekday + "）！点下方「放礼花」或生成纪念卡分享吧。";
+  } else if (meta.status === "upcoming") {
+    line = "距 " + meta.nextDateStr + "（" + meta.weekday + "）还有 " + meta.diffDays + " 天 · 当前进度 " + meta.progressPct + "%";
+    if (meta.diffDays <= 365) {
+      line += " · " + meta.workdaysLeft + " 个工作日 / " + meta.weekendsLeft + " 个休息日";
+    }
+    if (meta.anniversaryNum > 0) line += " · 第 " + meta.anniversaryNum + " 周年";
+  } else {
+    line = "自 " + draft.date + " 已过去 " + meta.elapsedDays + " 天（约 " + (meta.elapsedDays * 24) + " 小时）";
+    if (meta.nextMilestone) {
+      line += " · 距第 " + meta.nextMilestone.targetDays + " 天还有 " + meta.nextMilestone.daysUntil + " 天（" + meta.nextMilestone.dateStr + "）";
+    }
+  }
+  box.textContent = line;
+}
+
+function syncEmojiPickerHighlight() {
+  var val = (document.getElementById("cdEmojiInput").value || "").trim();
+  document.querySelectorAll("#cdEmojiPicker .cd-emoji-btn").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-emoji") === val);
+  });
+}
+
+function openCountdownDialog(editId) {
   var dialog = document.getElementById("countdownDialog");
-  var dateInput = document.getElementById("cdDateInput");
+  var titleEl = document.getElementById("cdDialogTitle");
+  var editIdIn = document.getElementById("cdEditIdInput");
+  var emojiIn = document.getElementById("cdEmojiInput");
+  var nameIn = document.getElementById("cdTitleInput");
+  var dateIn = document.getElementById("cdDateInput");
+  var tagSel = document.getElementById("cdTagSelect");
+  var repSel = document.getElementById("cdRepeatSelect");
+  var noteIn = document.getElementById("cdNoteInput");
+  var pinCheck = document.getElementById("cdPinCheck");
+  var saveBtn = document.getElementById("cdSaveBtn");
+  var delBtn = document.getElementById("cdDeleteInDialogBtn");
+  var presetRow = document.getElementById("cdPresetRow");
+  var stEl = document.getElementById("cdDialogStatus");
   if (!dialog || typeof dialog.showModal !== "function") return;
-  if (dateInput && !dateInput.value) dateInput.value = todayIso();
+  if (stEl) stEl.textContent = "";
+
+  var existing = editId ? countdowns.find(function(x) { return x.id === editId; }) : null;
+  if (existing) {
+    if (titleEl) titleEl.textContent = "编辑纪念日 / 倒数日";
+    if (saveBtn) saveBtn.textContent = "保存修改";
+    if (delBtn) delBtn.hidden = false;
+    if (presetRow) presetRow.hidden = true;
+    editIdIn.value = existing.id;
+    emojiIn.value = getCdEmoji(existing);
+    nameIn.value = existing.title || "";
+    dateIn.value = existing.date || todayIso();
+    tagSel.value = existing.tag || "目标";
+    repSel.value = existing.repeat || "none";
+    noteIn.value = existing.note || "";
+    pinCheck.checked = !!existing.pinned;
+  } else {
+    if (titleEl) titleEl.textContent = "添加纪念日 / 倒数日";
+    if (saveBtn) saveBtn.textContent = "保存倒数日";
+    if (delBtn) delBtn.hidden = true;
+    if (presetRow) presetRow.hidden = false;
+    editIdIn.value = "";
+    emojiIn.value = "🎯";
+    nameIn.value = "";
+    dateIn.value = todayIso();
+    tagSel.value = "目标";
+    repSel.value = "none";
+    noteIn.value = "";
+    pinCheck.checked = false;
+  }
+  tagSel.dispatchEvent(new Event("change", { bubbles: true }));
+  repSel.dispatchEvent(new Event("change", { bubbles: true }));
+  syncEmojiPickerHighlight();
+  updateCountdownDialogInsight();
+
   if (!dialog.open) dialog.showModal();
-  setTimeout(function() {
-    var ti = document.getElementById("cdTitleInput");
-    if (ti) ti.focus();
-  }, 15);
+  setTimeout(function() { if (nameIn) nameIn.focus(); }, 15);
+}
+
+function getNextFridayIso() {
+  var d = new Date();
+  var add = (5 - d.getDay() + 7) % 7;
+  if (add === 0) add = 7;
+  d.setDate(d.getDate() + add);
+  return formatLocalIsoDate(d);
 }
 
 function initCountdownModule() {
   loadCountdowns();
   renderCountdowns();
+
   var dialog = document.getElementById("countdownDialog");
   enableDialogBackdropFallback(dialog);
+
   var addBtn = document.getElementById("cdAddBtn");
-  if (addBtn) addBtn.addEventListener("click", openCountdownDialog);
+  if (addBtn) addBtn.addEventListener("click", function(e) { e.stopPropagation(); openCountdownDialog(null); });
+
+  var calPill = document.getElementById("cdTimeProgressPill");
+  if (calPill) {
+    calPill.addEventListener("click", function(e) {
+      e.stopPropagation();
+      cdCalMode = cdCalMode === "year" ? "month" : (cdCalMode === "month" ? "week" : "year");
+      updateCalendarProgressPill();
+    });
+  }
+
+  var prevBtn = document.getElementById("cdPrevBtn");
+  var nextBtn = document.getElementById("cdNextBtn");
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var cdCard = document.getElementById("homeCountdownCard");
+      var cdSz = (cdCard && cdCard.getAttribute("data-size")) || "m";
+      var per = cdSz === "s" ? 1 : (cdSz === "m" ? 2 : Math.max(1, countdowns.length));
+      var total = Math.max(1, Math.ceil(countdowns.length / per));
+      cdPageIndex = (cdPageIndex - 1 + total) % total;
+      renderCountdowns();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var cdCard = document.getElementById("homeCountdownCard");
+      var cdSz = (cdCard && cdCard.getAttribute("data-size")) || "m";
+      var per = cdSz === "s" ? 1 : (cdSz === "m" ? 2 : Math.max(1, countdowns.length));
+      var total = Math.max(1, Math.ceil(countdowns.length / per));
+      cdPageIndex = (cdPageIndex + 1) % total;
+      renderCountdowns();
+    });
+  }
+
+  // Populate quick emoji picker
+  var emojiPicker = document.getElementById("cdEmojiPicker");
+  if (emojiPicker) {
+    var ef = document.createDocumentFragment();
+    CD_EMOJI_CHOICES.forEach(function(em) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cd-emoji-btn";
+      btn.setAttribute("data-emoji", em);
+      btn.textContent = em;
+      btn.addEventListener("click", function() {
+        document.getElementById("cdEmojiInput").value = em;
+        syncEmojiPickerHighlight();
+      });
+      ef.appendChild(btn);
+    });
+    emojiPicker.replaceChildren(ef);
+  }
+
+  // Populate fun one-click presets
+  var presetRow = document.getElementById("cdPresetRow");
+  if (presetRow) {
+    var now = new Date();
+    var presets = [
+      { label: "💰 每月发薪日", emoji: "💰", title: "本月发薪日", tag: "发薪", repeat: "monthly", date: now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-15", note: "犒劳一下自己" },
+      { label: "🏖️ 下个周五", emoji: "🏖️", title: "快乐周五", tag: "节日", repeat: "none", date: getNextFridayIso(), note: "准备迎接周末！" },
+      { label: "🎂 生日", emoji: "🎂", title: "生日快乐", tag: "生日", repeat: "yearly", date: todayIso(), note: "提前准备礼物和蛋糕" },
+      { label: "❤️ 恋爱纪念", emoji: "❤️", title: "在一起纪念日", tag: "恋爱", repeat: "yearly", date: todayIso(), note: "记录每一次心动" },
+      { label: "🎆 跨年", emoji: "🎆", title: "新年倒计时", tag: "节日", repeat: "yearly", date: (now.getFullYear() + 1) + "-01-01", note: "迎接新的一年" },
+      { label: "🎯 目标冲刺", emoji: "🎯", title: "目标截止日", tag: "目标", repeat: "none", date: formatLocalIsoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30)), note: "保持节奏稳步推进" }
+    ];
+    var pf = document.createDocumentFragment();
+    presets.forEach(function(p) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "cd-preset-chip";
+      chip.textContent = p.label;
+      chip.addEventListener("click", function() {
+        document.getElementById("cdEmojiInput").value = p.emoji;
+        document.getElementById("cdTitleInput").value = p.title;
+        document.getElementById("cdDateInput").value = p.date;
+        document.getElementById("cdNoteInput").value = p.note;
+        var ts = document.getElementById("cdTagSelect");
+        var rs = document.getElementById("cdRepeatSelect");
+        ts.value = p.tag; rs.value = p.repeat;
+        ts.dispatchEvent(new Event("change", { bubbles: true }));
+        rs.dispatchEvent(new Event("change", { bubbles: true }));
+        syncEmojiPickerHighlight();
+        updateCountdownDialogInsight();
+      });
+      pf.appendChild(chip);
+    });
+    presetRow.replaceChildren(pf);
+  }
+
+  ["cdEmojiInput", "cdTitleInput", "cdDateInput", "cdTagSelect", "cdRepeatSelect", "cdNoteInput"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", function() {
+      if (id === "cdEmojiInput") syncEmojiPickerHighlight();
+      updateCountdownDialogInsight();
+    });
+    el.addEventListener("change", updateCountdownDialogInsight);
+  });
+
   var form = document.getElementById("cdForm");
   if (form) {
     form.addEventListener("submit", function(e) {
       e.preventDefault();
-      var title = (document.getElementById("cdTitleInput").value || "").trim();
-      var date = (document.getElementById("cdDateInput").value || "").trim();
-      var tag = document.getElementById("cdTagSelect").value || "目标";
-      var repeat = document.getElementById("cdRepeatSelect").value || "none";
-      if (!title || !parseLocalDateParts(date)) return;
-      countdowns.push({
-        id: "cd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        title: title,
-        date: date,
-        tag: tag,
-        repeat: repeat
-      });
+      var draft = getDraftCountdownFromDialog();
+      if (!draft.title || !parseLocalDateParts(draft.date)) return;
+      if (draft.id) {
+        var idx = countdowns.findIndex(function(x) { return x.id === draft.id; });
+        if (idx !== -1) {
+          countdowns[idx] = Object.assign({}, countdowns[idx], {
+            emoji: draft.emoji,
+            title: draft.title,
+            date: draft.date,
+            tag: draft.tag,
+            repeat: draft.repeat,
+            note: draft.note,
+            pinned: draft.pinned
+          });
+        }
+      } else {
+        countdowns.push({
+          id: "cd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          emoji: draft.emoji,
+          title: draft.title,
+          date: draft.date,
+          tag: draft.tag,
+          repeat: draft.repeat,
+          note: draft.note,
+          pinned: draft.pinned,
+          createdAt: Date.now()
+        });
+      }
       saveCountdowns();
       renderCountdowns();
-      form.reset();
       if (dialog && dialog.open) dialog.close();
+    });
+  }
+
+  var delInDlg = document.getElementById("cdDeleteInDialogBtn");
+  if (delInDlg) {
+    delInDlg.addEventListener("click", function() {
+      var editId = (document.getElementById("cdEditIdInput").value || "").trim();
+      if (!editId) return;
+      countdowns = countdowns.filter(function(x) { return x.id !== editId; });
+      saveCountdowns();
+      renderCountdowns();
+      if (dialog && dialog.open) dialog.close();
+    });
+  }
+
+  var celebBtn = document.getElementById("cdCelebrateBtn");
+  if (celebBtn) celebBtn.addEventListener("click", function() { launchConfettiBurst(celebBtn); });
+
+  var copyBtn = document.getElementById("cdCopyTextBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function() {
+      var draft = getDraftCountdownFromDialog();
+      copyTextWithNotice(buildCountdownShareText(draft), document.getElementById("cdDialogStatus"), "已复制趣味文案，快去发朋友圈或好友吧！");
+    });
+  }
+
+  var shareBtn = document.getElementById("cdSharePngBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async function() {
+      var draft = getDraftCountdownFromDialog();
+      var st = document.getElementById("cdDialogStatus");
+      if (!parseLocalDateParts(draft.date)) {
+        if (st) st.textContent = "请先选择有效日期";
+        return;
+      }
+      if (st) st.textContent = "正在渲染纪念卡 PNG...";
+      try {
+        await exportCountdownCardPng(draft);
+        if (st) st.textContent = "✓ 已生成并下载毛玻璃纪念卡 PNG";
+      } catch (err) {
+        if (st) st.textContent = "生成失败：" + err.message;
+      }
     });
   }
 }
