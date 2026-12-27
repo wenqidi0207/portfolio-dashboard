@@ -239,7 +239,7 @@
       font-family: inherit;
       font-weight: 600;
       cursor: pointer;
-      transition: all .18s var(--ease-smooth);
+      transition: background-color .18s var(--spring, cubic-bezier(.32,.72,0,1)), border-color .18s var(--spring, cubic-bezier(.32,.72,0,1)), color .18s var(--spring, cubic-bezier(.32,.72,0,1)), transform .18s var(--spring, cubic-bezier(.32,.72,0,1)), box-shadow .18s var(--spring, cubic-bezier(.32,.72,0,1));
     }
     .refresh-btn, .header-pill-btn {
       height: 34px;
@@ -479,7 +479,7 @@
       font-weight: 600;
       padding: 5px 10px;
       cursor: pointer;
-      transition: all .15s var(--ease-smooth);
+      transition: background-color .16s var(--spring, cubic-bezier(.32,.72,0,1)), color .16s var(--spring, cubic-bezier(.32,.72,0,1)), box-shadow .16s var(--spring, cubic-bezier(.32,.72,0,1)), transform .16s var(--spring, cubic-bezier(.32,.72,0,1));
     }
     .range-btn:hover { color: var(--text); }
     .range-btn.active {
@@ -1863,6 +1863,48 @@
     }
     ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--text-dim) 58%, transparent); background-clip: padding-box; }
     ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+    /* === Apple Design Layer (emilkowalski apple-design skill) === */
+    :root {
+      --spring: cubic-bezier(.32, .72, 0, 1);
+      --press: transform 100ms ease-out;
+    }
+    html { -webkit-tap-highlight-color: transparent; }
+    body { font-optical-sizing: auto; }
+    button, [role="button"], .refresh-btn, .theme-btn, .star-btn, .fx-market-refresh,
+    .header-pill-btn, .range-btn, .toggle-btn {
+      touch-action: manipulation;
+    }
+    button:active, [role="button"]:active, .refresh-btn:active, .theme-btn:active,
+    .header-pill-btn:active, .range-btn:active, .toggle-btn:active {
+      transform: scale(.97);
+      transition: var(--press);
+    }
+    .summary-card .value, .summary-card.hero .value { letter-spacing: -.028em; line-height: 1.08; }
+    .summary-card .label, .section-label { letter-spacing: .02em; }
+    body.tab-hidden *, body.tab-hidden *::before, body.tab-hidden *::after { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .market-pill.open .market-pill-dot { animation: none !important; }
+      button:active, [role="button"]:active { transform: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .summary-card, .profit-trend-frame, .allocation-panel, .holding-stack-card,
+      .stock-card, .fx-converter-card, .fx-market-board, .holdings-table-wrap {
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      }
+      :root { --card: rgba(255,255,255,.97); --card-subtle: rgba(248,250,252,.96); --text: #0f172a; --text-dim: #475569; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --card: rgba(22,26,40,.97); --card-subtle: rgba(30,36,56,.96); --text: #f8fafc; --text-dim: #b4c0d4; }
+      }
+      :root[data-theme="dark"] { --card: rgba(22,26,40,.97); --card-subtle: rgba(30,36,56,.96); --text: #f8fafc; --text-dim: #b4c0d4; }
+    }
+    @media (prefers-contrast: more) {
+      :root { --border: rgba(15,23,42,.48); --text: #020617; --text-dim: #2f3d55; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --border: rgba(255,255,255,.55); --text: #ffffff; --text-dim: #d5deee; }
+      }
+      :root[data-theme="dark"] { --border: rgba(255,255,255,.55); --text: #ffffff; --text-dim: #d5deee; }
+    }
   </style>
 </head>
 <body>
@@ -4075,6 +4117,9 @@ window.addEventListener("message", function(event) {
   } else if (msg.type === "workbench-ping-height") {
     postEmbedHeight(true);
   }
+});
+document.addEventListener("visibilitychange", function() {
+  document.body.classList.toggle("tab-hidden", document.hidden);
 });
   </script>
 </body>

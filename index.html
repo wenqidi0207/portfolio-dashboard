@@ -792,7 +792,7 @@
       align-items: center;
       gap: 5px;
       text-decoration: none;
-      transition: all .15s;
+      transition: background-color .18s var(--spring), color .18s var(--spring), border-color .18s var(--spring), box-shadow .18s var(--spring), transform .18s var(--spring);
       white-space: nowrap;
     }
     .card-pill-btn:hover {
@@ -1024,7 +1024,7 @@
       border: 1px solid var(--glass-border);
       text-decoration: none;
       color: var(--text);
-      transition: all .16s var(--ease-smooth);
+      transition: background-color .18s var(--spring), border-color .18s var(--spring), transform .18s var(--spring), box-shadow .18s var(--spring);
     }
     .sub-row:hover {
       background: var(--glass-strong);
@@ -1473,7 +1473,7 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all .15s;
+      transition: background-color .18s var(--spring), color .18s var(--spring), border-color .18s var(--spring), transform .18s var(--spring);
     }
     .rss-feed-pill:hover { border-color: var(--glass-border-hover); }
     .rss-feed-pill.active {
@@ -1770,7 +1770,7 @@
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      transition: all .16s;
+      transition: background-color .18s var(--spring), border-color .18s var(--spring), box-shadow .18s var(--spring), transform .18s var(--spring);
     }
     .pdf-preset-card:hover { border-color: var(--glass-border-hover); }
     .pdf-preset-card.active {
@@ -1943,7 +1943,7 @@
       color: var(--text);
       font-family: inherit;
       cursor: pointer;
-      transition: all .15s;
+      transition: background-color .18s var(--spring), border-color .18s var(--spring), transform .18s var(--spring);
     }
     .note-item:hover { background: var(--glass-subtle); }
     .note-item.active {
@@ -2338,7 +2338,6 @@
       will-change: transform;
     }
     .wb-brand-icon {
-      animation: brandAura 4s ease-in-out infinite alternate;
       transition: transform .28s var(--ease-smooth);
     }
     .wb-brand:hover .wb-brand-icon {
@@ -4272,28 +4271,194 @@
     .ios-widget, .glass-card, .airport-row, .todo-row, .rss-mini-row, .link-card {
       touch-action: manipulation;
     }
-    /* 1. Response: pointer-down feedback everywhere */
+    /* 1. Response: pointer-down feedback strictly on interactive controls */
     button:active, [role="button"]:active, .card-pill-btn:active,
-    .hero-btn-dark:active, .hero-btn-glass:active, .wb-nav-tab:active {
+    .hero-btn-dark:active, .hero-btn-glass:active, .wb-nav-tab:active,
+    .wg-dock-tile:active, .rss-mini-row:active, .sub-row:active, .cd-item:active {
       transform: scale(.97);
       transition: var(--press);
     }
-    .ios-widget:active, .glass-card:active { transform: scale(.995); transition: var(--press); }
     /* 2. Springs: interruptible transitions from current value */
-    .lg-nav-glider { transition: transform .38s var(--spring), width .38s var(--spring), opacity .2s ease-out; }
+    .lg-nav-glider, .lg-seg-glider { transition: transform .38s var(--spring), width .38s var(--spring), opacity .2s ease-out; }
     .ios-widget, .glass-card { transition: transform .35s var(--spring), box-shadow .35s var(--spring); }
-    dialog.cmd-dialog[open] {
-      animation: appleMaterialize .38s var(--spring) both;
+
+    /* Symmetric dialog materialize enter & exit anchored to trigger (§7, §12) */
+    dialog.cmd-dialog {
+      opacity: 0;
+      transform: scale(.94) translateY(8px);
+      filter: blur(10px) saturate(140%);
       transform-origin: var(--dialog-origin, 50% 42%);
+      transition:
+        opacity .26s var(--spring),
+        transform .34s var(--spring),
+        filter .28s var(--spring),
+        display .26s allow-discrete,
+        overlay .26s allow-discrete;
+      backdrop-filter: blur(44px) saturate(170%);
+      -webkit-backdrop-filter: blur(44px) saturate(170%);
     }
-    dialog.cmd-dialog[open]::backdrop { animation: appleScrim .3s ease-out both; }
-    @keyframes appleMaterialize {
-      from { opacity: 0; transform: scale(.92) translateY(10px); filter: blur(14px) saturate(160%); }
-      to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0) saturate(100%); }
+    dialog.cmd-dialog[open] {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0) saturate(100%);
+      animation: none;
     }
-    @keyframes appleScrim { from { opacity: 0; } to { opacity: 1; } }
+    @starting-style {
+      dialog.cmd-dialog[open] {
+        opacity: 0;
+        transform: scale(.94) translateY(8px);
+        filter: blur(10px) saturate(140%);
+      }
+    }
+    dialog.cmd-dialog::backdrop {
+      background: rgba(5, 6, 12, 0);
+      backdrop-filter: blur(0px);
+      transition:
+        background .26s ease-out,
+        backdrop-filter .26s ease-out,
+        display .26s allow-discrete,
+        overlay .26s allow-discrete;
+    }
+    dialog.cmd-dialog[open]::backdrop {
+      background: rgba(5, 6, 12, 0.44);
+      backdrop-filter: blur(8px);
+      animation: none;
+    }
+    @starting-style {
+      dialog.cmd-dialog[open]::backdrop {
+        background: rgba(5, 6, 12, 0);
+        backdrop-filter: blur(0px);
+      }
+    }
+    /* Dim to focus: subtly push background shell back when a modal opens (§12) */
+    .wb-container {
+      transition: transform .36s var(--spring), filter .32s ease-out;
+      transform-origin: 50% 28vh;
+    }
+    body:has(dialog.cmd-dialog[open]) .wb-container {
+      transform: scale(.992);
+    }
+
+    /* Soft Scroll-Edge Haze & Context-Aware Floating Chrome Shadow (§12) */
+    .wb-scroll-edge {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 82px;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity .28s ease-out;
+      background: linear-gradient(180deg, rgba(231, 237, 248, 0.86) 0%, rgba(231, 237, 248, 0.34) 55%, transparent 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+    }
+    :root[data-theme="dark"] .wb-scroll-edge {
+      background: linear-gradient(180deg, rgba(8, 11, 20, 0.88) 0%, rgba(8, 11, 20, 0.36) 55%, transparent 100%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .wb-scroll-edge {
+        background: linear-gradient(180deg, rgba(8, 11, 20, 0.88) 0%, rgba(8, 11, 20, 0.36) 55%, transparent 100%);
+      }
+    }
+    body.is-scrolled .wb-scroll-edge { opacity: 1; }
+    body.is-scrolled .wb-pill-nav,
+    body.is-scrolled .wb-brand,
+    body.is-scrolled .wb-clock-pill,
+    body.is-scrolled .wb-circle-btn {
+      box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.20), 0 2px 6px rgba(15, 23, 42, 0.08), var(--glass-rim);
+    }
+    :root[data-theme="dark"] body.is-scrolled .wb-pill-nav,
+    :root[data-theme="dark"] body.is-scrolled .wb-brand,
+    :root[data-theme="dark"] body.is-scrolled .wb-clock-pill,
+    :root[data-theme="dark"] body.is-scrolled .wb-circle-btn {
+      box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.42), var(--glass-rim);
+    }
+
+    /* Sliding Liquid Glass Segmented Glider for sub-tabs */
+    .wb-subtabs, .pdf-subtabs { position: relative; isolation: isolate; }
+    .lg-seg-glider {
+      position: absolute;
+      left: 0;
+      top: 5px;
+      height: calc(100% - 10px);
+      width: 0;
+      border-radius: 999px;
+      background: var(--lg-droplet-bg);
+      box-shadow: var(--lg-droplet-shadow);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
+    .lg-seg-glider.is-ready { opacity: 1; }
+    .has-seg-glider .wb-subtab,
+    .has-seg-glider .wb-nav-tab { position: relative; z-index: 1; }
+    .has-seg-glider .wb-subtab.active,
+    .has-seg-glider .wb-nav-tab.active {
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--lg-droplet-fg);
+    }
+
+    /* Floating Liquid Glass Undo Toast (Agency & Forgiveness, §16) */
+    .wb-undo-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 140;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      max-width: min(440px, calc(100vw - 28px));
+      padding: 10px 10px 10px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      font-size: 13px;
+      font-weight: 600;
+      touch-action: none;
+      opacity: 0;
+      transform: translate(-50%, 18px) scale(.94);
+      transition: transform .36s var(--spring), opacity .22s ease-out;
+      pointer-events: none;
+    }
+    .wb-undo-toast.is-open {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      pointer-events: auto;
+    }
+    .wb-undo-toast.is-dragging { transition: none; }
+    .wb-undo-msg {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wb-undo-btn {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6366f1, #818cf8);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px -4px rgba(99, 102, 241, 0.72);
+    }
+    .wb-undo-btn:hover { filter: brightness(1.08); }
+    @media (max-width: 640px) {
+      .wb-undo-toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+    }
+
     /* 3. Materials & depth: bigger surfaces thicker; vibrancy text on glass */
-    dialog.cmd-dialog { backdrop-filter: blur(44px) saturate(170%); -webkit-backdrop-filter: blur(44px) saturate(170%); }
     #wbPillNav { backdrop-filter: blur(36px) saturate(170%); -webkit-backdrop-filter: blur(36px) saturate(170%); }
     .wb-nav-label { font-weight: 650; letter-spacing: .015em; }
     .card-count, .owner-stat-label { font-weight: 600; letter-spacing: .02em; }
@@ -4306,28 +4471,47 @@
     /* 6. Performance: pause work in hidden views / hidden tab */
     .wb-view[hidden] *, .wb-view[hidden] *::before, .wb-view[hidden] *::after { animation-play-state: paused !important; }
     body.tab-hidden *, body.tab-hidden *::before, body.tab-hidden *::after { animation-play-state: paused !important; }
-    /* 5. Reduced motion / transparency / contrast */
+    /* 5. Reduced motion / transparency / contrast (dark-mode parity, §14) */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .12s !important;
-        transition-property: opacity, color, background-color !important;
+      body::before,
+      .wb-ambient-dot,
+      .wb-view:not([hidden]),
+      .todo-row,
+      .rss-card,
+      .rss-mini-row,
+      .todo-progress-fill,
+      #todoDonutWrap svg circle,
+      .ios-widget-grid.is-editing .ios-widget {
+        animation: none !important;
       }
-      dialog.cmd-dialog[open] { animation: appleScrim .15s ease both; transform: none; filter: none; }
-      button:active, .ios-widget:active, .glass-card:active { transform: none; }
+      dialog.cmd-dialog {
+        transform: none !important;
+        filter: none !important;
+        transition: opacity .15s ease, display .15s allow-discrete, overlay .15s allow-discrete;
+      }
+      dialog.cmd-dialog[open] { transform: none !important; filter: none !important; }
+      body:has(dialog.cmd-dialog[open]) .wb-container { transform: none; }
+      .wb-undo-toast { transform: translate(-50%, 0) !important; transition: opacity .15s ease; }
+      button:active, [role="button"]:active, .wg-dock-tile:active, .rss-mini-row:active, .sub-row:active, .cd-item:active { transform: none; }
+      .lg-nav-glider, .lg-seg-glider { transition: opacity .12s ease; }
       html { scroll-behavior: auto !important; }
     }
     @media (prefers-reduced-transparency: reduce) {
-      .ios-widget, .glass-card, dialog.cmd-dialog, #wbPillNav, .wb-topbar {
+      .ios-widget, .glass-card, dialog.cmd-dialog, #wbPillNav, .wb-topbar, .wb-scroll-edge, .wb-undo-toast {
         backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
       }
-      :root { --glass: rgba(255,255,255,.97); --glass-pill: rgba(255,255,255,.97); --glass-subtle: rgba(255,255,255,.92); }
-      :root[data-theme="dark"] { --glass: rgba(22,26,40,.97); --glass-pill: rgba(24,28,44,.97); --glass-subtle: rgba(30,36,56,.92); }
+      :root { --glass: rgba(255,255,255,.97); --glass-pill: rgba(255,255,255,.97); --glass-subtle: rgba(255,255,255,.92); --text: #0f172a; --text-dim: #475569; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --glass: rgba(22,26,40,.97); --glass-pill: rgba(24,28,44,.97); --glass-subtle: rgba(30,36,56,.92); --text: #f8fafc; --text-dim: #b4c0d4; }
+      }
+      :root[data-theme="dark"] { --glass: rgba(22,26,40,.97); --glass-pill: rgba(24,28,44,.97); --glass-subtle: rgba(30,36,56,.92); --text: #f8fafc; --text-dim: #b4c0d4; }
     }
     @media (prefers-contrast: more) {
-      :root { --glass: rgba(255,255,255,.98); --glass-pill: rgba(255,255,255,.98); --text-dim: #2f3d55; --glass-border: rgba(15,23,42,.45); }
-      :root[data-theme="dark"] { --glass: rgba(16,20,34,.98); --glass-pill: rgba(16,20,34,.98); --text-dim: #d5deee; --glass-border: rgba(255,255,255,.55); }
+      :root { --glass: rgba(255,255,255,.98); --glass-pill: rgba(255,255,255,.98); --text: #020617; --text-dim: #2f3d55; --glass-border: rgba(15,23,42,.52); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --glass: rgba(16,20,34,.98); --glass-pill: rgba(16,20,34,.98); --text: #ffffff; --text-dim: #d5deee; --glass-border: rgba(255,255,255,.60); }
+      }
+      :root[data-theme="dark"] { --glass: rgba(16,20,34,.98); --glass-pill: rgba(16,20,34,.98); --text: #ffffff; --text-dim: #d5deee; --glass-border: rgba(255,255,255,.60); }
       .ios-widget, .glass-card, dialog.cmd-dialog, #wbPillNav { border: 1.5px solid var(--glass-border); }
     }
 
@@ -4827,6 +5011,7 @@
   </style>
 </head>
 <body>
+  <div class="wb-scroll-edge" aria-hidden="true"></div>
   <div class="wb-container">
     <header class="wb-topbar">
       <a href="#home" class="wb-brand" id="brandTrigger" data-go="home">
@@ -6800,7 +6985,7 @@ function renderPillNav() {
 // finds the same state and does not reset or rebuild the glider.
 function optimisticPillNav(key) {
   var nav = document.getElementById("wbPillNav");
-  if (!nav || !isMobileTabBar()) return;
+  if (!nav) return;
   nav.querySelectorAll(".wb-nav-tab, .wb-more-circle").forEach(function(btn) {
     var id = btn.getAttribute("data-app") || (btn.hasAttribute("data-more") ? "more" : "");
     btn.classList.toggle("active", id === key);
@@ -8042,8 +8227,17 @@ function initTodoModule() {
       var btn = e.target.closest("[data-todo-del]");
       if (!btn) return;
       var id = btn.getAttribute("data-todo-del");
+      var idx = todos.findIndex(function(x) { return x.id === id; });
+      if (idx === -1) return;
+      var removed = todos[idx];
       todos = todos.filter(function(x) { return x.id !== id; });
       saveTodos(); renderTodoUI();
+      if (typeof showUndoToast === "function") {
+        showUndoToast("已删除待办「" + (removed.title || "").slice(0, 14) + "」", function() {
+          todos.splice(Math.min(idx, todos.length), 0, removed);
+          saveTodos(); renderTodoUI();
+        });
+      }
     });
   }
   var fbar = document.getElementById("todoFilterBar");
@@ -8065,8 +8259,16 @@ function initTodoModule() {
   var clearBtn = document.getElementById("clearDoneTodosBtn");
   if (clearBtn) {
     clearBtn.addEventListener("click", function() {
+      var removed = todos.filter(function(x) { return x.done; });
+      if (!removed.length) return;
       todos = todos.filter(function(x) { return !x.done; });
       saveTodos(); renderTodoUI();
+      if (typeof showUndoToast === "function") {
+        showUndoToast("已清除 " + removed.length + " 项已完成待办", function() {
+          todos = todos.concat(removed);
+          saveTodos(); renderTodoUI();
+        });
+      }
     });
   }
 }
@@ -9807,9 +10009,20 @@ function initNotesModule() {
   }
   if (delBtn) {
     delBtn.addEventListener("click", function() {
+      var idx = notes.findIndex(function(n) { return n.id === activeNoteId; });
+      if (idx === -1) return;
+      var backup = Object.assign({}, notes[idx]);
       if (notes.length <= 1) { notes[0].title = ""; notes[0].body = ""; notes[0].updatedAt = Date.now(); }
       else { notes = notes.filter(function(n) { return n.id !== activeNoteId; }); activeNoteId = notes[0].id; }
       saveNotes(); renderNotesUI();
+      if (typeof showUndoToast === "function") {
+        showUndoToast("已删除便签「" + (backup.title || "无标题").slice(0, 12) + "」", function() {
+          if (notes.length === 1 && notes[0].id === backup.id) { notes[0] = backup; }
+          else { notes.splice(Math.min(idx, notes.length), 0, backup); }
+          activeNoteId = backup.id;
+          saveNotes(); renderNotesUI();
+        });
+      }
     });
   }
   if (titleIn) {
@@ -9944,8 +10157,18 @@ function initLinksModule() {
     manageGrid.addEventListener("click", function(e) {
       var btn = e.target.closest("[data-del-link]");
       if (!btn) return;
-      links = links.filter(function(l) { return l.id !== btn.getAttribute("data-del-link"); });
+      var id = btn.getAttribute("data-del-link");
+      var idx = links.findIndex(function(l) { return l.id === id; });
+      if (idx === -1) return;
+      var removed = links[idx];
+      links = links.filter(function(l) { return l.id !== id; });
       saveLinks(); renderLinksUI();
+      if (typeof showUndoToast === "function") {
+        showUndoToast("已删除书签「" + (removed.name || "").slice(0, 12) + "」", function() {
+          links.splice(Math.min(idx, links.length), 0, removed);
+          saveLinks(); renderLinksUI();
+        });
+      }
     });
   }
 }
@@ -10074,10 +10297,8 @@ setInterval(updateClockAndGreeting, 15 * 1000);
 
 document.getElementById("themeBtn").addEventListener("click", toggleTheme);
 document.getElementById("wbPillNav").addEventListener("pointerdown", function(e) {
-  if (!isMobileTabBar() || editSheetOpen) return;
-  if (e.target.closest("[data-more]")) {
-    // Instant colour: opening 更多 highlights the circle; closing it
-    // restores the current tab highlight.
+  if (editSheetOpen) return;
+  if (isMobileTabBar() && e.target.closest("[data-more]")) {
     optimisticPillNav(moreSheetOpen ? activeTabKey() : "more");
     return;
   }
@@ -10085,7 +10306,7 @@ document.getElementById("wbPillNav").addEventListener("pointerdown", function(e)
   if (btn) optimisticPillNav(btn.getAttribute("data-app"));
 });
 document.getElementById("wbPillNav").addEventListener("pointercancel", function() {
-  if (isMobileTabBar()) renderPillNav(); // press aborted: restore highlight
+  renderPillNav(); // press aborted: restore highlight
 });
 document.getElementById("wbPillNav").addEventListener("click", function(e) {
   if (suppressNavClick) { suppressNavClick = false; e.preventDefault(); e.stopPropagation(); return; }
@@ -10751,9 +10972,19 @@ function renderCountdowns() {
     del.setAttribute("aria-label", "删除 " + (it.title || ""));
     del.textContent = "×";
     del.addEventListener("click", function() {
+      var idx = countdowns.findIndex(function(x) { return x.id === it.id; });
+      if (idx === -1) return;
+      var removed = countdowns[idx];
       countdowns = countdowns.filter(function(x) { return x.id !== it.id; });
       saveCountdowns();
       renderCountdowns();
+      if (typeof showUndoToast === "function") {
+        showUndoToast("已删除倒数日「" + (removed.title || "").slice(0, 12) + "」", function() {
+          countdowns.splice(Math.min(idx, countdowns.length), 0, removed);
+          saveCountdowns();
+          renderCountdowns();
+        });
+      }
     });
 
     right.appendChild(days);
@@ -12814,6 +13045,12 @@ function attachWidgetChrome(wg) {
     var cand = pickBestSize(wantCols, wantRows);
     dragCtx.candidate = cand;
     toast.textContent = SIZE_DIMS[cand] ? SIZE_DIMS[cand].desc : cand;
+    // Continuous rubber-banded preview in gesture direction (§1, §8, §9)
+    if (window.__appleFluid) {
+      var sx = window.__appleFluid.rubberband((e.clientX - dragCtx.startX) / 260, 1, 0.45);
+      var sy = window.__appleFluid.rubberband((e.clientY - dragCtx.startY) / 260, 1, 0.45);
+      wg.style.transform = "scale(" + (1 + sx * 0.045).toFixed(4) + ", " + (1 + sy * 0.045).toFixed(4) + ")";
+    }
   });
 
   function finishDrag() {
@@ -12821,6 +13058,7 @@ function attachWidgetChrome(wg) {
     var ctx = dragCtx;
     dragCtx = null;
     wg.classList.remove("is-resizing");
+    wg.style.transform = "";
     if (!ctx.moved) {
       // Single click/tap on corner handle cycles cleanly to next allowed size
       var cur = wg.getAttribute("data-size") || allowed[0];
@@ -13230,28 +13468,217 @@ window.addEventListener("hashchange", routeFromHash);
     }
   </script>
 <script>
-/* Apple Design: anchor dialogs to trigger + pause animations in hidden tab */
+/* Apple Design: fluid spring physics, scroll-edge haze, sub-tab gliders, undo toast, dialog origin */
 (function(){
-  var lastTrigger=null;
-  document.addEventListener('pointerdown',function(e){
-    var t=e.target.closest('button,[role="button"],.wb-nav-tab,a');
-    if(t) lastTrigger=t;
-  },true);
-  document.querySelectorAll('dialog.cmd-dialog').forEach(function(d){
-    new MutationObserver(function(){
-      if(d.open&&lastTrigger){
-        var r=lastTrigger.getBoundingClientRect(),dr=d.getBoundingClientRect();
-        if(dr.width&&dr.height){
-          var x=Math.min(100,Math.max(0,(r.left+r.width/2-dr.left)/dr.width*100));
-          var y=Math.min(100,Math.max(0,(r.top+r.height/2-dr.top)/dr.height*100));
-          d.style.setProperty('--dialog-origin',x+'% '+y+'%');
+  // 1. Physics utilities (apple-design §§5, 6, 9)
+  function rubberband(overshoot, dimension, constant) {
+    if (!dimension) return 0;
+    var c = constant === undefined ? 0.55 : constant;
+    return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+  }
+  function project(velocityPxPerSec, decel) {
+    var d = decel === undefined ? 0.998 : decel;
+    return (velocityPxPerSec / 1000) * d / (1 - d);
+  }
+  function animateSpring2D(opts) {
+    var x = opts.x, y = opts.y;
+    var vx = opts.vx || 0, vy = opts.vy || 0;
+    var tx = opts.tx, ty = opts.ty;
+    var zeta = opts.damping === undefined ? 1.0 : opts.damping;
+    var resp = Math.max(0.08, opts.response === undefined ? 0.36 : opts.response);
+    var omega = (2 * Math.PI) / resp;
+    var stopped = false;
+    var rafId = 0;
+    var last = performance.now();
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      if (opts.onUpdate) opts.onUpdate(tx, ty, 0, 0);
+      if (opts.onComplete) opts.onComplete(tx, ty);
+      return { stop: function(){ stopped = true; }, current: function(){ return { x: tx, y: ty }; } };
+    }
+    function step(now) {
+      if (stopped) return;
+      var dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      var ax = -omega * omega * (x - tx) - 2 * zeta * omega * vx;
+      var ay = -omega * omega * (y - ty) - 2 * zeta * omega * vy;
+      vx += ax * dt;
+      vy += ay * dt;
+      x += vx * dt;
+      y += vy * dt;
+      if (opts.onUpdate) opts.onUpdate(x, y, vx, vy);
+      var settled = Math.hypot(x - tx, y - ty) < 0.35 && Math.hypot(vx, vy) < 6;
+      if (settled) {
+        stopped = true;
+        if (opts.onUpdate) opts.onUpdate(tx, ty, 0, 0);
+        if (opts.onComplete) opts.onComplete(tx, ty);
+      } else {
+        rafId = requestAnimationFrame(step);
+      }
+    }
+    rafId = requestAnimationFrame(step);
+    return {
+      stop: function() { stopped = true; if (rafId) cancelAnimationFrame(rafId); },
+      current: function() { return { x: x, y: y, vx: vx, vy: vy }; }
+    };
+  }
+  function calcVelocity(hist) {
+    if (!hist || hist.length < 2) return { vx: 0, vy: 0 };
+    var a = hist[0], b = hist[hist.length - 1];
+    var dt = (b.t - a.t) / 1000;
+    if (dt <= 0.004) return { vx: 0, vy: 0 };
+    return { vx: (b.x - a.x) / dt, vy: (b.y - a.y) / dt };
+  }
+  window.__appleFluid = { rubberband: rubberband, project: project, animateSpring2D: animateSpring2D, calcVelocity: calcVelocity };
+
+  // 2. Dialog trigger-origin anchoring + background tab pause
+  var lastTrigger = null;
+  document.addEventListener("pointerdown", function(e) {
+    var t = e.target.closest('button,[role="button"],.wb-nav-tab,a');
+    if (t) lastTrigger = t;
+  }, true);
+  document.querySelectorAll("dialog.cmd-dialog").forEach(function(d) {
+    new MutationObserver(function() {
+      if (d.open && lastTrigger) {
+        var r = lastTrigger.getBoundingClientRect(), dr = d.getBoundingClientRect();
+        if (dr.width && dr.height) {
+          var x = Math.min(100, Math.max(0, (r.left + r.width / 2 - dr.left) / dr.width * 100));
+          var y = Math.min(100, Math.max(0, (r.top + r.height / 2 - dr.top) / dr.height * 100));
+          d.style.setProperty("--dialog-origin", x.toFixed(1) + "% " + y.toFixed(1) + "%");
         }
       }
-    }).observe(d,{attributes:true,attributeFilter:['open']});
+    }).observe(d, { attributes: true, attributeFilter: ["open"] });
   });
-  document.addEventListener('visibilitychange',function(){
-    document.body.classList.toggle('tab-hidden',document.hidden);
+  document.addEventListener("visibilitychange", function() {
+    document.body.classList.toggle("tab-hidden", document.hidden);
   });
+
+  // 3. Soft Scroll-Edge Haze & Context-Aware Topbar Shadow (§12)
+  var scrollRaf = 0;
+  function syncScrollEdge() {
+    scrollRaf = 0;
+    document.body.classList.toggle("is-scrolled", (window.scrollY || 0) > 12);
+  }
+  window.addEventListener("scroll", function() {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(syncScrollEdge);
+  }, { passive: true });
+  syncScrollEdge();
+
+  // 4. Sliding Liquid Glass Segmented Glider for sub-tabs (§1, §4)
+  function attachSegmentedGlider(containerSel, itemSel) {
+    var wrap = document.querySelector(containerSel);
+    if (!wrap) return;
+    var glider = document.createElement("span");
+    glider.className = "lg-seg-glider";
+    glider.setAttribute("aria-hidden", "true");
+    wrap.insertBefore(glider, wrap.firstChild);
+    wrap.classList.add("has-seg-glider");
+
+    function place(animate) {
+      var act = wrap.querySelector(itemSel + ".active");
+      if (!act || !act.offsetWidth) { glider.classList.remove("is-ready"); return; }
+      if (!animate) {
+        var prev = glider.style.transition;
+        glider.style.transition = "none";
+        glider.style.width = act.offsetWidth + "px";
+        glider.style.transform = "translate3d(" + act.offsetLeft + "px, 0, 0)";
+        void glider.offsetWidth;
+        glider.style.transition = prev;
+      } else {
+        glider.style.width = act.offsetWidth + "px";
+        glider.style.transform = "translate3d(" + act.offsetLeft + "px, 0, 0)";
+      }
+      glider.classList.add("is-ready");
+    }
+    wrap.addEventListener("pointerdown", function(e) {
+      var btn = e.target.closest(itemSel);
+      if (!btn) return;
+      glider.style.width = btn.offsetWidth + "px";
+      glider.style.transform = "translate3d(" + btn.offsetLeft + "px, 0, 0)";
+      glider.classList.add("is-ready");
+    });
+    wrap.addEventListener("click", function() { requestAnimationFrame(function() { place(true); }); });
+    new MutationObserver(function() { requestAnimationFrame(function() { place(true); }); })
+      .observe(wrap, { attributes: true, subtree: true, attributeFilter: ["class"] });
+    var parentView = wrap.closest(".wb-view");
+    if (parentView) {
+      new MutationObserver(function() { if (!parentView.hidden) requestAnimationFrame(function() { place(false); }); })
+        .observe(parentView, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    window.addEventListener("resize", function() { place(false); });
+    requestAnimationFrame(function() { place(false); });
+  }
+  attachSegmentedGlider("#pdfSubTabs", ".wb-nav-tab");
+  attachSegmentedGlider("#imgSubTabs", ".wb-subtab");
+  attachSegmentedGlider("#toolsSubTabs", ".wb-subtab");
+
+  // 5. Floating Liquid Glass Undo Toast with swipe-down-to-dismiss (§16)
+  var toastEl = null, toastTimer = null, toastUndoFn = null;
+  function ensureUndoToast() {
+    if (toastEl) return toastEl;
+    toastEl = document.createElement("div");
+    toastEl.className = "wb-undo-toast";
+    toastEl.setAttribute("role", "status");
+    toastEl.setAttribute("aria-live", "polite");
+    var msg = document.createElement("span");
+    msg.className = "wb-undo-msg";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "wb-undo-btn";
+    btn.textContent = "撤销";
+    btn.addEventListener("click", function() {
+      var fn = toastUndoFn;
+      hideUndoToast();
+      if (typeof fn === "function") fn();
+    });
+    toastEl.appendChild(msg);
+    toastEl.appendChild(btn);
+
+    var drag = null;
+    toastEl.addEventListener("pointerdown", function(e) {
+      if (e.target.closest(".wb-undo-btn")) return;
+      drag = { id: e.pointerId, startY: e.clientY, hist: [{ x: e.clientX, y: e.clientY, t: performance.now() }] };
+      toastEl.setPointerCapture(e.pointerId);
+      toastEl.classList.add("is-dragging");
+      if (toastTimer) clearTimeout(toastTimer);
+    });
+    toastEl.addEventListener("pointermove", function(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dy = e.clientY - drag.startY;
+      drag.hist.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (drag.hist.length > 6) drag.hist.shift();
+      var shown = dy >= 0 ? dy : -rubberband(-dy, 120, 0.45);
+      toastEl.style.transform = "translate(-50%, " + shown.toFixed(1) + "px) scale(1)";
+    });
+    function endToastDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dy = e.clientY - drag.startY;
+      var vel = calcVelocity(drag.hist).vy;
+      drag = null;
+      toastEl.classList.remove("is-dragging");
+      toastEl.style.transform = "";
+      if (dy + project(vel, 0.992) * 0.25 > 36 || vel > 320) hideUndoToast();
+      else toastTimer = setTimeout(hideUndoToast, 3500);
+    }
+    toastEl.addEventListener("pointerup", endToastDrag);
+    toastEl.addEventListener("pointercancel", endToastDrag);
+    document.body.appendChild(toastEl);
+    return toastEl;
+  }
+  function hideUndoToast() {
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    toastUndoFn = null;
+    if (toastEl) toastEl.classList.remove("is-open");
+  }
+  window.showUndoToast = function(message, onUndo) {
+    var el = ensureUndoToast();
+    el.querySelector(".wb-undo-msg").textContent = message;
+    toastUndoFn = onUndo;
+    if (toastTimer) clearTimeout(toastTimer);
+    el.style.transform = "";
+    el.classList.add("is-open");
+    toastTimer = setTimeout(hideUndoToast, 5200);
+  };
 })();
 </script>
 <script>
@@ -13427,9 +13854,12 @@ window.addEventListener("hashchange", routeFromHash);
     var p = printerXY(), pw = 320, ph = panelEl.offsetHeight || 480;
     var x = clamp(p.x + 118 - pw, 12, window.innerWidth - pw - 12);
     var y = p.y - ph - 14;
-    if (y < 12) y = Math.min(p.y + 108, window.innerHeight - ph - 12);
+    var above = y >= 12;
+    if (!above) y = Math.min(p.y + 108, window.innerHeight - ph - 12);
     panelEl.style.left = x + "px";
     panelEl.style.top = Math.max(12, y) + "px";
+    var ox = clamp(p.x + 59 - x, 24, pw - 24);
+    panelEl.style.transformOrigin = Math.round(ox) + "px " + (above ? "100%" : "0%");
   }
 
   /* --- 小票渲染 --- */
@@ -13505,26 +13935,58 @@ window.addEventListener("hashchange", routeFromHash);
     return el;
   }
   function bindSheet(el, r) {
+    var sheetSpring = null;
     el.addEventListener("pointerdown", function (e) {
       if (e.target.closest("button, input, textarea, label")) return;
+      if (sheetSpring) { sheetSpring.stop(); sheetSpring = null; }
       el = bringFront(r, el) || el;
       var startX = e.clientX, startY = e.clientY, ox = r.x, oy = r.y, moved = false;
+      var hist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
       el.setPointerCapture(e.pointerId);
       el.classList.add("is-dragging");
       function move(ev) {
         var dx = ev.clientX - startX, dy = ev.clientY - startY;
         if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-        r.x = clamp(ox + dx, -60, window.innerWidth - 60);
-        r.y = clamp(oy + dy, 4, window.innerHeight - 50);
+        hist.push({ x: ev.clientX, y: ev.clientY, t: performance.now() });
+        if (hist.length > 6) hist.shift();
+        var rawX = ox + dx, rawY = oy + dy;
+        var minX = -60, maxX = window.innerWidth - 60, minY = 4, maxY = window.innerHeight - 50;
+        var F = window.__appleFluid;
+        var dispX = rawX < minX ? minX - F.rubberband(minX - rawX, 220, 0.5) : (rawX > maxX ? maxX + F.rubberband(rawX - maxX, 220, 0.5) : rawX);
+        var dispY = rawY < minY ? minY - F.rubberband(minY - rawY, 220, 0.5) : (rawY > maxY ? maxY + F.rubberband(rawY - maxY, 220, 0.5) : rawY);
+        r.x = dispX; r.y = dispY;
         el.style.left = r.x + "px";
         el.style.top = r.y + "px";
+        var v = F ? F.calcVelocity(hist) : { vx: 0 };
+        var tilt = clamp(v.vx * 0.0028, -4.5, 4.5);
+        el.style.transform = "rotate(" + ((r.rot || 0) + tilt).toFixed(2) + "deg) scale(1.02)";
       }
       function up() {
         el.classList.remove("is-dragging");
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerup", up);
         el.removeEventListener("pointercancel", up);
-        if (moved) save();
+        el.style.transform = "rotate(" + (r.rot || 0) + "deg)";
+        var F = window.__appleFluid;
+        if (moved && F) {
+          var v = F.calcVelocity(hist);
+          var projX = r.x + F.project(v.vx, 0.992);
+          var projY = r.y + F.project(v.vy, 0.992);
+          var tx = clamp(projX, -60, window.innerWidth - 60);
+          var ty = clamp(projY, 4, window.innerHeight - 50);
+          sheetSpring = F.animateSpring2D({
+            x: r.x, y: r.y, vx: v.vx, vy: v.vy, tx: tx, ty: ty,
+            damping: 0.92, response: 0.36,
+            onUpdate: function (x, y) {
+              r.x = x; r.y = y;
+              el.style.left = x + "px";
+              el.style.top = y + "px";
+            },
+            onComplete: function () { sheetSpring = null; save(); }
+          });
+        } else if (moved) {
+          save();
+        }
       }
       el.addEventListener("pointermove", move);
       el.addEventListener("pointerup", up);
@@ -13543,8 +14005,16 @@ window.addEventListener("hashchange", routeFromHash);
       if (!btn) return;
       var act = btn.dataset.act;
       if (act === "del") {
+        var idx = state.receipts.findIndex(function (x) { return x.id === r.id; });
+        var removed = idx !== -1 ? state.receipts[idx] : null;
         state.receipts = state.receipts.filter(function (x) { return x.id !== r.id; });
         save(); renderReceipts(); if (panelOpen) renderPanel();
+        if (removed && typeof window.showUndoToast === "function") {
+          window.showUndoToast("已删除小票便签", function () {
+            state.receipts.splice(Math.min(idx, state.receipts.length), 0, removed);
+            save(); renderReceipts(); if (panelOpen) renderPanel();
+          });
+        }
       } else if (act === "archive") {
         r.archived = true; save(); renderReceipts(); if (panelOpen) renderPanel();
       } else if (act === "edit") {
@@ -13700,8 +14170,18 @@ window.addEventListener("hashchange", routeFromHash);
     }
     var ad = t.closest("[data-adel]");
     if (ad) {
-      state.receipts = state.receipts.filter(function (x) { return x.id !== ad.dataset.adel; });
-      save(); renderPanel(); return;
+      var aid = ad.dataset.adel;
+      var aidx = state.receipts.findIndex(function (x) { return x.id === aid; });
+      var aremoved = aidx !== -1 ? state.receipts[aidx] : null;
+      state.receipts = state.receipts.filter(function (x) { return x.id !== aid; });
+      save(); renderPanel();
+      if (aremoved && typeof window.showUndoToast === "function") {
+        window.showUndoToast("已永久删除归档小票", function () {
+          state.receipts.splice(Math.min(aidx, state.receipts.length), 0, aremoved);
+          save(); renderReceipts(); if (panelOpen) renderPanel();
+        });
+      }
+      return;
     }
     if (t.closest("[data-print]")) startPrint();
   }
@@ -13818,19 +14298,26 @@ window.addEventListener("hashchange", routeFromHash);
     renderReceipts();
   }
   function bindPrinter() {
+    var printerSpring = null;
     printerEl.addEventListener("pointerdown", function (e) {
+      if (printerSpring) { printerSpring.stop(); printerSpring = null; }
       var startX = e.clientX, startY = e.clientY;
       var p = printerXY(), ox = p.x, oy = p.y, moved = false;
+      var hist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
       printerEl.setPointerCapture(e.pointerId);
       printerEl.classList.add("is-dragging");
       function move(ev) {
         var dx = ev.clientX - startX, dy = ev.clientY - startY;
         if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
         if (!moved) return;
-        state.printerPos = {
-          x: clamp(ox + dx, 8, window.innerWidth - 126),
-          y: clamp(oy + dy, 8, window.innerHeight - 104)
-        };
+        hist.push({ x: ev.clientX, y: ev.clientY, t: performance.now() });
+        if (hist.length > 6) hist.shift();
+        var rawX = ox + dx, rawY = oy + dy;
+        var minX = 8, maxX = window.innerWidth - 126, minY = 8, maxY = window.innerHeight - 104;
+        var F = window.__appleFluid;
+        var dispX = rawX < minX ? minX - F.rubberband(minX - rawX, 180, 0.55) : (rawX > maxX ? maxX + F.rubberband(rawX - maxX, 180, 0.55) : rawX);
+        var dispY = rawY < minY ? minY - F.rubberband(minY - rawY, 180, 0.55) : (rawY > maxY ? maxY + F.rubberband(rawY - maxY, 180, 0.55) : rawY);
+        state.printerPos = { x: dispX, y: dispY };
         placePrinter();
       }
       function up() {
@@ -13838,7 +14325,30 @@ window.addEventListener("hashchange", routeFromHash);
         printerEl.removeEventListener("pointermove", move);
         printerEl.removeEventListener("pointerup", up);
         printerEl.removeEventListener("pointercancel", up);
-        if (moved) save();
+        if (moved) {
+          var F = window.__appleFluid;
+          if (F) {
+            var cur = printerXY();
+            var v = F.calcVelocity(hist);
+            var projX = cur.x + F.project(v.vx, 0.994);
+            var projY = cur.y + F.project(v.vy, 0.994);
+            var maxX = window.innerWidth - 126, maxY = window.innerHeight - 104;
+            // PiP-style horizontal edge snap on strong flick, otherwise clamp projected endpoint
+            var tx = Math.abs(v.vx) > 650 ? (projX < window.innerWidth / 2 - 59 ? 16 : Math.max(16, maxX - 8)) : clamp(projX, 8, maxX);
+            var ty = clamp(projY, 8, maxY);
+            printerSpring = F.animateSpring2D({
+              x: cur.x, y: cur.y, vx: v.vx, vy: v.vy, tx: tx, ty: ty,
+              damping: 0.85, response: 0.38,
+              onUpdate: function (x, y) {
+                state.printerPos = { x: x, y: y };
+                placePrinter();
+              },
+              onComplete: function () { printerSpring = null; save(); }
+            });
+          } else {
+            save();
+          }
+        }
         else if (panelOpen) closePanel();
         else openPanel();
       }
