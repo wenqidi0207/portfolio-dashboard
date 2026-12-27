@@ -1,4 +1,4 @@
-const CACHE_NAME = "workbench-shell-v2";
+const CACHE_NAME = "workbench-shell-v5";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -31,6 +31,9 @@ self.addEventListener("fetch", (event) => {
     url.pathname.includes("portfolio.json") ||
     url.pathname.includes("data/market.json") ||
     url.pathname.includes("portfolio.html") ||
+    url.pathname.includes("account.php") ||
+    url.pathname.includes("login.php") ||
+    url.pathname.includes("auth.php") ||
     url.pathname.includes("/api/")
   ) {
     return;
