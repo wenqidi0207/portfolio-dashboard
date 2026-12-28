@@ -1,4 +1,4 @@
-const CACHE_NAME = "workbench-shell-v7";
+const CACHE_NAME = "workbench-shell-v9";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
