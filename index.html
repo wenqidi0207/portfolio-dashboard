@@ -16,7 +16,7 @@
       }
     } catch (e) {}
   </script>
-  <meta name="theme-color" id="themeColorMeta" content="#e0e5ec">
+  <meta name="theme-color" id="themeColorMeta" content="#e7edf8">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,8 +26,8 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -4515,793 +4515,6 @@
       .ios-widget, .glass-card, dialog.cmd-dialog, #wbPillNav, .wb-tab-capsule, .wb-more-circle { border: 1.5px solid var(--glass-border); }
     }
 
-    /* === StyleKit Neumorphism Design System («新拟物派») ===
-       Fixed top-left light source, monochromatic #e0e5ec surfaces, dual outer/inset shadows.
-       Placed BEFORE the iOS 26 Liquid Glass mobile bottom tab bar so <=640px tab bar stays unchanged. */
-    :root, :root[data-theme="light"] {
-      /* StyleKit Exact Colors */
-      --color-base: #e0e5ec;
-      --color-shadow-grey: #b8bcc2;
-      --color-highlight: #ffffff;
-      --color-blurple: #6d5dfc;
-      --color-coral: #ff6b6b;
-      --color-mint: #4ecdc4;
-
-      /* Surfaces */
-      --surface-base: #e0e5ec;
-      --surface-raised: #e0e5ec;
-
-      /* Typography */
-      --font-sans: 'Inter', 'Nunito', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-      --text-display: 36px;
-      --leading-display: 1.15;
-      --tracking-display: -0.01em;
-      --text-heading: 28px;
-      --leading-heading: 1.3;
-      --text-subheading: 20px;
-      --leading-subheading: 1.4;
-      --text-body-lg: 16px;
-      --leading-body-lg: 1.6;
-      --text-body: 14px;
-      --leading-body: 1.6;
-      --text-label: 12px;
-      --leading-label: 1.4;
-      --tracking-label: 0.08em;
-      --font-weight-regular: 400;
-      --font-weight-medium: 500;
-      --font-weight-semibold: 600;
-
-      /* Spacing & Layout */
-      --spacing-unit: 8px;
-      --spacing-8: 8px;
-      --spacing-16: 16px;
-      --spacing-24: 24px;
-      --spacing-32: 32px;
-      --spacing-48: 48px;
-      --spacing-64: 64px;
-      --spacing-96: 96px;
-      --page-max-width: 1080px;
-      --section-gap: 96px;
-      --card-padding: 32px;
-      --element-gap: 16px;
-
-      /* Radius */
-      --radius-cards: 24px;
-      --radius-buttons: 16px;
-      --radius-inputs: 16px;
-      --radius-pills: 999px;
-
-      /* Dual-Shadow Elevation (fixed top-left light) */
-      --neu-raised: 8px 8px 16px var(--color-shadow-grey), -8px -8px 16px var(--color-highlight);
-      --neu-raised-sm: 4px 4px 8px var(--color-shadow-grey), -4px -4px 8px var(--color-highlight);
-      --neu-hover: 4px 4px 8px var(--color-shadow-grey), -4px -4px 8px var(--color-highlight);
-      --neu-hover-sm: 2px 2px 5px var(--color-shadow-grey), -2px -2px 5px var(--color-highlight);
-      --neu-recessed: inset 8px 8px 16px var(--color-shadow-grey), inset -8px -8px 16px var(--color-highlight);
-      --neu-recessed-sm: inset 4px 4px 8px var(--color-shadow-grey), inset -4px -4px 8px var(--color-highlight);
-      --neu-focus-recess: inset 6px 6px 12px rgba(109, 93, 252, 0.28), inset -6px -6px 12px var(--color-highlight);
-
-      /* App Semantic Mapping (do not overwrite --glass-strong, --glass-border, --glass-shadow-hover for mobile sheets) */
-      --bg: var(--color-base);
-      --text: #3d4451;
-      --text-dim: #646e7d;
-      --accent: var(--color-blurple);
-      --accent-soft: rgba(109, 93, 252, 0.14);
-      --down: var(--color-coral);
-      --down-soft: rgba(255, 107, 107, 0.14);
-      --down-pill-bg: rgba(255, 107, 107, 0.16);
-      --down-pill-fg: #d94343;
-      --up: #179990;
-      --up-soft: rgba(78, 205, 196, 0.18);
-      --up-pill-bg: rgba(78, 205, 196, 0.20);
-      --up-pill-fg: #137a73;
-      --radius-xl: 24px;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 16px;
-      --neu-groove: 0 1px 0 var(--color-highlight), inset 0 -1px 0 rgba(184, 188, 194, 0.55);
-      --neu-backdrop: rgba(224, 229, 236, 0.72);
-    }
-
-    /* Manual Dark Mode Toggle Fallback (not auto prefers-color-scheme so StyleKit light #e0e5ec is default) */
-    :root[data-theme="dark"] {
-      --color-base: #1f242d;
-      --color-shadow-grey: #151920;
-      --color-highlight: #2a303c;
-      --surface-base: #1f242d;
-      --surface-raised: #1f242d;
-      --bg: #1f242d;
-      --text: #e2e8f0;
-      --text-dim: #94a3b8;
-      --accent: #8b7eff;
-      --accent-soft: rgba(139, 126, 255, 0.18);
-      --up: #4ecdc4;
-      --up-soft: rgba(78, 205, 196, 0.16);
-      --up-pill-bg: rgba(78, 205, 196, 0.20);
-      --up-pill-fg: #7de5dc;
-      --down: #ff6b6b;
-      --down-soft: rgba(255, 107, 107, 0.16);
-      --down-pill-bg: rgba(255, 107, 107, 0.20);
-      --down-pill-fg: #ff9a9a;
-      --neu-groove: 0 1px 0 var(--color-highlight), inset 0 -1px 0 rgba(21, 25, 32, 0.75);
-      --neu-backdrop: rgba(18, 22, 30, 0.72);
-    }
-
-    /* 1. Surface Purity: eliminate aurora wallpaper, glass blur, Fresnel rims, and spotlight hover */
-    body::before, body::after { display: none !important; }
-    .wb-scroll-edge {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: linear-gradient(180deg, var(--color-base) 0%, color-mix(in srgb, var(--color-base) 72%, transparent) 60%, transparent 100%);
-    }
-    .wb-brand::before,
-    .wb-clock-pill::before,
-    .wb-circle-btn::before,
-    .wb-subtabs::before,
-    .pdf-subtabs::before,
-    .glass-card::before,
-    .ios-widget::before {
-      display: none;
-    }
-    .ios-widget.is-lit { background-image: none; }
-    @media (min-width: 641px) {
-      .wb-pill-nav.is-lit { background-image: none; }
-    }
-
-    /* 2. Typography & Generous Shadow-Safe Layout */
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--color-base);
-      color: var(--text);
-      font-size: var(--text-body);
-      line-height: var(--leading-body);
-    }
-    .wb-container {
-      max-width: var(--page-max-width);
-      padding: var(--spacing-24) var(--spacing-24) var(--spacing-64);
-    }
-    .wb-topbar { margin-bottom: var(--spacing-32); }
-    .wb-greeting {
-      font-size: var(--text-display);
-      font-weight: 600;
-      line-height: var(--leading-display);
-      letter-spacing: var(--tracking-display);
-      color: var(--text);
-    }
-    .module-title {
-      font-size: var(--text-heading);
-      font-weight: 600;
-      line-height: var(--leading-heading);
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-    .card-title, .wg-title, .reader-title, .vault-head h2, .wb-brand-name {
-      font-weight: 600;
-      color: var(--text);
-    }
-    .focus-num, .kpi-val, .airport-code, .todo-text, .rss-card-title, .link-card-a,
-    .cd-item-title, .cd-badge-days, .md5-out-val, .owner-stat-val, .ts-live-val,
-    .unit-ref-val, .pdf-preset-name, .pdf-drop-title, .img-drop-title, .wg-dock-name {
-      font-weight: 600;
-    }
-    .hero-btn-dark, .hero-btn-glass, .card-pill-btn, .wb-subtab, .pwa-install-btn,
-    .btn-ghost-neutral, .btn-ghost-danger, .lg-edit-pill, .rss-feed-pill, .cd-tag,
-    .tag-pill, .kpi-badge, .airport-customs-badge, .sync-badge, .link-cat-tag,
-    .wb-status-chip, .pdf-file-badge, .pdf-result-box, .focus-mini-todo, .sub-name {
-      font-weight: 500;
-    }
-    .card-count, .owner-stat-label, .kpi-label, .wb-status-chip, .wb-kbd {
-      font-size: var(--text-label);
-      line-height: var(--leading-label);
-      letter-spacing: var(--tracking-label);
-      font-weight: 500;
-    }
-    .ios-widget-grid { gap: 28px; }
-    .analytics-duo, .rss-grid, .links-grid, .tools-two-col { gap: 24px; }
-    .todo-list, .cd-list, .sub-list, .rss-mini-list, .pdf-list { gap: 14px; }
-    .pdf-preset-grid, .img-controls-grid, .ts-live-grid, .md5-out-grid, .owner-strip-grid { gap: 16px; }
-    .pdf-panel { gap: 22px; }
-    .notes-layout { gap: 24px; }
-
-    /* 3. Soft Cards (Monochromatic #e0e5ec, 24px radius, dual outer shadow, border: 0) */
-    .glass-card,
-    .ios-widget,
-    .kpi-glass-card,
-    .rss-card,
-    .link-card,
-    .cmd-dialog,
-    .wb-cselect-menu {
-      background: var(--color-base);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 0;
-      border-radius: var(--radius-cards);
-      box-shadow: var(--neu-raised);
-      transition: box-shadow 200ms ease-out, transform 200ms ease-out;
-    }
-    .glass-card { padding: var(--card-padding); }
-    .ios-widget { padding: 22px 24px; }
-    .rss-card, .link-card { padding: 22px 24px; }
-    .ios-widget.tint-indigo,
-    .ios-widget.tint-mint,
-    .ios-widget.tint-violet,
-    .ios-widget.tint-amber,
-    .kpi-glass-card.tint-mint,
-    .kpi-glass-card.tint-violet,
-    .violet-card,
-    .owner-strip,
-    .lottery-stage-card {
-      background: var(--color-base);
-    }
-    .glass-card:hover { box-shadow: var(--neu-raised); }
-    .ios-widget:hover,
-    .kpi-glass-card:hover,
-    .rss-card:hover,
-    .link-card:hover {
-      box-shadow: var(--neu-hover);
-      transform: translateY(-2px);
-    }
-    @supports (appearance: base-select) {
-      .wb-select::picker(select) {
-        background: var(--color-base);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        border: 0;
-        border-radius: var(--radius-cards);
-        box-shadow: var(--neu-raised);
-        color: var(--text);
-        padding: 8px;
-      }
-      .wb-select option:hover,
-      .wb-select option:focus {
-        background: var(--color-base);
-        box-shadow: var(--neu-raised-sm);
-      }
-      .wb-select option:checked {
-        background: var(--color-base);
-        color: var(--color-blurple);
-        box-shadow: var(--neu-recessed-sm);
-        font-weight: 600;
-      }
-    }
-    .wb-cselect-opt:hover {
-      background: var(--color-base);
-      box-shadow: var(--neu-raised-sm);
-    }
-    .wb-cselect-opt.active {
-      background: var(--color-base);
-      color: var(--color-blurple);
-      box-shadow: var(--neu-recessed-sm);
-      font-weight: 600;
-    }
-    .cmd-dialog::backdrop {
-      background: var(--neu-backdrop);
-      backdrop-filter: blur(4px);
-    }
-    /* Soft etched grooves instead of hard borders inside dialogs/notes/reader */
-    .vault-head, .cmd-search-wrap, .notes-panel-head, .notes-title-input {
-      border-bottom: 0;
-      box-shadow: var(--neu-groove);
-    }
-    .notes-footer, .reader-footer {
-      border-top: 0;
-      background: var(--color-base);
-      box-shadow: inset 0 1px 0 rgba(184, 188, 194, 0.55), 0 -1px 0 var(--color-highlight);
-    }
-    .cmd-item:hover, .cmd-item.selected {
-      background: var(--color-base);
-      color: var(--color-blurple);
-      box-shadow: var(--neu-recessed-sm);
-    }
-
-    /* 4. Raised Buttons & Interactive Controls (16px radius / pills, hover blur halved, active inset) */
-    .hero-btn-glass,
-    .btn-ghost-neutral,
-    .btn-ghost-danger,
-    .pdf-preset-card {
-      background: var(--color-base);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 0;
-      border-radius: var(--radius-buttons);
-      box-shadow: var(--neu-raised);
-      color: var(--text);
-      font-size: var(--text-body);
-      font-weight: 500;
-      transition: box-shadow 200ms ease-out, color 200ms ease-out, opacity 200ms ease-out;
-    }
-    :root[data-theme="dark"] .hero-btn-glass {
-      background: var(--color-base);
-      border: 0;
-      color: var(--text);
-      box-shadow: var(--neu-raised);
-    }
-    .hero-btn-glass:hover,
-    .btn-ghost-neutral:hover,
-    .btn-ghost-danger:hover,
-    .pdf-preset-card:hover {
-      background: var(--color-base);
-      box-shadow: var(--neu-hover);
-      transform: none;
-    }
-    .hero-btn-glass:active,
-    .btn-ghost-neutral:active,
-    .btn-ghost-danger:active,
-    .pdf-preset-card:active {
-      box-shadow: var(--neu-recessed);
-      transform: none;
-    }
-    .btn-ghost-danger { color: var(--color-coral); }
-
-    .card-pill-btn,
-    .wb-circle-btn,
-    .wb-brand,
-    .lg-edit-pill,
-    .pwa-install-btn,
-    .rss-feed-pill,
-    .wg-dock-tile,
-    .pdf-quick-tile,
-    .airport-row,
-    .todo-row,
-    .rss-mini-row,
-    .sub-row,
-    .cd-item,
-    .focus-mini-todo,
-    .md5-out-card,
-    .owner-stat,
-    .unit-ref-tile,
-    .ts-live-tile,
-    .pw-result-item,
-    .pdf-list-row,
-    .pdf-page-card,
-    .acct-sync-row,
-    .sync-box {
-      background: var(--color-base);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 0;
-      box-shadow: var(--neu-raised-sm);
-      color: var(--text);
-      transition: box-shadow 200ms ease-out, color 200ms ease-out, opacity 200ms ease-out;
-    }
-    .wg-dock-tile, .pdf-quick-tile, .airport-row, .todo-row, .rss-mini-row, .sub-row,
-    .cd-item, .focus-mini-todo, .md5-out-card, .owner-stat, .unit-ref-tile, .ts-live-tile,
-    .pw-result-item, .pdf-list-row, .pdf-page-card, .acct-sync-row, .sync-box {
-      border-radius: var(--radius-buttons);
-    }
-    .card-pill-btn:hover,
-    .wb-circle-btn:hover,
-    .wb-brand:hover,
-    .lg-edit-pill:hover,
-    .pwa-install-btn:hover,
-    .rss-feed-pill:hover,
-    .wg-dock-tile:hover,
-    .pdf-quick-tile:hover,
-    .airport-row:hover,
-    .todo-row:hover,
-    .rss-mini-row:hover,
-    .sub-row:hover,
-    .cd-item:hover,
-    .md5-out-card:hover {
-      background: var(--color-base);
-      color: var(--color-blurple);
-      box-shadow: var(--neu-hover-sm);
-      transform: none;
-    }
-    .card-pill-btn:active,
-    .wb-circle-btn:active,
-    .lg-edit-pill:active,
-    .pwa-install-btn:active,
-    .rss-feed-pill:active,
-    .wg-dock-tile:active,
-    .pdf-quick-tile:active,
-    .airport-row:active,
-    .rss-mini-row:active,
-    .sub-row:active,
-    .cd-item:active {
-      box-shadow: var(--neu-recessed-sm);
-      transform: none;
-    }
-    .card-pill-btn.active,
-    .rss-feed-pill.active,
-    .pdf-preset-card.active {
-      background: var(--color-base);
-      color: var(--color-blurple);
-      border: 0;
-      box-shadow: var(--neu-recessed-sm);
-      font-weight: 600;
-    }
-    .pwa-install-btn, html[data-theme="dark"] .pwa-install-btn {
-      color: var(--color-blurple);
-      background: var(--color-base);
-      border: 0;
-      box-shadow: var(--neu-raised-sm);
-    }
-
-    /* Primary CTA (Blurple #6d5dfc — sole saturated primary action) */
-    .hero-btn-dark,
-    .lg-edit-pill.is-editing,
-    .wb-undo-btn {
-      background: var(--color-blurple);
-      color: #ffffff;
-      border: 0;
-      border-radius: var(--radius-buttons);
-      font-weight: 500;
-      box-shadow: 6px 6px 14px var(--color-shadow-grey), -6px -6px 14px var(--color-highlight);
-      transition: box-shadow 200ms ease-out, opacity 200ms ease-out;
-    }
-    .wb-undo-btn { border-radius: var(--radius-pills); }
-    .hero-btn-dark:hover,
-    .lg-edit-pill.is-editing:hover,
-    .wb-undo-btn:hover {
-      background: var(--color-blurple);
-      color: #ffffff;
-      opacity: .96;
-      filter: none;
-      box-shadow: 3px 3px 7px var(--color-shadow-grey), -3px -3px 7px var(--color-highlight);
-      transform: none;
-    }
-    .hero-btn-dark:active,
-    .lg-edit-pill.is-editing:active,
-    .wb-undo-btn:active {
-      box-shadow: inset 4px 4px 8px rgba(45, 34, 130, 0.42), inset -4px -4px 8px rgba(147, 136, 255, 0.35);
-      transform: none;
-    }
-    button:disabled, .hero-btn-dark:disabled, .wb-cselect-btn:disabled {
-      opacity: .48;
-      box-shadow: var(--neu-recessed-sm);
-      cursor: not-allowed;
-      transform: none;
-    }
-    .cd-del-btn:hover, .link-del-btn:hover, .rss-unsub:hover {
-      color: var(--color-coral);
-      background: var(--color-base);
-      box-shadow: var(--neu-recessed-sm);
-      opacity: 1;
-    }
-
-    /* Unified Soft Icon Badges (no inline rainbow gradients) */
-    .wg-icon-dot,
-    .wg-dock-badge,
-    .pdf-drop-icon,
-    .pdf-tile-icon,
-    .sub-icon {
-      background: var(--color-base) !important;
-      border: 0;
-      color: var(--color-blurple) !important;
-      box-shadow: var(--neu-recessed-sm);
-      font-weight: 600;
-    }
-    .wb-brand-icon {
-      background: var(--color-blurple);
-      color: #ffffff;
-      box-shadow: var(--neu-raised-sm);
-    }
-    .wb-ambient-dot, .account-online-dot {
-      background: var(--color-mint);
-      box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.24);
-    }
-    .account-online-dot { border-color: var(--color-base); }
-    .rss-src-pill {
-      color: #ffffff !important;
-      text-shadow: none;
-      box-shadow: var(--neu-raised-sm);
-    }
-    .rss-swatch-btn, .rss-dot-btn {
-      border: 2px solid var(--color-base);
-      box-shadow: var(--neu-raised-sm);
-    }
-    .rss-swatch-btn.active {
-      box-shadow: 0 0 0 2px var(--color-blurple), 0 0 0 4px var(--color-highlight);
-    }
-
-    /* Undo Toast & Widget Edit Chrome */
-    .wb-undo-toast {
-      background: var(--color-base);
-      color: var(--text);
-      border: 0;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: var(--neu-raised);
-    }
-    .wg-edit-bar, .wg-size-toast {
-      background: var(--color-base);
-      color: var(--text);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 0;
-      box-shadow: var(--neu-raised-sm);
-    }
-    .wg-sz-btn, .wg-mv-btn { color: var(--text-dim); font-weight: 500; }
-    .wg-sz-btn:hover, .wg-mv-btn:hover { color: var(--text); background: var(--color-base); box-shadow: var(--neu-hover-sm); }
-    .wg-sz-btn.active { background: var(--color-base); color: var(--color-blurple); box-shadow: var(--neu-recessed-sm); font-weight: 600; }
-    .wg-bar-sep { background: var(--color-shadow-grey); opacity: .5; }
-    .ios-widget-grid.is-editing .ios-widget {
-      outline: 2px dashed rgba(109, 93, 252, 0.45);
-      outline-offset: -3px;
-    }
-
-    /* 5. Recessed Inputs, Dropzones, Progress Tracks & Pills (inset shadow pairs) */
-    .wb-input,
-    .wb-select,
-    .quick-note-area,
-    .pdf-html-textarea,
-    .json-editor {
-      background: var(--color-base);
-      border: 0;
-      border-radius: var(--radius-inputs);
-      color: var(--text);
-      padding: 12px 16px;
-      height: auto;
-      min-height: 44px;
-      box-shadow: var(--neu-recessed);
-      transition: box-shadow 200ms ease-out;
-    }
-    .focus-quick-add input {
-      min-height: 36px;
-      height: 36px;
-      padding: 6px 12px;
-      box-shadow: var(--neu-recessed-sm);
-    }
-    .wb-input::placeholder,
-    .quick-note-area::placeholder,
-    .notes-body-input::placeholder,
-    .notes-title-input::placeholder,
-    .pdf-html-textarea::placeholder,
-    .json-editor::placeholder,
-    .cmd-input::placeholder {
-      color: #7c8696;
-    }
-    .wb-select:hover, .wb-cselect-btn:hover:not(:disabled) {
-      background: var(--color-base);
-      border: 0;
-    }
-    .wb-cselect-btn {
-      background: var(--color-base);
-      border: 0;
-      border-radius: var(--radius-inputs);
-      color: var(--text);
-      padding: 0 14px;
-      box-shadow: var(--neu-recessed-sm);
-      transition: box-shadow 200ms ease-out;
-    }
-    .wb-input:focus,
-    .wb-select:focus,
-    .quick-note-area:focus,
-    .pdf-html-textarea:focus,
-    .json-editor:focus,
-    .wb-cselect.open .wb-cselect-btn,
-    .wb-cselect-btn:focus-visible {
-      border: 0;
-      outline: none;
-      box-shadow: var(--neu-focus-recess);
-      transform: none;
-    }
-    .notes-title-input, .notes-body-input {
-      background: var(--color-base);
-      color: var(--text);
-    }
-    .notes-body-input:focus { box-shadow: var(--neu-focus-recess); }
-    .pdf-dropzone,
-    .img-dropzone,
-    .empty-state,
-    .tool-status-bar,
-    .todo-progress-track,
-    .focus-prog-track,
-    .pw-strength-wrap,
-    .acct-invite-code,
-    .img-crop-stage,
-    .qr-canvas-wrap,
-    .pdf-sliders-wrap,
-    .rss-color-control,
-    .wb-status-chip,
-    .wb-clock-pill,
-    .wb-kbd,
-    .pdf-file-badge,
-    .pdf-result-box,
-    .vault-status-card,
-    .tag-pill,
-    .cd-tag,
-    .cd-badge-days,
-    .kpi-badge,
-    .link-cat-tag,
-    .airport-customs-badge,
-    .sync-badge {
-      background: var(--color-base);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 0;
-      box-shadow: var(--neu-recessed-sm);
-    }
-    .pdf-dropzone, .img-dropzone, .img-crop-stage, .qr-canvas-wrap, .pdf-result-box {
-      border-radius: var(--radius-cards);
-      box-shadow: var(--neu-recessed);
-    }
-    .pdf-dropzone:hover, .pdf-dropzone.dragover, .img-dropzone:hover, .img-dropzone.dragover {
-      background: var(--color-base);
-      box-shadow: var(--neu-focus-recess);
-      transform: none;
-    }
-    .todo-progress-fill, .focus-prog-bar { background: var(--color-blurple); }
-    .cd-badge-days, html[data-theme="dark"] .cd-badge-days { color: var(--color-blurple); }
-    .cd-badge-days.cd-today {
-      background: var(--color-blurple);
-      color: #ffffff;
-      box-shadow: var(--neu-raised-sm);
-    }
-    .cd-badge-days.cd-past { color: var(--text-dim); }
-    .cd-tag, html[data-theme="dark"] .cd-tag { color: var(--color-blurple); }
-    .cd-tag[data-tag="发薪"] { color: var(--up); }
-    .cd-tag[data-tag="生日"] { color: var(--color-coral); }
-    .cd-tag[data-tag="旅行"] { color: var(--color-blurple); }
-    .cd-tag[data-tag="目标"] { color: #c27803; }
-    .cd-tag[data-tag="纪念日"] { color: var(--color-blurple); }
-    .tag-pill.prio-high, .tag-pill.overdue, .tool-status-bar.err, .sync-badge.err,
-    .kpi-badge.down { color: var(--color-coral); }
-    .tag-pill.prio-low, .tool-status-bar.ok, .sync-badge.ok, .vault-status-card,
-    .kpi-badge.up, .img-save-pill { color: var(--up); }
-    .sync-badge.busy, .airport-customs-badge { color: var(--color-blurple); }
-    .airport-customs-badge.none { color: var(--text-dim); }
-    .todo-check, .focus-mini-todo input[type="checkbox"], .vault-remember input[type="checkbox"],
-    .wb-range, .pdf-range {
-      accent-color: var(--color-blurple);
-    }
-    .note-item:hover {
-      background: var(--color-base);
-      box-shadow: var(--neu-raised-sm);
-    }
-    .note-item.active {
-      background: var(--color-base);
-      border: 0;
-      box-shadow: var(--neu-recessed-sm);
-      color: var(--color-blurple);
-    }
-
-    /* 6. Soft Segmented Controls & Desktop Top Pill Nav (strictly >640px for #wbPillNav!) */
-    .wb-subtabs, .pdf-subtabs, .acct-segmented {
-      background: var(--color-base);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 0;
-      border-radius: var(--radius-pills);
-      box-shadow: var(--neu-recessed-sm);
-    }
-    .lg-seg-glider, .wb-subtab.active, .acct-seg-btn.active {
-      background: var(--color-base);
-      box-shadow: var(--neu-raised-sm);
-      color: var(--color-blurple);
-      font-weight: 600;
-    }
-    .wb-subtab:hover { background: transparent; color: var(--text); }
-    .has-seg-glider .wb-subtab.active,
-    .has-seg-glider .wb-nav-tab.active { color: var(--color-blurple); }
-    @media (min-width: 641px) {
-      #wbPillNav::before { display: none; }
-      #wbPillNav {
-        background: var(--color-base);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        border: 0;
-        box-shadow: var(--neu-recessed-sm);
-      }
-      #wbPillNav .lg-nav-glider {
-        background: var(--color-base);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: var(--neu-raised-sm);
-      }
-      #wbPillNav .wb-nav-tab { color: var(--text-dim); font-weight: 500; }
-      #wbPillNav .wb-nav-tab.active { color: var(--color-blurple); }
-      #wbPillNav .wb-nav-label { font-weight: 500; }
-      body.is-scrolled .wb-pill-nav { box-shadow: var(--neu-recessed-sm); }
-    }
-    body.is-scrolled .wb-brand,
-    body.is-scrolled .wb-circle-btn {
-      box-shadow: var(--neu-raised-sm);
-    }
-    body.is-scrolled .wb-clock-pill {
-      box-shadow: var(--neu-recessed-sm);
-    }
-    :root[data-theme="dark"] body.is-scrolled .wb-brand,
-    :root[data-theme="dark"] body.is-scrolled .wb-circle-btn {
-      box-shadow: var(--neu-raised-sm);
-    }
-    :root[data-theme="dark"] body.is-scrolled .wb-clock-pill {
-      box-shadow: var(--neu-recessed-sm);
-    }
-
-    /* 7. Neumorphic 3D Split-Flap Lottery */
-    .lottery-board,
-    :root[data-theme="light"] .lottery-board,
-    .home-lotto-row {
-      background: var(--color-base);
-      border: 0;
-      border-radius: var(--radius-cards);
-      box-shadow: var(--neu-recessed);
-    }
-    .flip-zone-label { color: var(--text-dim); font-weight: 500; }
-    .flip-zone.zone-red .flip-zone-dot { background: var(--color-coral); box-shadow: none; }
-    .flip-zone.zone-blue .flip-zone-dot { background: var(--color-blurple); box-shadow: none; }
-    .lottery-divider {
-      background: linear-gradient(180deg, transparent, var(--color-shadow-grey), transparent);
-    }
-    .flip-card, .mini-flip-tile {
-      --fc-bg-top: #e6ebf2;
-      --fc-bg-bot: #d8dee8;
-      --fc-fg: #3d4451;
-      box-shadow: 4px 4px 10px var(--color-shadow-grey), -4px -4px 10px var(--color-highlight);
-    }
-    .flip-card.is-red { --fc-accent: var(--color-coral); --fc-fg: #3d4451; }
-    .flip-card.is-blue { --fc-accent: var(--color-blurple); --fc-fg: #3d4451; }
-    .flip-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--neu-hover-sm);
-    }
-    .flip-card::after {
-      background: var(--color-shadow-grey);
-      box-shadow: 0 1px 0 var(--color-highlight);
-    }
-    .flip-hinge {
-      background: var(--color-base);
-      border: 0;
-      box-shadow: inset 1px 1px 2px var(--color-shadow-grey), inset -1px -1px 2px var(--color-highlight);
-    }
-    .flip-half.top, .flip-flap.flap-top {
-      background: linear-gradient(180deg, #eaedf3 0%, var(--fc-bg-top) 100%);
-      box-shadow: inset 0 1px 0 var(--color-highlight);
-    }
-    .flip-half.bottom, .flip-flap.flap-bottom {
-      background: linear-gradient(180deg, var(--fc-bg-bot) 0%, #d4dae4 100%);
-      box-shadow: inset 0 -1px 0 rgba(184, 188, 194, 0.5);
-    }
-    .mini-flip-tile {
-      background: linear-gradient(180deg, #eaedf3 0%, #e0e5ec 49%, #d8dee8 51%, #dde2ea 100%);
-      border-top: 2px solid var(--color-coral);
-      color: #3d4451;
-    }
-    .mini-flip-tile.blue {
-      border-top-color: var(--color-blurple);
-      color: #3d4451;
-    }
-    .mini-flip-tile::after { background: var(--color-shadow-grey); }
-    :root[data-theme="dark"] .flip-card {
-      --fc-bg-top: #262c37;
-      --fc-bg-bot: #1c2029;
-      --fc-fg: #e2e8f0;
-    }
-    :root[data-theme="dark"] .flip-card.is-red,
-    :root[data-theme="dark"] .flip-card.is-blue { --fc-fg: #e2e8f0; }
-    :root[data-theme="dark"] .flip-half.top,
-    :root[data-theme="dark"] .flip-flap.flap-top {
-      background: linear-gradient(180deg, #2d3442 0%, var(--fc-bg-top) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    :root[data-theme="dark"] .flip-half.bottom,
-    :root[data-theme="dark"] .flip-flap.flap-bottom {
-      background: linear-gradient(180deg, var(--fc-bg-bot) 0%, #161a21 100%);
-    }
-    :root[data-theme="dark"] .mini-flip-tile {
-      background: linear-gradient(180deg, #2d3442 0%, #242a35 49%, #1a1f27 51%, #1f242d 100%);
-      color: #e2e8f0;
-    }
-
-    /* 8. Focus-Visible Ring (StyleKit Blurple, 3px offset + WCAG 1.4.11) */
-    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-      outline: 2px solid var(--color-blurple);
-      outline-offset: 3px;
-    }
-
-    /* Responsive adjustments for shadow-safe spacing */
-    @media (max-width: 1080px) {
-      .ios-widget-grid { gap: 20px; }
-    }
-    @media (max-width: 640px) {
-      .wb-container { padding: 16px 16px 36px; }
-      .wb-greeting { font-size: 28px; }
-      .glass-card { padding: 20px 18px; border-radius: var(--radius-cards); }
-      .ios-widget { padding: 14px 15px; border-radius: 22px; }
-      .ios-widget-grid { gap: 16px; }
-    }
-
     /* === iOS 26 Official Liquid Glass Tab Bar (Apple Technology Overview) ===
        Crystal floating capsule + detached circular 更多 orb + Fresnel rim +
        curved meniscus sheen + interactive magnifying Liquid Lens drag +
@@ -5764,8 +4977,8 @@
       /* Mobile GPU budget diet: free ~70% fill-rate for 60fps Liquid Glass */
       body::before { filter: none; animation: none; will-change: auto; }
       .ios-widget, .glass-card {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
       }
       .wb-scroll-edge, .wb-bottom-edge {
         backdrop-filter: none;
@@ -5833,210 +5046,403 @@
         background: linear-gradient(var(--tabbar-selected), var(--tabbar-selected)), var(--tabbar-surface-solid);
       }
     }
-    /* === Receipt Note 小票打印机（仅电脑端 >1024px） === */
+    /* === Receipt Note 小票打印机（仅电脑端 >1024px，复刻 00-fish/receipt-note-downloads & BV1qHUuzfEXL） === */
     #rcptRoot { display: none; }
     @media (min-width: 1025px) {
       #rcptRoot { display: block; }
-      .rcpt-printer {
-        position: fixed; z-index: 86; width: 118px; cursor: grab; user-select: none;
-        -webkit-user-select: none; touch-action: none; filter: drop-shadow(0 14px 22px rgba(15,23,42,.28));
-        transition: transform .18s ease-out;
+
+      /* Floating Apple Liquid Glass Launcher Orb (shown when powered off) */
+      .rcpt-launcher {
+        position: fixed; right: 24px; bottom: 24px; z-index: 86;
+        width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--glass-border);
+        display: grid; place-items: center; cursor: pointer; color: var(--text);
+        background: var(--glass-pill);
+        backdrop-filter: blur(26px) saturate(185%); -webkit-backdrop-filter: blur(26px) saturate(185%);
+        box-shadow: var(--glass-shadow);
+        transition: transform .22s var(--spring), box-shadow .22s ease, background .2s ease;
       }
-      .rcpt-printer:hover { transform: translateY(-2px); }
-      .rcpt-printer.is-dragging { cursor: grabbing; transition: none; }
-      .rcpt-printer svg { display: block; width: 100%; height: auto; pointer-events: none; }
-      .rcpt-printer .rcpt-led { animation: rcptLed 2.6s ease-in-out infinite; }
-      @keyframes rcptLed { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-      .rcpt-paper-out {
+      .rcpt-launcher:hover { transform: translateY(-2px) scale(1.04); box-shadow: var(--glass-shadow-hover); background: var(--glass-strong); }
+      .rcpt-launcher:active { transform: scale(.94); }
+      .rcpt-launcher svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Tactile Retro-Modern Desktop Printer Chassis */
+      .rcpt-machine {
+        --rcpt-body: #f2f2ee;
+        --rcpt-body-hi: rgba(255, 255, 255, 0.92);
+        --rcpt-body-lo: rgba(15, 23, 42, 0.14);
+        --rcpt-bezel-fg: #2b2e33;
+        --rcpt-bezel-dim: rgba(43, 46, 51, 0.62);
+        --rcpt-lcd-bg: #dde1d6;
+        --rcpt-lcd-fg: #282c26;
+        --rcpt-lcd-muted: rgba(40, 44, 38, 0.56);
+        position: fixed; z-index: 86; width: 276px; padding: 12px 13px 13px;
+        border-radius: 20px; user-select: none; -webkit-user-select: none;
+        background: linear-gradient(180deg, var(--rcpt-body-hi) -28%, var(--rcpt-body) 24%, var(--rcpt-body) 100%);
+        color: var(--rcpt-bezel-fg);
+        box-shadow:
+          0 20px 42px -12px rgba(15, 23, 42, 0.30),
+          0 6px 14px -4px rgba(15, 23, 42, 0.16),
+          inset 0 2px 1px var(--rcpt-body-hi),
+          inset 0 -4px 6px var(--rcpt-body-lo),
+          0 0 0 1px rgba(15, 23, 42, 0.10);
+        transition: box-shadow .22s ease, padding .26s var(--spring), border-radius .26s var(--spring);
+      }
+      .rcpt-machine.is-dragging {
+        cursor: grabbing;
+        box-shadow:
+          0 28px 54px -12px rgba(15, 23, 42, 0.38),
+          0 10px 20px -4px rgba(15, 23, 42, 0.22),
+          inset 0 2px 1px var(--rcpt-body-hi),
+          inset 0 -4px 6px var(--rcpt-body-lo),
+          0 0 0 1px rgba(15, 23, 42, 0.12);
+      }
+      .rcpt-machine.is-collapsed { padding: 10px 13px; border-radius: 16px; }
+      .rcpt-machine.is-collapsed .rcpt-lcd,
+      .rcpt-machine.is-collapsed .rcpt-slot-wrap { display: none; }
+
+      /* Top Bezel (Draggable Handle) */
+      .rcpt-bezel {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px;
+        margin-bottom: 10px; cursor: grab; touch-action: none;
+      }
+      .rcpt-machine.is-collapsed .rcpt-bezel { margin-bottom: 0; }
+      .rcpt-machine.is-dragging .rcpt-bezel { cursor: grabbing; }
+      .rcpt-brand { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+      .rcpt-vents { display: inline-flex; gap: 2.5px; align-items: center; flex-shrink: 0; }
+      .rcpt-vents i {
+        display: block; width: 2.5px; height: 11px; border-radius: 2px;
+        background: var(--rcpt-bezel-fg); opacity: .82;
+      }
+      .rcpt-wordmark {
+        font-family: var(--data-font); font-size: 9.5px; font-weight: 700;
+        letter-spacing: .09em; color: var(--rcpt-bezel-fg); white-space: nowrap;
+      }
+      .rcpt-bezel-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+      .rcpt-serial-pill {
+        font-family: var(--data-font); font-size: 9.5px; font-weight: 600;
+        padding: 2px 7px; border-radius: 999px;
+        color: var(--rcpt-bezel-fg); background: rgba(15, 23, 42, 0.06);
+        border: 1px solid rgba(15, 23, 42, 0.16); line-height: 1.2;
+      }
+      .rcpt-machine.is-dark .rcpt-serial-pill { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.22); }
+      .rcpt-hw-btn {
+        width: 22px; height: 22px; border-radius: 50%; border: 0; padding: 0;
+        display: grid; place-items: center; cursor: pointer;
+        background: transparent; color: var(--rcpt-bezel-dim);
+        transition: background .16s ease, color .16s ease, transform .14s ease;
+      }
+      .rcpt-hw-btn:hover { background: rgba(15, 23, 42, 0.08); color: var(--rcpt-bezel-fg); }
+      .rcpt-machine.is-dark .rcpt-hw-btn:hover { background: rgba(255, 255, 255, 0.14); }
+      .rcpt-hw-btn:active { transform: scale(.9); }
+      .rcpt-hw-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Inset Retro LCD Screen */
+      .rcpt-lcd {
+        border-radius: 12px; padding: 10px 10px 8px;
+        background: linear-gradient(180deg, #d3d7cc 0%, var(--rcpt-lcd-bg) 18%, #e1e5db 100%);
+        color: var(--rcpt-lcd-fg);
+        box-shadow:
+          inset 0 2px 6px rgba(15, 23, 42, 0.22),
+          inset 0 0 0 1px rgba(15, 23, 42, 0.14),
+          0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+      .rcpt-lcd-input {
+        display: block; width: 100%; height: 84px; resize: none; border: 0; padding: 0;
+        background: transparent; color: var(--rcpt-lcd-fg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+        font-size: 13px; line-height: 1.55; outline: none; user-select: text; -webkit-user-select: text;
+      }
+      .rcpt-lcd-input::placeholder { color: var(--rcpt-lcd-muted); }
+      .rcpt-lcd-divider {
+        height: 0; margin: 7px 0 8px;
+        border-top: 1px dashed rgba(40, 44, 38, 0.28);
+      }
+      .rcpt-lcd-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+      .rcpt-ico-group { display: inline-flex; align-items: center; gap: 2px; }
+      .rcpt-ico-btn {
+        position: relative; width: 27px; height: 27px; border-radius: 8px; border: 0; padding: 0;
+        display: grid; place-items: center; cursor: pointer;
+        background: transparent; color: rgba(40, 44, 38, 0.72);
+        transition: background .15s ease, color .15s ease, transform .12s ease;
+      }
+      .rcpt-ico-btn:hover { background: rgba(40, 44, 38, 0.09); color: #1f231d; }
+      .rcpt-ico-btn.active { background: rgba(40, 44, 38, 0.15); color: #141713; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16); }
+      .rcpt-ico-btn:active { transform: scale(.92); }
+      .rcpt-ico-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .rcpt-ico-badge {
+        position: absolute; top: 1px; right: 0; min-width: 13px; height: 13px; padding: 0 3px;
+        border-radius: 999px; background: #2b2e33; color: #f4f6f0;
+        font-family: var(--data-font); font-size: 8.5px; font-weight: 700;
+        display: grid; place-items: center; line-height: 1;
+      }
+      .rcpt-print-btn {
+        height: 28px; padding: 0 11px; border-radius: 7px; border: 1px solid rgba(40, 44, 38, 0.24);
+        display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(40, 44, 38, 0.05));
+        color: #242822; font-family: var(--data-font); font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+        box-shadow: 0 1.5px 0 rgba(255, 255, 255, 0.55) inset, 0 1px 2px rgba(15, 23, 42, 0.12);
+        transition: background .15s ease, transform .12s ease, opacity .15s ease;
+      }
+      .rcpt-print-btn:hover:not(:disabled) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(40, 44, 38, 0.08)); }
+      .rcpt-print-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18); }
+      .rcpt-print-btn:disabled { opacity: .45; cursor: not-allowed; }
+      .rcpt-print-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Bottom Feed Slot & Sliding Cutter Track */
+      .rcpt-slot-wrap {
+        position: relative; height: 22px; margin-top: 10px;
+        display: flex; align-items: center; touch-action: none;
+      }
+      .rcpt-slot {
+        position: relative; width: 100%; height: 7px; border-radius: 999px;
+        background: #1c1e22;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+      .rcpt-cutter-knob {
+        position: absolute; left: 0; top: 50%; width: 18px; height: 18px; border-radius: 50%;
+        border: 0; padding: 0; cursor: grab; transform: translateY(-50%);
+        background: radial-gradient(circle at 35% 30%, #ffffff 0%, #eef0ec 55%, #cfd4cc 100%);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        touch-action: none; z-index: 3;
+        transition: box-shadow .2s ease, background .2s ease;
+      }
+      .rcpt-cutter-knob:active { cursor: grabbing; }
+      .rcpt-cutter-knob.is-ready {
+        background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e0e7ff 55%, #818cf8 100%);
+        animation: rcptCutterPulse 1.35s ease-in-out infinite;
+      }
+      @keyframes rcptCutterPulse {
+        0%, 100% { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.32), 0 0 0 0 rgba(99, 102, 241, 0.45); }
+        50% { box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45), 0 0 0 6px rgba(99, 102, 241, 0); }
+      }
+      .rcpt-cutter-knob.is-sliding { animation: none; }
+
+      /* Bottom-Down Paper Feed Container */
+      .rcpt-paper-feed {
         position: fixed; z-index: 85; overflow: hidden; pointer-events: none;
       }
-      .rcpt-paper-out .rcpt-sheet { pointer-events: auto; cursor: pointer; }
+      .rcpt-paper-feed .rcpt-sheet {
+        position: relative; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.20));
+      }
       .rcpt-tear-hint {
         position: fixed; z-index: 87; transform: translateX(-50%); white-space: nowrap;
-        padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 500;
-        color: var(--text); background: var(--color-base); border: 0;
-        backdrop-filter: none; -webkit-backdrop-filter: none;
-        box-shadow: var(--neu-raised-sm); cursor: pointer; animation: rcptBob 1.2s ease-in-out infinite;
+        padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        color: var(--text); background: var(--glass-strong); border: 1px solid var(--glass-border);
+        backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%);
+        box-shadow: var(--glass-shadow); cursor: pointer;
+        animation: rcptHintBob 1.35s ease-in-out infinite;
       }
-      @keyframes rcptBob { 0%,100% { margin-top: 0; } 50% { margin-top: -4px; } }
-      .rcpt-panel {
-        position: fixed; z-index: 88; width: 320px; max-height: min(78vh, 640px); overflow-y: auto;
-        padding: 20px; border-radius: var(--radius-cards); color: var(--text);
-        background: var(--color-base); border: 0;
-        backdrop-filter: none; -webkit-backdrop-filter: none;
-        box-shadow: var(--neu-raised);
-        animation: rcptPanelIn .28s cubic-bezier(.32,.72,0,1) both;
+      @keyframes rcptHintBob { 0%, 100% { margin-top: 0; } 50% { margin-top: 4px; } }
+
+      /* Apple Liquid Glass Floating Popovers (Settings / Format / Archive) */
+      .rcpt-popover {
+        position: fixed; z-index: 92; width: 310px; max-height: min(76vh, 620px); overflow-y: auto;
+        padding: 16px 17px; border-radius: 22px; color: var(--text);
+        background: var(--glass-strong); border: 1px solid var(--glass-border);
+        backdrop-filter: blur(30px) saturate(185%); -webkit-backdrop-filter: blur(30px) saturate(185%);
+        box-shadow: var(--glass-shadow-hover);
+        animation: rcptPopIn .24s var(--spring) both;
       }
-      @keyframes rcptPanelIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
-      .rcpt-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-      .rcpt-panel-title { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
-      .rcpt-panel-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 1px; }
-      .rcpt-x {
-        width: 30px; height: 30px; border-radius: 50%; border: 0;
-        background: var(--color-base); color: var(--text-dim); cursor: pointer; font-size: 14px; line-height: 1;
-        box-shadow: var(--neu-raised-sm); transition: box-shadow 200ms ease-out, color 200ms ease-out;
+      .rcpt-format-pop { width: 220px; padding: 12px; }
+      @keyframes rcptPopIn {
+        from { opacity: 0; transform: translateY(6px) scale(.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
       }
-      .rcpt-x:hover { color: var(--text); box-shadow: var(--neu-hover-sm); }
-      .rcpt-x:active { box-shadow: var(--neu-recessed-sm); }
-      .rcpt-textarea {
-        width: 100%; min-height: 104px; resize: vertical; padding: 12px 14px; border-radius: var(--radius-inputs);
-        border: 0; background: var(--color-base); color: var(--text);
-        box-shadow: var(--neu-recessed-sm); font: inherit; font-size: 13.5px; line-height: 1.6; outline: none;
-        transition: box-shadow 200ms ease-out;
+      .rcpt-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .rcpt-pop-title { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+      .rcpt-pop-sub { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
+      .rcpt-pop-close {
+        width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--glass-border);
+        background: var(--glass-subtle); color: var(--text-dim); cursor: pointer; font-size: 13px; line-height: 1;
+        transition: background .15s ease, color .15s ease;
       }
-      .rcpt-textarea:focus { box-shadow: var(--neu-focus-recess); }
-      .rcpt-seg { display: flex; gap: 4px; padding: 4px; margin: 12px 0; border-radius: 999px;
-        background: var(--color-base); border: 0; box-shadow: var(--neu-recessed-sm); }
+      .rcpt-pop-close:hover { background: var(--glass-strong); color: var(--text); }
+      .rcpt-pop-sec { font-size: 11px; font-weight: 600; color: var(--text-dim); margin: 10px 0 6px; letter-spacing: .03em; }
+      .rcpt-pop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+      .rcpt-pop-label { font-size: 12.5px; color: var(--text); font-weight: 500; white-space: nowrap; }
+      .rcpt-pop-sep { height: 1px; background: var(--glass-border); margin: 8px 0; }
+      .rcpt-seg {
+        display: flex; gap: 3px; padding: 3px; border-radius: 999px;
+        background: var(--glass-subtle); border: 1px solid var(--glass-border);
+      }
       .rcpt-seg button {
-        flex: 1; padding: 6px 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
-        color: var(--text-dim); font: inherit; font-size: 12px; font-weight: 500; white-space: nowrap;
-        transition: box-shadow 200ms ease-out, color 200ms ease-out;
+        flex: 1; padding: 4px 8px; border: 0; border-radius: 999px; background: transparent;
+        color: var(--text-dim); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        transition: background .18s ease, color .18s ease, box-shadow .18s ease;
       }
-      .rcpt-seg button.active { background: var(--color-base); color: var(--color-blurple); box-shadow: var(--neu-raised-sm); font-weight: 600; }
-      .rcpt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; }
-      .rcpt-row-label { font-size: 12.5px; color: var(--text-dim); font-weight: 500; }
-      .rcpt-swatches { display: flex; gap: 8px; }
+      .rcpt-seg button.active { background: var(--lg-droplet-bg); color: var(--lg-droplet-fg); box-shadow: var(--lg-droplet-shadow); }
+      .rcpt-swatches { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
       .rcpt-swatch {
-        width: 22px; height: 22px; border-radius: 50%; cursor: pointer; padding: 0;
-        border: 2px solid var(--color-base); box-shadow: var(--neu-raised-sm);
+        width: 21px; height: 21px; border-radius: 50%; cursor: pointer; padding: 0;
+        border: 2px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16);
+        transition: transform .15s var(--spring), box-shadow .15s ease;
       }
-      .rcpt-swatch.active { box-shadow: 0 0 0 2px var(--color-blurple), 0 0 0 4px var(--color-highlight); }
-      .rcpt-select {
-        padding: 6px 10px; border-radius: var(--radius-inputs); border: 0;
-        background: var(--color-base); color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer;
-        box-shadow: var(--neu-recessed-sm);
+      .rcpt-swatch:hover { transform: scale(1.14); }
+      .rcpt-swatch.active { box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(255, 255, 255, 0.85); transform: scale(1.08); }
+      .rcpt-switch { position: relative; width: 38px; height: 22px; flex: none; cursor: pointer; }
+      .rcpt-switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+      .rcpt-switch span {
+        position: absolute; inset: 0; border-radius: 999px; background: rgba(120, 130, 150, 0.32);
+        transition: background .2s ease; pointer-events: none;
       }
-      /* Authentic StyleKit Soft Toggle: recessed 32px track, raised 24px circular knob */
-      .rcpt-toggle { position: relative; width: 52px; height: 32px; flex: none; cursor: pointer; }
-      .rcpt-toggle input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-      .rcpt-toggle span {
-        position: absolute; inset: 0; border-radius: 16px; background: var(--color-base);
-        box-shadow: var(--neu-recessed-sm);
-        transition: box-shadow 200ms ease-out, background-color 200ms ease-out; pointer-events: none;
+      .rcpt-switch span::after {
+        content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 17px; height: 17px; border-radius: 50%;
+        background: #fff; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+        transition: transform .22s var(--spring);
       }
-      .rcpt-toggle span::after {
-        content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
-        background: var(--color-base); box-shadow: var(--neu-raised-sm);
-        transition: transform 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
+      .rcpt-switch input:checked + span { background: #34c759; }
+      .rcpt-switch input:checked + span::after { transform: translateX(16px); }
+      .rcpt-fmt-list { display: flex; flex-direction: column; gap: 3px; }
+      .rcpt-fmt-item {
+        display: flex; align-items: center; justify-content: space-between; width: 100%;
+        padding: 7px 10px; border: 0; border-radius: 11px; background: transparent;
+        color: var(--text); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; text-align: left;
+        transition: background .14s ease, color .14s ease;
       }
-      .rcpt-toggle input:checked + span::after {
-        background: var(--color-blurple);
-        box-shadow: 2px 2px 6px rgba(109, 93, 252, 0.4), -2px -2px 6px var(--color-highlight);
-        transform: translateX(20px);
+      .rcpt-fmt-item:hover { background: var(--glass-subtle); }
+      .rcpt-fmt-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+      .rcpt-fmt-glyph { font-family: var(--data-font); font-size: 12px; opacity: .78; width: 22px; display: inline-block; }
+      .rcpt-fmt-apply {
+        width: 100%; margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+        border: 1px solid var(--glass-border); background: var(--glass-subtle);
+        color: var(--text); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+        transition: background .15s ease;
       }
-      .rcpt-actions { display: flex; gap: 10px; margin-top: 14px; }
-      .rcpt-print-btn {
-        flex: 1; padding: 11px 0; border: 0; border-radius: var(--radius-buttons); cursor: pointer;
-        background: var(--color-blurple); color: #fff; font: inherit; font-size: 13.5px; font-weight: 500;
-        box-shadow: 6px 6px 14px var(--color-shadow-grey), -6px -6px 14px var(--color-highlight);
-        transition: box-shadow 200ms ease-out, opacity 200ms ease-out;
-      }
-      .rcpt-print-btn:hover { opacity: .96; box-shadow: 3px 3px 7px var(--color-shadow-grey), -3px -3px 7px var(--color-highlight); }
-      .rcpt-print-btn:active { box-shadow: inset 4px 4px 8px rgba(45, 34, 130, 0.42), inset -4px -4px 8px rgba(147, 136, 255, 0.35); transform: none; }
-      .rcpt-print-btn:disabled { opacity: .48; cursor: not-allowed; box-shadow: var(--neu-recessed-sm); }
-      .rcpt-ghost-btn {
-        padding: 11px 16px; border-radius: var(--radius-buttons); cursor: pointer; font: inherit; font-size: 13px; font-weight: 500;
-        background: var(--color-base); border: 0; color: var(--text);
-        box-shadow: var(--neu-raised-sm); transition: box-shadow 200ms ease-out;
-      }
-      .rcpt-ghost-btn:hover { box-shadow: var(--neu-hover-sm); }
-      .rcpt-ghost-btn:active { box-shadow: var(--neu-recessed-sm); }
+      .rcpt-fmt-apply:hover { background: var(--accent-soft); color: var(--accent); }
       .rcpt-archive-item {
-        display: flex; align-items: center; gap: 8px; padding: 9px 12px; margin-top: 10px;
-        border-radius: var(--radius-buttons); background: var(--color-base); border: 0;
-        box-shadow: var(--neu-raised-sm);
+        display: flex; align-items: center; gap: 8px; padding: 9px 10px; margin-top: 8px;
+        border-radius: 13px; background: var(--glass-subtle); border: 1px solid var(--glass-border);
       }
-      .rcpt-archive-text { flex: 1; min-width: 0; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .rcpt-archive-date { font-size: 11px; color: var(--text-dim); flex: none; }
+      .rcpt-archive-meta { flex: 1; min-width: 0; }
+      .rcpt-archive-text { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .rcpt-archive-date { font-family: var(--data-font); font-size: 10.5px; color: var(--text-dim); margin-top: 2px; }
       .rcpt-mini-btn {
-        flex: none; padding: 5px 11px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 500;
-        background: var(--color-base); border: 0; color: var(--text);
-        box-shadow: var(--neu-raised-sm); transition: box-shadow 200ms ease-out;
-      }
-      .rcpt-mini-btn:hover { box-shadow: var(--neu-hover-sm); }
-      .rcpt-mini-btn:active { box-shadow: var(--neu-recessed-sm); }
-      .rcpt-mini-btn.danger { color: var(--color-coral); }
-      .rcpt-empty { padding: 18px 0 8px; text-align: center; color: var(--text-dim); font-size: 12.5px; }
-      /* --- 小票纸片 --- */
-      .rcpt-sheet {
-        position: fixed; z-index: 80; color: #33302a; cursor: grab; user-select: none; -webkit-user-select: none;
-        touch-action: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", monospace;
-        filter: drop-shadow(0 10px 18px rgba(15,23,42,.22));
-      }
-      .rcpt-sheet.is-dragging { cursor: grabbing; filter: drop-shadow(0 18px 28px rgba(15,23,42,.3)); }
-      .rcpt-sheet-inner {
-        position: relative; padding: 14px 16px 12px; background: var(--rcpt-paper, #fffdf5);
-        background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px);
-      }
-      .rcpt-sheet-inner::before, .rcpt-sheet-inner::after {
-        content: ""; position: absolute; left: 0; right: 0; height: 7px;
-        background:
-          linear-gradient(-45deg, transparent 5px, var(--rcpt-paper, #fffdf5) 0) 0 0/14px 14px repeat-x,
-          linear-gradient(45deg, transparent 5px, var(--rcpt-paper, #fffdf5) 0) 7px 0/14px 14px repeat-x;
-      }
-      .rcpt-sheet-inner::before { top: -7px; transform: scaleY(-1); }
-      .rcpt-sheet-inner::after { bottom: -7px; }
-      .rcpt-tape {
-        position: absolute; top: -12px; left: 50%; width: 74px; height: 22px; z-index: 2;
-        transform: translateX(-50%) rotate(-3deg); border-radius: 2px; pointer-events: none;
-        background: linear-gradient(100deg, rgba(250,214,120,.55), rgba(250,214,120,.75) 45%, rgba(244,196,90,.5));
-        box-shadow: 0 1px 3px rgba(15,23,42,.15);
-        clip-path: polygon(2% 8%, 98% 0, 100% 88%, 0 100%);
-      }
-      .rcpt-sticker {
-        position: absolute; top: 8px; right: 10px; width: 20px; height: 20px; z-index: 2; pointer-events: none;
-        background: var(--rcpt-sticker, #f28b82); transform: rotate(14deg);
-        clip-path: polygon(50% 0, 63% 34%, 98% 35%, 70% 57%, 80% 92%, 50% 71%, 20% 92%, 30% 57%, 2% 35%, 37% 34%);
-        filter: drop-shadow(0 1px 2px rgba(15,23,42,.25));
-      }
-      .rcpt-head { text-align: center; font-size: 11px; letter-spacing: .18em; color: #8a8474; padding-bottom: 7px;
-        border-bottom: 1.5px dashed rgba(51,48,42,.3); margin-bottom: 9px; }
-      .rcpt-date { text-align: center; font-size: 11px; color: #8a8474; margin-bottom: 8px; letter-spacing: .06em; }
-      .rcpt-lines { line-height: 1.65; word-break: break-word; }
-      .rcpt-line { white-space: pre-wrap; min-height: 1.2em; }
-      .rcpt-line.ruled { border-bottom: 1px dotted rgba(51,48,42,.28); padding-bottom: 2px; margin-bottom: 2px; }
-      .rcpt-check { display: flex; gap: 8px; align-items: flex-start; padding: 1px 0; }
-      .rcpt-check input { margin-top: 3px; width: 14px; height: 14px; accent-color: #4f46e5; cursor: pointer; flex: none; }
-      .rcpt-check.done .rcpt-check-text { text-decoration: line-through; opacity: .5; }
-      .rcpt-foot { margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed rgba(51,48,42,.3); text-align: center; }
-      .rcpt-barcode {
-        height: 34px; margin: 2px 18px 4px;
-        background: repeating-linear-gradient(90deg,
-          #33302a 0 2px, transparent 2px 4px, #33302a 4px 7px, transparent 7px 9px,
-          #33302a 9px 10px, transparent 10px 14px, #33302a 14px 17px, transparent 17px 19px,
-          #33302a 19px 20px, transparent 20px 23px, #33302a 23px 26px, transparent 26px 28px);
-      }
-      .rcpt-barcode-num { font-size: 10.5px; letter-spacing: .32em; color: #6d675a; }
-      .rcpt-thanks { font-size: 11px; letter-spacing: .22em; color: #8a8474; margin-top: 5px; }
-      .rcpt-tools {
-        position: absolute; top: -14px; right: -8px; z-index: 3; display: flex; gap: 4px;
-        opacity: 0; pointer-events: none; transition: opacity .16s ease-out;
-      }
-      .rcpt-sheet:hover .rcpt-tools, .rcpt-sheet:focus-within .rcpt-tools { opacity: 1; pointer-events: auto; }
-      .rcpt-tools button {
-        padding: 4px 10px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 600;
-        font-family: -apple-system, "PingFang SC", sans-serif;
+        flex: none; padding: 4px 9px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 600;
         background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--text);
-        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-        box-shadow: 0 4px 12px rgba(15,23,42,.18);
+        transition: background .14s ease, color .14s ease;
       }
-      .rcpt-tools button:hover { border-color: var(--glass-border-hover); }
-      .rcpt-tools button.danger { color: var(--down); }
+      .rcpt-mini-btn:hover { background: var(--accent-soft); color: var(--accent); }
+      .rcpt-mini-btn.danger:hover { background: var(--down-soft); color: var(--down); }
+      .rcpt-empty { padding: 18px 0 6px; text-align: center; color: var(--text-dim); font-size: 12.5px; }
+
+      /* Authentic Thermal Paper Sheets (Straight top edge + bottom-only sawtooth) */
+      .rcpt-sheet {
+        position: fixed; z-index: 80; cursor: grab; user-select: none; -webkit-user-select: none;
+        touch-action: none; color: var(--rcpt-ink, #23252a);
+        filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
+        transition: filter .18s ease;
+      }
+      .rcpt-sheet[data-font="mono"] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; }
+      .rcpt-sheet[data-font="sans"] { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .rcpt-sheet[data-font="clean"] { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; letter-spacing: .015em; }
+      .rcpt-sheet.is-dragging { cursor: grabbing; filter: drop-shadow(0 20px 32px rgba(15, 23, 42, 0.26)); }
+      .rcpt-sheet.is-pinned .rcpt-sheet-inner { box-shadow: inset 0 2px 0 rgba(99, 102, 241, 0.55); }
+      .rcpt-sheet-inner {
+        position: relative; padding: 18px 18px 14px;
+        background: var(--rcpt-paper, #f9ecc7);
+        background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.01) 0 2px, transparent 2px 4px);
+        border-radius: 2px 2px 0 0;
+      }
+      /* Bottom-only sawtooth zigzag tear edge (no top teeth!) */
+      .rcpt-sheet-inner::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px;
+        background:
+          linear-gradient(-45deg, transparent 5px, var(--rcpt-paper, #f9ecc7) 0) 0 0 / 12px 12px repeat-x,
+          linear-gradient(45deg, transparent 5px, var(--rcpt-paper, #f9ecc7) 0) 6px 0 / 12px 12px repeat-x;
+      }
+
+      /* Top Centered Decorations (tape / flower / dot) */
+      .rcpt-dec-tape {
+        position: absolute; top: -10px; left: 50%; width: 66px; height: 18px; z-index: 3;
+        transform: translateX(-50%) rotate(-3deg); pointer-events: none;
+        background: var(--rcpt-decor, #c86d60); opacity: .78;
+        clip-path: polygon(2% 4%, 98% 0, 99% 94%, 0 100%);
+        box-shadow: 0 2px 4px rgba(15, 23, 42, 0.14);
+      }
+      .rcpt-dec-dot {
+        position: absolute; top: -10px; left: 50%; width: 20px; height: 20px; z-index: 3;
+        transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+        background: var(--rcpt-decor, #c86d60);
+        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), inset 0 1px 2px rgba(255, 255, 255, 0.38);
+      }
+      .rcpt-dec-flower {
+        position: absolute; top: -13px; left: 50%; width: 26px; height: 26px; z-index: 3;
+        transform: translateX(-50%); pointer-events: none;
+        filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.18));
+      }
+      .rcpt-dec-flower svg { display: block; width: 100%; height: 100%; }
+
+      .rcpt-head {
+        text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .12em;
+        color: var(--rcpt-ink, #23252a); margin-bottom: 8px;
+      }
+      .rcpt-meta-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px; color: var(--rcpt-muted, #6b7280);
+        padding-bottom: 7px; margin-bottom: 10px;
+        border-bottom: 1px dashed var(--rcpt-rule, rgba(0, 0, 0, 0.22));
+      }
+      .rcpt-lines { line-height: 1.72; word-break: break-word; min-height: 22px; }
+      .rcpt-line { white-space: pre-wrap; min-height: 1.25em; }
+      .rcpt-check { display: flex; gap: 8px; align-items: flex-start; padding: 1.5px 0; cursor: pointer; }
+      .rcpt-check input {
+        margin-top: 3.5px; width: 13.5px; height: 13.5px; accent-color: var(--rcpt-barcode, #23252a);
+        cursor: pointer; flex: none;
+      }
+      .rcpt-check.done .rcpt-check-text { text-decoration: line-through; opacity: .48; }
+      .rcpt-foot {
+        margin-top: 14px; padding-top: 10px;
+        border-top: 1px dashed var(--rcpt-rule, rgba(0, 0, 0, 0.22));
+        text-align: center;
+      }
+      .rcpt-barcode { display: block; width: 88%; height: 28px; margin: 0 auto 5px; }
+      .rcpt-barcode-num {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 9px; letter-spacing: .2em; color: var(--rcpt-muted, #6b7280);
+      }
+
+      /* Vertical Floating Apple Liquid Glass Action Rail (right edge of receipt) */
+      .rcpt-rail {
+        position: absolute; top: 8px; right: -40px; z-index: 5;
+        display: flex; flex-direction: column; gap: 4px; padding: 4px;
+        border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border);
+        backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%);
+        box-shadow: var(--glass-shadow);
+        opacity: 0; pointer-events: none; transform: translateX(-4px);
+        transition: opacity .16s ease, transform .18s var(--spring);
+      }
+      .rcpt-sheet:hover .rcpt-rail,
+      .rcpt-sheet:focus-within .rcpt-rail { opacity: 1; pointer-events: auto; transform: translateX(0); }
+      .rcpt-rail button {
+        width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0;
+        display: grid; place-items: center; cursor: pointer;
+        background: transparent; color: var(--text-dim);
+        transition: background .14s ease, color .14s ease;
+      }
+      .rcpt-rail button:hover { background: var(--glass-subtle); color: var(--text); }
+      .rcpt-rail button.is-active { background: var(--accent-soft); color: var(--accent); }
+      .rcpt-rail button.danger:hover { background: var(--down-soft); color: var(--down); }
+      .rcpt-rail svg { width: 13.5px; height: 13.5px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Inline Receipt Editor */
       .rcpt-edit-area {
-        width: 100%; min-height: 90px; resize: vertical; padding: 8px; border-radius: 6px;
-        border: 1.5px dashed rgba(79,70,229,.5); background: rgba(255,255,255,.55); color: #33302a;
-        font: inherit; line-height: 1.6; outline: none;
+        width: 100%; min-height: 92px; resize: vertical; padding: 8px; border-radius: 8px;
+        border: 1.5px dashed var(--rcpt-barcode, var(--accent));
+        background: rgba(255, 255, 255, 0.25); color: inherit; font: inherit; line-height: 1.6; outline: none;
       }
       .rcpt-edit-actions { display: flex; gap: 6px; margin-top: 8px; }
       .rcpt-edit-actions button {
-        flex: 1; padding: 6px 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
-        font-family: -apple-system, "PingFang SC", sans-serif; border: 1px solid rgba(51,48,42,.2);
-        background: rgba(255,255,255,.6); color: #33302a;
+        flex: 1; padding: 5px 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 600;
+        font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+        border: 1px solid var(--rcpt-rule, rgba(0, 0, 0, 0.2)); background: rgba(255, 255, 255, 0.35); color: inherit;
       }
-      .rcpt-edit-actions button.save { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+      .rcpt-edit-actions button.save { background: var(--accent); border-color: var(--accent); color: #fff; }
+
       @media (prefers-reduced-motion: reduce) {
-        .rcpt-panel, .rcpt-tear-hint, .rcpt-printer .rcpt-led { animation: none; }
-        .rcpt-printer, .rcpt-tools { transition: none; }
+        .rcpt-popover, .rcpt-tear-hint, .rcpt-cutter-knob.is-ready { animation: none; }
+        .rcpt-machine, .rcpt-sheet, .rcpt-rail, .rcpt-launcher { transition: none; }
       }
     }
   </style>
@@ -7756,28 +7162,34 @@ function broadcastThemeToIframes(override) {
 
 function applyTheme(storedOverride) {
   var meta = document.querySelector('meta[name="color-scheme"]');
-  if (meta) meta.content = (storedOverride === "light" || storedOverride === "dark") ? storedOverride : "light";
-  var resolved = (storedOverride === "light" || storedOverride === "dark") ? storedOverride : "light";
+  if (meta) meta.content = (storedOverride === "light" || storedOverride === "dark") ? storedOverride : "light dark";
+  var resolved = (storedOverride === "light" || storedOverride === "dark") ? storedOverride : systemScheme();
   document.documentElement.setAttribute("data-theme", resolved);
   var tc = document.getElementById("themeColorMeta");
-  if (tc) tc.content = resolved === "dark" ? "#1f242d" : "#e0e5ec";
+  if (tc) tc.content = resolved === "dark" ? "#080b14" : "#e7edf8";
   var btn = document.getElementById("themeBtn");
   if (btn) {
     btn.textContent = String.fromCharCode(resolved === "dark" ? 0x2600 : 0x263e);
     btn.setAttribute("aria-label", resolved === "dark" ? "切换为浅色模式" : "切换为深色模式");
     btn.title = resolved === "dark" ? "切换为浅色模式" : "切换为深色模式";
   }
-  broadcastThemeToIframes(resolved);
+  broadcastThemeToIframes(storedOverride === "light" || storedOverride === "dark" ? storedOverride : null);
 }
 
 function toggleTheme() {
-  var current = document.documentElement.getAttribute("data-theme") || "light";
+  var current = document.documentElement.getAttribute("data-theme") || systemScheme();
   var target = current === "dark" ? "light" : "dark";
   try {
-    localStorage.setItem("color-scheme", target);
-    localStorage.removeItem("portfolio-theme");
-  } catch (e) {}
-  applyTheme(target);
+    if (target === systemScheme()) {
+      localStorage.removeItem("color-scheme");
+      localStorage.removeItem("portfolio-theme");
+      applyTheme(null);
+    } else {
+      localStorage.setItem("color-scheme", target);
+      localStorage.removeItem("portfolio-theme");
+      applyTheme(target);
+    }
+  } catch (e) { applyTheme(target); }
 }
 
 function initTheme() {
@@ -14950,61 +14362,164 @@ window.addEventListener("hashchange", routeFromHash);
 })();
 </script>
 <script>
-/* Receipt Note 小票打印机（仅电脑端 >1024px，原创实现） */
+/* Receipt Note 小票打印机（仅电脑端 >1024px，复刻 00-fish/receipt-note-downloads & BV1qHUuzfEXL） */
 (function () {
   "use strict";
   var KEY = "workbench-receipts-v1";
   var mq = window.matchMedia("(min-width: 1025px)");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var PRINTER_COLORS = [
-    { name: "奶油黄", body: "#f2c14e", dark: "#d9a832", light: "#f8d98a" },
-    { name: "薄荷绿", body: "#7fc8a9", dark: "#5cab8a", light: "#a9dec6" },
-    { name: "珊瑚粉", body: "#f28b82", dark: "#dd6f66", light: "#f8b3ac" },
-    { name: "天空蓝", body: "#7aa7d9", dark: "#5d8ac2", light: "#a8c6e8" },
-    { name: "葡萄紫", body: "#9b8cd9", dark: "#7f6ec4", light: "#bfb2e8" },
-    { name: "奶白", body: "#ece5d8", dark: "#d3c8b2", light: "#f7f2e7" }
+
+  var PRINTER_THEMES = [
+    { name: "经典奶白", body: "#f2f2ee", hi: "rgba(255,255,255,0.95)", lo: "rgba(15,23,42,0.14)", fg: "#2b2e33", dim: "rgba(43,46,51,0.60)", dark: false },
+    { name: "奶油黄",   body: "#f4d98c", hi: "rgba(255,248,220,0.92)", lo: "rgba(120,86,10,0.20)", fg: "#3a311a", dim: "rgba(58,49,26,0.62)", dark: false },
+    { name: "薄荷绿",   body: "#b9dfc9", hi: "rgba(232,250,240,0.92)", lo: "rgba(22,82,56,0.18)",  fg: "#1f3a2c", dim: "rgba(31,58,44,0.62)", dark: false },
+    { name: "樱花粉",   body: "#f2c2cc", hi: "rgba(255,238,242,0.92)", lo: "rgba(130,36,58,0.18)", fg: "#44222c", dim: "rgba(68,34,44,0.62)", dark: false },
+    { name: "雾霾蓝",   body: "#bfd4ec", hi: "rgba(236,245,255,0.92)", lo: "rgba(28,62,108,0.18)", fg: "#1f334a", dim: "rgba(31,51,74,0.62)", dark: false },
+    { name: "炭灰",     body: "#454851", hi: "rgba(255,255,255,0.20)", lo: "rgba(0,0,0,0.36)",     fg: "#f0f2f6", dim: "rgba(240,242,246,0.68)", dark: true }
   ];
-  var PAPER_COLORS = [
-    { name: "纯白", value: "#fffdf5" },
-    { name: "米黄", value: "#f7ecd2" },
-    { name: "粉色", value: "#fde8ec" },
-    { name: "薄荷", value: "#e3f2e7" },
-    { name: "天蓝", value: "#e4eefb" }
+
+  var PAPER_THEMES = [
+    { name: "纯白",   bg: "#ffffff", ink: "#23252a", muted: "#6b7280", rule: "rgba(35,37,42,0.22)",   barcode: "#23252a" },
+    { name: "奶油黄", bg: "#f9ecc7", ink: "#453b24", muted: "#85744e", rule: "rgba(69,59,36,0.24)",   barcode: "#2d2618" },
+    { name: "天空蓝", bg: "#e6eef8", ink: "#334155", muted: "#64748b", rule: "rgba(51,65,85,0.22)",   barcode: "#991b33" },
+    { name: "樱花粉", bg: "#f9e6ec", ink: "#4a3440", muted: "#8c6b7c", rule: "rgba(74,52,64,0.22)",   barcode: "#2b4c8c" },
+    { name: "薄荷绿", bg: "#e2f0e6", ink: "#243b2e", muted: "#5b7a68", rule: "rgba(36,59,46,0.22)",   barcode: "#1e2923" },
+    { name: "暗夜紫", bg: "#5b4678", ink: "#f4effa", muted: "#c4b5dc", rule: "rgba(244,239,250,0.26)", barcode: "#a7f3d0" },
+    { name: "炭灰黑", bg: "#2c2e35", ink: "#eef1f6", muted: "#9ca3af", rule: "rgba(238,241,246,0.24)", barcode: "#cbd5e1" }
   ];
-  var STICKERS = ["#f28b82", "#f2c14e", "#7fc8a9", "#7aa7d9", "#9b8cd9"];
+
+  var DECOR_TYPES = [
+    { id: "none",   name: "无" },
+    { id: "tape",   name: "胶带" },
+    { id: "flower", name: "花朵" },
+    { id: "dot",    name: "圆贴" }
+  ];
+
+  var DECOR_COLORS = [
+    "#b5bdb8", "#3c3f46", "#c86d60", "#d98a5f",
+    "#e5a4b4", "#8db3d9", "#a99bd4", "#e8c56b"
+  ];
+
+  var TYPEFACES = [
+    { id: "mono",  name: "打字机" },
+    { id: "sans",  name: "无衬线" },
+    { id: "clean", name: "极简体" }
+  ];
+
   var FORMATS = [
-    { id: "plain", name: "纯文本" },
-    { id: "check", name: "清单" },
-    { id: "bullet", name: "圆点" },
-    { id: "ruled", name: "横线" },
-    { id: "number", name: "编号" }
+    { id: "plain",   name: "纯文本",   glyph: "Aa" },
+    { id: "check",   name: "待办清单", glyph: "☐" },
+    { id: "bullet",  name: "圆点列表", glyph: "•" },
+    { id: "dash",    name: "短横列表", glyph: "—" },
+    { id: "star",    name: "星标列表", glyph: "★" },
+    { id: "diamond", name: "菱形列表", glyph: "◆" },
+    { id: "number",  name: "编号列表", glyph: "1." }
   ];
+
+  var SVG = {
+    gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    stow: '<svg viewBox="0 0 24 24"><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M12 4v10m0 0-4-4m4 4 4-4"/></svg>',
+    archive: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+    stack: '<svg viewBox="0 0 24 24"><path d="M12 4 3 8.5 12 13l9-4.5L12 4z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>',
+    printer: '<svg viewBox="0 0 24 24"><path d="M6 9V4h12v5"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="6" rx="1"/></svg>',
+    minus: '<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>',
+    power: '<svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M17.66 6.34a8 8 0 1 1-11.32 0"/></svg>',
+    pin: '<svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1V3H8v2a1 1 0 0 1 1 1z"/></svg>',
+    edit: '<svg viewBox="0 0 24 24"><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/></svg>',
+    trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>'
+  };
 
   function defaults() {
     return {
       settings: {
-        printer: 0, paper: 0, fontSize: 13, paperWidth: 240, format: "plain",
-        showDate: true, showBarcode: true, decor: true, sound: true
+        printer: 0, paper: 1, typeface: "mono", fontSize: 13.5, paperWidth: 245,
+        format: "check", decorType: "tape", decorColor: 2,
+        showDate: true, showBarcode: true, sound: true
       },
+      nextSerial: 1,
+      collapsed: false,
+      hidden: false,
+      stowed: false,
+      stacked: false,
+      stackPos: null,
       printerPos: null,
       receipts: [],
       zTop: 80
     };
   }
+
+  function findNearestPaperTheme(hex) {
+    var h = String(hex || "").toLowerCase();
+    for (var i = 0; i < PAPER_THEMES.length; i++) {
+      if (PAPER_THEMES[i].bg.toLowerCase() === h) return i;
+    }
+    if (h === "#fffdf5") return 0;
+    if (h === "#f7ecd2") return 1;
+    if (h === "#fde8ec") return 3;
+    if (h === "#e3f2e7") return 4;
+    if (h === "#e4eefb") return 2;
+    return 1;
+  }
+
+  function migrateState(raw) {
+    var d = defaults();
+    if (!raw || typeof raw !== "object") return d;
+    var rs = raw.settings || {};
+    var s = Object.assign({}, d.settings, rs);
+    if (typeof rs.printer === "number") s.printer = clamp(rs.printer, 0, PRINTER_THEMES.length - 1);
+    if (typeof rs.paper === "number") s.paper = clamp(rs.paper, 0, PAPER_THEMES.length - 1);
+    if (!rs.decorType) s.decorType = rs.decor === false ? "none" : "tape";
+    if (typeof rs.decorColor !== "number") s.decorColor = 2;
+    if (!rs.typeface) s.typeface = "mono";
+    d.settings = s;
+    d.collapsed = !!raw.collapsed;
+    d.hidden = !!raw.hidden;
+    d.stowed = !!raw.stowed;
+    d.stacked = !!raw.stacked;
+    d.stackPos = raw.stackPos || null;
+    d.printerPos = raw.printerPos || null;
+    d.zTop = typeof raw.zTop === "number" ? raw.zTop : 80;
+    var list = Array.isArray(raw.receipts) ? raw.receipts : [];
+    var maxSerial = 0;
+    d.receipts = list.map(function (r, idx) {
+      var nr = Object.assign({}, r);
+      var serial = typeof nr.serial === "number" && nr.serial > 0 ? nr.serial : (idx + 1);
+      nr.serial = serial;
+      if (serial > maxSerial) maxSerial = serial;
+      var st = Object.assign({}, nr.style || {});
+      if (typeof st.paperIdx !== "number") {
+        st.paperIdx = findNearestPaperTheme(st.paper);
+      }
+      st.paperIdx = clamp(st.paperIdx, 0, PAPER_THEMES.length - 1);
+      if (!st.decorType) st.decorType = st.decor === false ? "none" : "tape";
+      if (!st.decorColor) st.decorColor = st.sticker || DECOR_COLORS[2];
+      if (!st.typeface) st.typeface = "mono";
+      if (!st.paperWidth) st.paperWidth = 245;
+      if (!st.fontSize) st.fontSize = 13.5;
+      nr.style = st;
+      nr.pinned = !!nr.pinned;
+      nr.archived = !!nr.archived;
+      nr.checks = Array.isArray(nr.checks) ? nr.checks : [];
+      if (!nr.code) nr.code = String(100000000 + serial * 7919).slice(0, 9);
+      return nr;
+    });
+    d.nextSerial = (typeof raw.nextSerial === "number" && raw.nextSerial > maxSerial)
+      ? raw.nextSerial
+      : (maxSerial + 1);
+    return d;
+  }
+
   var state = defaults();
   function load() {
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (raw && typeof raw === "object") {
-        var d = defaults();
-        state.settings = Object.assign(d.settings, raw.settings || {});
-        state.printerPos = raw.printerPos || null;
-        state.receipts = Array.isArray(raw.receipts) ? raw.receipts : [];
-        state.zTop = typeof raw.zTop === "number" ? raw.zTop : 80;
-      }
+      if (raw) state = migrateState(raw);
     } catch (e) {}
   }
   load();
+
   function save(sync) {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     if (sync !== false && typeof markLocalDataDirty === "function") markLocalDataDirty();
@@ -15012,17 +14527,14 @@ window.addEventListener("hashchange", routeFromHash);
   window.__wbReceiptsCollect = function () { return state; };
   window.__wbReceiptsApply = function (remote) {
     if (!remote || typeof remote !== "object") return;
-    var d = defaults();
-    state.settings = Object.assign(d.settings, remote.settings || {});
-    state.printerPos = remote.printerPos || null;
-    state.receipts = Array.isArray(remote.receipts) ? remote.receipts : [];
-    state.zTop = typeof remote.zTop === "number" ? remote.zTop : 80;
+    state = migrateState(remote);
     save(false);
     if (root) buildAll();
   };
 
-  var root = null, printerEl = null, panelEl = null, panelOpen = false, panelView = "compose";
-  var printing = null, audioCtx = null;
+  var root = null, machineEl = null, launcherEl = null, popoverEl = null;
+  var activePop = null; // "settings" | "format" | "archive" | null
+  var draftText = "", printing = null, audioCtx = null;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -15030,12 +14542,13 @@ window.addEventListener("hashchange", routeFromHash);
     });
   }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function pad3(n) { return String(n).padStart(3, "0"); }
   function fmtDate(ts) {
     var d = new Date(ts), p = function (n) { return (n < 10 ? "0" : "") + n; };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
 
-  /* --- 音效（WebAudio 合成） --- */
+  /* --- WebAudio Thermal Printer & Tear Sounds --- */
   function ac() {
     if (!state.settings.sound) return null;
     try {
@@ -15045,7 +14558,7 @@ window.addEventListener("hashchange", routeFromHash);
     } catch (e) { return null; }
   }
   function noiseBuffer(ctx, dur) {
-    var buf = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * dur), ctx.sampleRate);
+    var buf = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * dur)), ctx.sampleRate);
     var ch = buf.getChannelData(0);
     for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
     return buf;
@@ -15053,84 +14566,116 @@ window.addEventListener("hashchange", routeFromHash);
   function tickSound() {
     var ctx = ac(); if (!ctx) return;
     var t = ctx.currentTime;
-    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx, 0.05);
-    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2400 + Math.random() * 600; bp.Q.value = 1.2;
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx, 0.042);
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2600 + Math.random() * 700; bp.Q.value = 1.4;
     var g = ctx.createGain();
-    g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    g.gain.setValueAtTime(0.045, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.042);
     src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t);
-    var osc = ctx.createOscillator(); osc.type = "sine"; osc.frequency.setValueAtTime(180, t);
-    osc.frequency.exponentialRampToValueAtTime(90, t + 0.06);
+    var osc = ctx.createOscillator(); osc.type = "sine"; osc.frequency.setValueAtTime(195, t);
+    osc.frequency.exponentialRampToValueAtTime(88, t + 0.05);
     var og = ctx.createGain();
-    og.gain.setValueAtTime(0.035, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
-    osc.connect(og); og.connect(ctx.destination); osc.start(t); osc.stop(t + 0.08);
+    og.gain.setValueAtTime(0.03, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+    osc.connect(og); og.connect(ctx.destination); osc.start(t); osc.stop(t + 0.06);
   }
   function tearSound() {
     var ctx = ac(); if (!ctx) return;
     var t = ctx.currentTime;
-    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx, 0.32);
-    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.8;
-    bp.frequency.setValueAtTime(900, t);
-    bp.frequency.exponentialRampToValueAtTime(3200, t + 0.14);
-    bp.frequency.exponentialRampToValueAtTime(700, t + 0.3);
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx, 0.28);
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.85;
+    bp.frequency.setValueAtTime(1000, t);
+    bp.frequency.exponentialRampToValueAtTime(3600, t + 0.12);
+    bp.frequency.exponentialRampToValueAtTime(680, t + 0.27);
     var g = ctx.createGain();
     g.gain.setValueAtTime(0.001, t);
-    g.gain.exponentialRampToValueAtTime(0.11, t + 0.08);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    g.gain.exponentialRampToValueAtTime(0.11, t + 0.07);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
     src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t);
   }
 
-  /* --- 打印机 SVG（原创绘制） --- */
-  function printerSvg() {
-    var c = PRINTER_COLORS[state.settings.printer] || PRINTER_COLORS[0];
-    return '<svg viewBox="0 0 140 112" role="img" aria-label="小票打印机">' +
-      '<ellipse cx="70" cy="104" rx="52" ry="6" fill="rgba(15,23,42,.18)"/>' +
-      '<rect x="26" y="88" width="16" height="12" rx="4" fill="' + c.dark + '"/>' +
-      '<rect x="98" y="88" width="16" height="12" rx="4" fill="' + c.dark + '"/>' +
-      '<rect x="14" y="34" width="112" height="62" rx="16" fill="' + c.body + '"/>' +
-      '<rect x="14" y="34" width="112" height="26" rx="13" fill="' + c.light + '" opacity=".55"/>' +
-      '<rect x="24" y="22" width="92" height="22" rx="10" fill="' + c.body + '"/>' +
-      '<rect x="24" y="22" width="92" height="10" rx="5" fill="' + c.light + '" opacity=".6"/>' +
-      '<rect x="34" y="29" width="72" height="7" rx="3.5" fill="#3a362e"/>' +
-      '<rect x="30" y="52" width="80" height="5" rx="2.5" fill="' + c.dark + '" opacity=".65"/>' +
-      '<circle cx="112" cy="66" r="9" fill="' + c.dark + '"/>' +
-      '<circle cx="112" cy="66" r="4" fill="' + c.light + '"/>' +
-      '<rect x="28" y="64" width="34" height="18" rx="5" fill="rgba(255,255,255,.5)"/>' +
-      '<text x="45" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#5b5340" font-family="monospace">NOTE</text>' +
-      '<circle class="rcpt-led" cx="74" cy="69" r="3.4" fill="#34c759"/>' +
-      '<circle cx="86" cy="69" r="3.4" fill="rgba(255,255,255,.65)"/>' +
-      '<rect x="70" y="78" width="20" height="4" rx="2" fill="' + c.dark + '" opacity=".7"/>' +
-      '</svg>';
-  }
-
-  function printerXY() {
+  /* --- Positioning Helpers --- */
+  function machineXY() {
+    var mw = 276;
+    var mh = state.collapsed ? 46 : 210;
     if (state.printerPos) {
       return {
-        x: clamp(state.printerPos.x, 8, window.innerWidth - 126),
-        y: clamp(state.printerPos.y, 8, window.innerHeight - 104)
+        x: clamp(state.printerPos.x, 10, Math.max(10, window.innerWidth - mw - 10)),
+        y: clamp(state.printerPos.y, 10, Math.max(10, window.innerHeight - mh - 10))
       };
     }
-    return { x: window.innerWidth - 148, y: window.innerHeight - 140 };
+    return { x: Math.max(16, window.innerWidth - mw - 36), y: 92 };
   }
-  function placePrinter() {
-    var p = printerXY();
-    printerEl.style.left = p.x + "px";
-    printerEl.style.top = p.y + "px";
-    if (panelOpen) placePanel();
+  function placeMachine() {
+    if (!machineEl) return;
+    var p = machineXY();
+    machineEl.style.left = p.x + "px";
+    machineEl.style.top = p.y + "px";
+    if (printing) positionFeed();
+    if (activePop) placePopover();
   }
-  function placePanel() {
-    if (!panelEl) return;
-    var p = printerXY(), pw = 320, ph = panelEl.offsetHeight || 480;
-    var x = clamp(p.x + 118 - pw, 12, window.innerWidth - pw - 12);
-    var y = p.y - ph - 14;
-    var above = y >= 12;
-    if (!above) y = Math.min(p.y + 108, window.innerHeight - ph - 12);
-    panelEl.style.left = x + "px";
-    panelEl.style.top = Math.max(12, y) + "px";
-    var ox = clamp(p.x + 59 - x, 24, pw - 24);
-    panelEl.style.transformOrigin = Math.round(ox) + "px " + (above ? "100%" : "0%");
+  function positionFeed() {
+    if (!printing || !machineEl) return;
+    var rect = machineEl.getBoundingClientRect();
+    var slotEl = machineEl.querySelector(".rcpt-slot");
+    var sRect = slotEl ? slotEl.getBoundingClientRect() : rect;
+    var w = printing.w;
+    var feedLeft = clamp(rect.left + rect.width / 2 - w / 2, 8, window.innerWidth - w - 8);
+    var feedTop = sRect.top + sRect.height - 1;
+    printing.out.style.left = feedLeft + "px";
+    printing.out.style.top = feedTop + "px";
+    printing.hint.style.left = (feedLeft + w / 2) + "px";
+    printing.hint.style.top = Math.min(window.innerHeight - 44, feedTop + printing.curH + 14) + "px";
+  }
+  function placePopover() {
+    if (!popoverEl || !machineEl) return;
+    var mRect = machineEl.getBoundingClientRect();
+    var pw = popoverEl.offsetWidth || (activePop === "format" ? 220 : 310);
+    var ph = popoverEl.offsetHeight || 380;
+    var x = mRect.left - pw - 12;
+    if (x < 12) x = mRect.right + 12;
+    x = clamp(x, 12, window.innerWidth - pw - 12);
+    var y = clamp(mRect.top, 12, Math.max(12, window.innerHeight - ph - 12));
+    popoverEl.style.left = x + "px";
+    popoverEl.style.top = y + "px";
   }
 
-  /* --- 小票渲染 --- */
+  /* --- Deterministic Variable-Width SVG Barcode --- */
+  function barcodeSvg(seedStr, color) {
+    var str = String(seedStr || "001");
+    var hash = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      hash ^= str.charCodeAt(i);
+      hash = Math.imul(hash, 16777619) >>> 0;
+    }
+    var x = 2, bars = [];
+    bars.push('<rect x="' + x + '" y="0" width="2" height="28"/>'); x += 4;
+    bars.push('<rect x="' + x + '" y="0" width="1.2" height="28"/>'); x += 3;
+    while (x < 194) {
+      hash = Math.imul(hash ^ (hash >>> 13), 1274126177) >>> 0;
+      var bw = ((hash & 3) === 0) ? 3 : (((hash & 3) === 1) ? 2 : 1.2);
+      var gap = (((hash >>> 2) & 3) === 0) ? 2.8 : (((hash >>> 2) & 1) ? 1.8 : 1.2);
+      if (x + bw > 192) break;
+      bars.push('<rect x="' + x.toFixed(1) + '" y="0" width="' + bw.toFixed(1) + '" height="28"/>');
+      x += bw + gap;
+    }
+    bars.push('<rect x="194" y="0" width="1.2" height="28"/>');
+    bars.push('<rect x="197" y="0" width="2" height="28"/>');
+    return '<svg class="rcpt-barcode" viewBox="0 0 200 28" preserveAspectRatio="none" fill="' + esc(color) + '" aria-hidden="true">' + bars.join("") + "</svg>";
+  }
+
+  function flowerSvg(color) {
+    return '<svg viewBox="0 0 32 32" aria-hidden="true">' +
+      '<g fill="' + esc(color) + '">' +
+        '<circle cx="16" cy="7.5" r="5.5"/>' +
+        '<circle cx="24" cy="13.5" r="5.5"/>' +
+        '<circle cx="21" cy="22.8" r="5.5"/>' +
+        '<circle cx="11" cy="22.8" r="5.5"/>' +
+        '<circle cx="8" cy="13.5" r="5.5"/>' +
+      '</g>' +
+      '<circle cx="16" cy="16" r="4.2" fill="rgba(255,255,255,0.68)"/>' +
+    '</svg>';
+  }
+
+  /* --- Receipt Sheet Rendering --- */
   function linesHtml(r) {
     var lines = String(r.text || "").split("\n");
     return lines.map(function (line, i) {
@@ -15138,113 +14683,187 @@ window.addEventListener("hashchange", routeFromHash);
       if (r.format === "check") {
         var done = r.checks && r.checks[i];
         return '<label class="rcpt-check' + (done ? " done" : "") + '">' +
-          '<input type="checkbox" data-check="' + i + '"' + (done ? " checked" : "") + '>' +
+          '<input type="checkbox" data-check="' + i + '"' + (done ? " checked" : "") + ">" +
           '<span class="rcpt-check-text">' + (t || "&nbsp;") + "</span></label>";
       }
-      if (r.format === "bullet") return '<div class="rcpt-line">' + (line.trim() ? "• " + t : "&nbsp;") + "</div>";
-      if (r.format === "number") return '<div class="rcpt-line">' + (line.trim() ? (i + 1) + ". " + t : "&nbsp;") + "</div>";
-      if (r.format === "ruled") return '<div class="rcpt-line ruled">' + (t || "&nbsp;") + "</div>";
-      return '<div class="rcpt-line">' + (t || "&nbsp;") + "</div>";
+      if (!line.trim()) return '<div class="rcpt-line">&nbsp;</div>';
+      if (r.format === "bullet")  return '<div class="rcpt-line">• ' + t + "</div>";
+      if (r.format === "dash")    return '<div class="rcpt-line">- ' + t + "</div>";
+      if (r.format === "star")    return '<div class="rcpt-line">★ ' + t + "</div>";
+      if (r.format === "diamond") return '<div class="rcpt-line">◆ ' + t + "</div>";
+      if (r.format === "number")  return '<div class="rcpt-line">' + (i + 1) + ". " + t + "</div>";
+      return '<div class="rcpt-line">' + t + "</div>";
     }).join("");
   }
-  function sheetInnerHtml(r) {
-    var s = r.style || {};
-    var h = "";
-    if (s.decor) h += '<div class="rcpt-tape"></div><div class="rcpt-sticker" style="--rcpt-sticker:' + esc(s.sticker || STICKERS[0]) + '"></div>';
-    h += '<div class="rcpt-head">RECEIPT NOTE</div>';
-    if (s.showDate) h += '<div class="rcpt-date">' + esc(fmtDate(r.createdAt)) + "</div>";
-    h += '<div class="rcpt-lines">' + linesHtml(r) + "</div>";
-    h += '<div class="rcpt-foot">';
-    if (s.showBarcode) h += '<div class="rcpt-barcode"></div><div class="rcpt-barcode-num">' + esc(r.code || "") + "</div>";
-    h += '<div class="rcpt-thanks">— 谢 谢 —</div></div>';
-    return h;
-  }
+
   function makeSheet(r, floating) {
+    var st = r.style || {};
+    var pt = PAPER_THEMES[clamp(typeof st.paperIdx === "number" ? st.paperIdx : 1, 0, PAPER_THEMES.length - 1)];
+    var dType = st.decorType || "none";
+    var dColor = st.decorColor || DECOR_COLORS[2];
+    var serStr = pad3(r.serial || 1);
     var el = document.createElement("div");
-    el.className = "rcpt-sheet";
+    el.className = "rcpt-sheet" + (r.pinned ? " is-pinned" : "") + (state.stacked && floating ? " is-stacked" : "");
     el.dataset.id = r.id;
-    var s = r.style || {};
-    el.style.width = (s.paperWidth || 240) + "px";
-    el.style.fontSize = (s.fontSize || 13) + "px";
-    el.style.setProperty("--rcpt-paper", s.paper || PAPER_COLORS[0].value);
-    el.innerHTML = '<div class="rcpt-sheet-inner">' + sheetInnerHtml(r) + "</div>" +
-      (floating
-        ? '<div class="rcpt-tools"><button type="button" data-act="edit">编辑</button>' +
-          '<button type="button" data-act="archive">归档</button>' +
-          '<button type="button" data-act="del" class="danger">删除</button></div>'
-        : "");
+    el.dataset.font = st.typeface || "mono";
+    el.style.width = (st.paperWidth || 245) + "px";
+    el.style.fontSize = (st.fontSize || 13.5) + "px";
+    el.style.setProperty("--rcpt-paper", pt.bg);
+    el.style.setProperty("--rcpt-ink", pt.ink);
+    el.style.setProperty("--rcpt-muted", pt.muted);
+    el.style.setProperty("--rcpt-rule", pt.rule);
+    el.style.setProperty("--rcpt-barcode", pt.barcode);
+    el.style.setProperty("--rcpt-decor", dColor);
+
+    var decHtml = "";
+    if (dType === "tape") decHtml = '<div class="rcpt-dec-tape"></div>';
+    else if (dType === "dot") decHtml = '<div class="rcpt-dec-dot"></div>';
+    else if (dType === "flower") decHtml = '<div class="rcpt-dec-flower">' + flowerSvg(dColor) + "</div>";
+
+    var metaHtml = '<div class="rcpt-meta-row"><span>No.' + serStr + "</span>" +
+      (st.showDate !== false ? "<span>" + esc(fmtDate(r.createdAt)) + "</span>" : "") +
+      "</div>";
+
+    var footHtml = "";
+    if (st.showBarcode !== false) {
+      footHtml = '<div class="rcpt-foot">' + barcodeSvg(r.code + "-" + serStr, pt.barcode) +
+        '<div class="rcpt-barcode-num">RN · ' + serStr + " · KEEP IT SIMPLE</div></div>";
+    }
+
+    var railHtml = floating
+      ? '<div class="rcpt-rail">' +
+          '<button type="button" data-act="pin" class="' + (r.pinned ? "is-active" : "") + '" title="' + (r.pinned ? "取消置顶" : "置顶") + '" aria-label="置顶">' + SVG.pin + "</button>" +
+          '<button type="button" data-act="edit" title="编辑" aria-label="编辑">' + SVG.edit + "</button>" +
+          '<button type="button" data-act="archive" title="归档" aria-label="归档">' + SVG.archive + "</button>" +
+          '<button type="button" data-act="del" class="danger" title="删除" aria-label="删除">' + SVG.trash + "</button>" +
+        "</div>"
+      : "";
+
+    el.innerHTML = '<div class="rcpt-sheet-inner">' + decHtml +
+      '<div class="rcpt-head">— RECEIPT NOTE —</div>' +
+      metaHtml +
+      '<div class="rcpt-lines">' + linesHtml(r) + "</div>" +
+      footHtml + "</div>" + railHtml;
     return el;
   }
+
+  function visibleReceipts() {
+    return state.receipts.filter(function (r) { return !r.archived; });
+  }
+
   function renderReceipts() {
+    if (!root) return;
     root.querySelectorAll(".rcpt-sheet[data-id]").forEach(function (n) { n.remove(); });
-    state.receipts.forEach(function (r) {
-      if (r.archived) return;
+    if (state.hidden || state.stowed) return;
+    var list = visibleReceipts().slice().sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? 1 : -1;
+      return (a.z || 80) - (b.z || 80);
+    });
+    list.forEach(function (r) {
       var el = makeSheet(r, true);
-      el.style.left = clamp(r.x, -40, window.innerWidth - 80) + "px";
-      el.style.top = clamp(r.y, 8, window.innerHeight - 60) + "px";
-      el.style.zIndex = r.z || 80;
-      el.style.transform = "rotate(" + (r.rot || 0) + "deg)";
+      var w = (r.style && r.style.paperWidth) || 245;
+      el.style.left = clamp(r.x, -40, window.innerWidth - Math.min(80, w)) + "px";
+      el.style.top = clamp(r.y, 8, window.innerHeight - 56) + "px";
+      el.style.zIndex = r.pinned ? Math.max(86, Math.min(89, r.z || 87)) : clamp(r.z || 80, 80, 84);
+      el.style.transform = "rotate(" + (state.stacked ? 0 : (r.rot || 0)) + "deg)";
       root.appendChild(el);
       bindSheet(el, r);
     });
   }
+
   function bringFront(r, el) {
-    state.zTop = Math.min((state.zTop || 80) + 1, 85);
-    if (state.zTop >= 85) {
-      var sorted = state.receipts.filter(function (x) { return !x.archived; })
+    if (r.pinned) {
+      r.z = 88;
+      if (el) el.style.zIndex = r.z;
+      return el;
+    }
+    state.zTop = Math.min((state.zTop || 80) + 1, 84);
+    if (state.zTop >= 84) {
+      var normals = visibleReceipts().filter(function (x) { return !x.pinned; })
         .sort(function (a, b) { return (a.z || 80) - (b.z || 80); });
-      sorted.forEach(function (x, i) { x.z = 80 + Math.min(i, 4); });
-      state.zTop = 84;
-      renderReceipts();
-      el = root.querySelector('.rcpt-sheet[data-id="' + r.id + '"]');
+      normals.forEach(function (x, i) { x.z = 80 + Math.min(i, 3); });
+      state.zTop = 83;
     }
     r.z = state.zTop;
     if (el) el.style.zIndex = r.z;
     return el;
   }
+
+  /* --- Dragging Individual Receipt OR Whole Stack --- */
   function bindSheet(el, r) {
     var sheetSpring = null;
     el.addEventListener("pointerdown", function (e) {
       if (e.target.closest("button, input, textarea, label")) return;
       if (sheetSpring) { sheetSpring.stop(); sheetSpring = null; }
-      el = bringFront(r, el) || el;
-      var startX = e.clientX, startY = e.clientY, ox = r.x, oy = r.y, moved = false;
+      var isGroup = !!state.stacked;
+      if (!isGroup) bringFront(r, el);
+
+      var startX = e.clientX, startY = e.clientY, moved = false;
+      var ox = r.x, oy = r.y;
+      var groupItems = [];
+      if (isGroup) {
+        visibleReceipts().forEach(function (item) {
+          var node = root.querySelector('.rcpt-sheet[data-id="' + item.id + '"]');
+          if (node) {
+            node.classList.add("is-dragging");
+            groupItems.push({ r: item, el: node, ox: item.x, oy: item.y });
+          }
+        });
+      } else {
+        el.classList.add("is-dragging");
+      }
       var hist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
-      el.setPointerCapture(e.pointerId);
-      el.classList.add("is-dragging");
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+
       function move(ev) {
         var dx = ev.clientX - startX, dy = ev.clientY - startY;
         if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
         hist.push({ x: ev.clientX, y: ev.clientY, t: performance.now() });
         if (hist.length > 6) hist.shift();
-        var rawX = ox + dx, rawY = oy + dy;
-        var minX = -60, maxX = window.innerWidth - 60, minY = 4, maxY = window.innerHeight - 50;
         var F = window.__appleFluid;
-        var dispX = rawX < minX ? minX - F.rubberband(minX - rawX, 220, 0.5) : (rawX > maxX ? maxX + F.rubberband(rawX - maxX, 220, 0.5) : rawX);
-        var dispY = rawY < minY ? minY - F.rubberband(minY - rawY, 220, 0.5) : (rawY > maxY ? maxY + F.rubberband(rawY - maxY, 220, 0.5) : rawY);
-        r.x = dispX; r.y = dispY;
-        el.style.left = r.x + "px";
-        el.style.top = r.y + "px";
-        var v = F ? F.calcVelocity(hist) : { vx: 0 };
-        var tilt = clamp(v.vx * 0.0028, -4.5, 4.5);
-        el.style.transform = "rotate(" + ((r.rot || 0) + tilt).toFixed(2) + "deg) scale(1.02)";
+        if (isGroup) {
+          groupItems.forEach(function (g) {
+            g.r.x = g.ox + dx;
+            g.r.y = g.oy + dy;
+            g.el.style.left = g.r.x + "px";
+            g.el.style.top = g.r.y + "px";
+          });
+          if (state.stackPos) {
+            state.stackPos = { x: (groupItems[0] ? groupItems[0].r.x : ox + dx), y: (groupItems[0] ? groupItems[0].r.y : oy + dy) };
+          }
+        } else {
+          var rawX = ox + dx, rawY = oy + dy;
+          var minX = -60, maxX = window.innerWidth - 60, minY = 6, maxY = window.innerHeight - 50;
+          var dispX = F ? (rawX < minX ? minX - F.rubberband(minX - rawX, 200, 0.5) : (rawX > maxX ? maxX + F.rubberband(rawX - maxX, 200, 0.5) : rawX)) : clamp(rawX, minX, maxX);
+          var dispY = F ? (rawY < minY ? minY - F.rubberband(minY - rawY, 200, 0.5) : (rawY > maxY ? maxY + F.rubberband(rawY - maxY, 200, 0.5) : rawY)) : clamp(rawY, minY, maxY);
+          r.x = dispX; r.y = dispY;
+          el.style.left = r.x + "px";
+          el.style.top = r.y + "px";
+          var v = F ? F.calcVelocity(hist) : { vx: 0 };
+          var tilt = clamp(v.vx * 0.0026, -4.5, 4.5);
+          el.style.transform = "rotate(" + ((r.rot || 0) + tilt).toFixed(2) + "deg) scale(1.02)";
+        }
       }
+
       function up() {
-        el.classList.remove("is-dragging");
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerup", up);
         el.removeEventListener("pointercancel", up);
+        if (isGroup) {
+          groupItems.forEach(function (g) { g.el.classList.remove("is-dragging"); });
+          if (moved) save();
+          return;
+        }
+        el.classList.remove("is-dragging");
         el.style.transform = "rotate(" + (r.rot || 0) + "deg)";
         var F = window.__appleFluid;
         if (moved && F) {
           var v = F.calcVelocity(hist);
-          var projX = r.x + F.project(v.vx, 0.992);
-          var projY = r.y + F.project(v.vy, 0.992);
-          var tx = clamp(projX, -60, window.innerWidth - 60);
-          var ty = clamp(projY, 4, window.innerHeight - 50);
+          var tx = clamp(r.x + F.project(v.vx, 0.992), -60, window.innerWidth - 60);
+          var ty = clamp(r.y + F.project(v.vy, 0.992), 6, window.innerHeight - 50);
           sheetSpring = F.animateSpring2D({
             x: r.x, y: r.y, vx: v.vx, vy: v.vy, tx: tx, ty: ty,
-            damping: 0.92, response: 0.36,
+            damping: 0.92, response: 0.34,
             onUpdate: function (x, y) {
               r.x = x; r.y = y;
               el.style.left = x + "px";
@@ -15260,6 +14879,7 @@ window.addEventListener("hashchange", routeFromHash);
       el.addEventListener("pointerup", up);
       el.addEventListener("pointercancel", up);
     });
+
     el.addEventListener("change", function (e) {
       var cb = e.target.closest("[data-check]");
       if (!cb) return;
@@ -15268,32 +14888,43 @@ window.addEventListener("hashchange", routeFromHash);
       cb.closest(".rcpt-check").classList.toggle("done", cb.checked);
       save();
     });
+
     el.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-act]");
       if (!btn) return;
       var act = btn.dataset.act;
-      if (act === "del") {
+      if (act === "pin") {
+        r.pinned = !r.pinned;
+        if (r.pinned) r.z = 88; else bringFront(r, null);
+        save(); renderReceipts();
+      } else if (act === "edit") {
+        startEdit(el, r);
+      } else if (act === "archive") {
+        r.archived = true;
+        save(); updateMachineUi(); renderReceipts();
+        if (activePop === "archive") renderPopover();
+      } else if (act === "del") {
         var idx = state.receipts.findIndex(function (x) { return x.id === r.id; });
         var removed = idx !== -1 ? state.receipts[idx] : null;
         state.receipts = state.receipts.filter(function (x) { return x.id !== r.id; });
-        save(); renderReceipts(); if (panelOpen) renderPanel();
+        save(); updateMachineUi(); renderReceipts();
+        if (activePop === "archive") renderPopover();
         if (removed && typeof window.showUndoToast === "function") {
-          window.showUndoToast("已删除小票便签", function () {
+          window.showUndoToast("已删除小票 No." + pad3(removed.serial || 1), function () {
             state.receipts.splice(Math.min(idx, state.receipts.length), 0, removed);
-            save(); renderReceipts(); if (panelOpen) renderPanel();
+            save(); updateMachineUi(); renderReceipts();
+            if (activePop === "archive") renderPopover();
           });
         }
-      } else if (act === "archive") {
-        r.archived = true; save(); renderReceipts(); if (panelOpen) renderPanel();
-      } else if (act === "edit") {
-        startEdit(el, r);
       }
     });
+
     el.addEventListener("dblclick", function (e) {
-      if (e.target.closest("button, input, textarea")) return;
+      if (e.target.closest("button, input, textarea, label")) return;
       startEdit(el, r);
     });
   }
+
   function startEdit(el, r) {
     if (el.querySelector(".rcpt-edit-area")) return;
     var inner = el.querySelector(".rcpt-sheet-inner");
@@ -15316,123 +14947,248 @@ window.addEventListener("hashchange", routeFromHash);
     wrap.querySelector(".cancel").addEventListener("click", function () { renderReceipts(); });
   }
 
-  /* --- 输入面板 --- */
-  function toggleRow(label, key) {
-    return '<div class="rcpt-row"><span class="rcpt-row-label">' + label + '</span>' +
-      '<label class="rcpt-toggle"><input type="checkbox" data-set="' + key + '"' +
-      (state.settings[key] ? " checked" : "") + '><span></span></label></div>';
+  /* --- Stow / Retrieve & Stack / Unstack --- */
+  function toggleStow() {
+    var vis = visibleReceipts();
+    if (!state.stowed && !vis.length) return;
+    state.stowed = !state.stowed;
+    save();
+    updateMachineUi();
+    renderReceipts();
   }
-  function renderPanel() {
-    if (!panelEl) return;
-    var s = state.settings;
-    var archived = state.receipts.filter(function (r) { return r.archived; });
-    var head = '<div class="rcpt-panel-head"><div><div class="rcpt-panel-title">小票打印机</div>' +
-      '<div class="rcpt-panel-sub">写点什么，打印出来贴在桌面上</div></div>' +
-      '<button type="button" class="rcpt-x" data-close aria-label="关闭">✕</button></div>';
-    if (panelView === "archive") {
-      var items = archived.length ? archived.slice().reverse().map(function (r) {
-        return '<div class="rcpt-archive-item"><span class="rcpt-archive-text">' +
-          esc(String(r.text || "").split("\n")[0] || "（空白）") + '</span>' +
-          '<span class="rcpt-archive-date">' + esc(fmtDate(r.createdAt).slice(5)) + "</span>" +
-          '<button type="button" class="rcpt-mini-btn" data-restore="' + r.id + '">恢复</button>' +
-          '<button type="button" class="rcpt-mini-btn danger" data-adel="' + r.id + '">删除</button></div>';
-      }).join("") : '<div class="rcpt-empty">归档箱是空的</div>';
-      panelEl.innerHTML = head + '<div class="rcpt-row-label">归档箱（' + archived.length + "）</div>" + items +
-        '<div class="rcpt-actions"><button type="button" class="rcpt-ghost-btn" data-back style="flex:1">返回打印</button></div>';
-    } else {
-      panelEl.innerHTML = head +
-        '<textarea class="rcpt-textarea" data-text placeholder="输入笔记或清单，每行一条…"></textarea>' +
-        '<div class="rcpt-seg">' + FORMATS.map(function (f) {
-          return '<button type="button" data-format="' + f.id + '"' +
-            (s.format === f.id ? ' class="active"' : "") + ">" + f.name + "</button>";
-        }).join("") + "</div>" +
-        '<div class="rcpt-row"><span class="rcpt-row-label">打印机颜色</span><span class="rcpt-swatches">' +
-          PRINTER_COLORS.map(function (c, i) {
-            return '<button type="button" class="rcpt-swatch' + (s.printer === i ? " active" : "") +
-              '" data-printer="' + i + '" title="' + c.name + '" style="background:' + c.body + '"></button>';
-          }).join("") + "</span></div>" +
-        '<div class="rcpt-row"><span class="rcpt-row-label">纸色</span><span class="rcpt-swatches">' +
-          PAPER_COLORS.map(function (c, i) {
-            return '<button type="button" class="rcpt-swatch' + (s.paper === i ? " active" : "") +
-              '" data-paper="' + i + '" title="' + c.name + '" style="background:' + c.value + '"></button>';
-          }).join("") + "</span></div>" +
-        '<div class="rcpt-row"><span class="rcpt-row-label">字号</span>' +
-          '<select class="rcpt-select" data-font>' +
-          [12, 13, 15].map(function (v) {
-            return '<option value="' + v + '"' + (s.fontSize === v ? " selected" : "") + ">" +
-              (v === 12 ? "小" : v === 13 ? "中" : "大") + " " + v + "px</option>";
-          }).join("") + "</select></div>" +
-        '<div class="rcpt-row"><span class="rcpt-row-label">纸宽</span>' +
-          '<select class="rcpt-select" data-width>' +
-          [[200, "窄"], [240, "标准"], [280, "宽"]].map(function (o) {
-            return '<option value="' + o[0] + '"' + (s.paperWidth === o[0] ? " selected" : "") + ">" +
-              o[1] + " " + o[0] + "px</option>";
-          }).join("") + "</select></div>" +
-        toggleRow("日期时间", "showDate") +
-        toggleRow("条码", "showBarcode") +
-        toggleRow("贴纸胶带", "decor") +
-        toggleRow("打印音效", "sound") +
-        '<div class="rcpt-actions">' +
-          '<button type="button" class="rcpt-print-btn" data-print>打印小票</button>' +
-          '<button type="button" class="rcpt-ghost-btn" data-archive>归档箱' +
-            (archived.length ? " · " + archived.length : "") + "</button>" +
-        "</div>";
-      var ta = panelEl.querySelector("[data-text]");
-      if (panelEl._draft) ta.value = panelEl._draft;
-    }
-    placePanel();
-  }
-  function openPanel() {
-    if (!panelEl) {
-      panelEl = document.createElement("div");
-      panelEl.className = "rcpt-panel";
-      root.appendChild(panelEl);
-      panelEl.addEventListener("click", onPanelClick);
-      panelEl.addEventListener("change", onPanelChange);
-      panelEl.addEventListener("input", function (e) {
-        if (e.target.matches("[data-text]")) panelEl._draft = e.target.value;
+
+  function toggleStack() {
+    var vis = visibleReceipts();
+    if (!state.stacked) {
+      if (!vis.length) return;
+      if (state.stowed) state.stowed = false;
+      var p = machineXY();
+      var baseX = p.x + 296;
+      if (baseX + 260 > window.innerWidth - 12) baseX = Math.max(18, p.x - 280);
+      var baseY = clamp(p.y, 24, Math.max(24, window.innerHeight - 280));
+      state.stackPos = { x: baseX, y: baseY };
+      vis.forEach(function (r, i) {
+        if (!r._savedPos) r._savedPos = { x: r.x, y: r.y, rot: r.rot || 0 };
+        r.x = baseX;
+        r.y = Math.min(window.innerHeight - 120, baseY + i * 28);
+        r.z = 80 + Math.min(i, 4);
       });
+      state.stacked = true;
+    } else {
+      vis.forEach(function (r) {
+        if (r._savedPos) {
+          r.x = r._savedPos.x;
+          r.y = r._savedPos.y;
+          r.rot = r._savedPos.rot;
+          delete r._savedPos;
+        }
+      });
+      state.stacked = false;
     }
-    panelOpen = true;
-    panelEl.style.display = "block";
-    renderPanel();
-    var ta = panelEl.querySelector("[data-text]");
-    if (ta) ta.focus();
+    save();
+    updateMachineUi();
+    renderReceipts();
   }
-  function closePanel() {
-    panelOpen = false;
-    if (panelEl) panelEl.style.display = "none";
+
+  /* --- Printer Hardware Machine UI --- */
+  function applyMachineTheme() {
+    if (!machineEl) return;
+    var pt = PRINTER_THEMES[clamp(state.settings.printer, 0, PRINTER_THEMES.length - 1)];
+    machineEl.style.setProperty("--rcpt-body", pt.body);
+    machineEl.style.setProperty("--rcpt-body-hi", pt.hi);
+    machineEl.style.setProperty("--rcpt-body-lo", pt.lo);
+    machineEl.style.setProperty("--rcpt-bezel-fg", pt.fg);
+    machineEl.style.setProperty("--rcpt-bezel-dim", pt.dim);
+    machineEl.classList.toggle("is-dark", !!pt.dark);
   }
-  function onPanelChange(e) {
+
+  function updateMachineUi() {
+    if (!machineEl) return;
+    applyMachineTheme();
+    machineEl.classList.toggle("is-collapsed", !!state.collapsed);
+    var ser = machineEl.querySelector("[data-serial]");
+    if (ser) ser.textContent = "No." + pad3(state.nextSerial);
+    var colBtn = machineEl.querySelector("[data-collapse]");
+    if (colBtn) {
+      colBtn.innerHTML = state.collapsed ? SVG.plus : SVG.minus;
+      colBtn.title = state.collapsed ? "展开机身" : "收起机身";
+    }
+    var stowBtn = machineEl.querySelector("[data-stow]");
+    if (stowBtn) {
+      var visCount = visibleReceipts().length;
+      stowBtn.classList.toggle("active", !!state.stowed);
+      stowBtn.title = state.stowed ? "取出已收纳的小票" : "一键收纳桌面小票";
+      var oldB = stowBtn.querySelector(".rcpt-ico-badge");
+      if (oldB) oldB.remove();
+      if (state.stowed && visCount > 0) {
+        var b = document.createElement("span");
+        b.className = "rcpt-ico-badge";
+        b.textContent = String(visCount);
+        stowBtn.appendChild(b);
+      }
+    }
+    var archBtn = machineEl.querySelector("[data-open-pop=archive]");
+    if (archBtn) {
+      var acnt = state.receipts.filter(function (r) { return r.archived; }).length;
+      archBtn.classList.toggle("active", activePop === "archive");
+      var ob = archBtn.querySelector(".rcpt-ico-badge");
+      if (ob) ob.remove();
+      if (acnt > 0) {
+        var ab = document.createElement("span");
+        ab.className = "rcpt-ico-badge";
+        ab.textContent = String(acnt);
+        archBtn.appendChild(ab);
+      }
+    }
+    var stackBtn = machineEl.querySelector("[data-stack]");
+    if (stackBtn) {
+      stackBtn.classList.toggle("active", !!state.stacked);
+      stackBtn.title = state.stacked ? "取消叠放（恢复位置）" : "一键叠放（可整体移动）";
+    }
+    var setBtn = machineEl.querySelector("[data-open-pop=settings]");
+    if (setBtn) setBtn.classList.toggle("active", activePop === "settings");
+    var fmtBtn = machineEl.querySelector("[data-open-pop=format]");
+    if (fmtBtn) fmtBtn.classList.toggle("active", activePop === "format");
+  }
+
+  /* --- Floating Apple Liquid Glass Popovers --- */
+  function togglePopover(kind) {
+    if (activePop === kind) { closePopover(); return; }
+    activePop = kind;
+    if (!popoverEl) {
+      popoverEl = document.createElement("div");
+      popoverEl.addEventListener("click", onPopoverClick);
+      popoverEl.addEventListener("change", onPopoverChange);
+      root.appendChild(popoverEl);
+    }
+    popoverEl.className = "rcpt-popover" + (kind === "format" ? " rcpt-format-pop" : "");
+    popoverEl.style.display = "block";
+    renderPopover();
+    updateMachineUi();
+  }
+  function closePopover() {
+    activePop = null;
+    if (popoverEl) popoverEl.style.display = "none";
+    updateMachineUi();
+  }
+  function switchHtml(label, key, checked) {
+    return '<div class="rcpt-pop-row"><span class="rcpt-pop-label">' + label + '</span>' +
+      '<label class="rcpt-switch"><input type="checkbox" data-set="' + key + '"' + (checked ? " checked" : "") + "><span></span></label></div>";
+  }
+  function renderPopover() {
+    if (!popoverEl || !activePop) return;
     var s = state.settings;
-    if (e.target.matches("[data-set]")) { s[e.target.dataset.set] = e.target.checked; save(); }
-    else if (e.target.matches("[data-font]")) { s.fontSize = Number(e.target.value); save(); }
-    else if (e.target.matches("[data-width]")) { s.paperWidth = Number(e.target.value); save(); }
+    if (activePop === "format") {
+      popoverEl.innerHTML =
+        '<div class="rcpt-pop-head"><div class="rcpt-pop-title">列表格式</div>' +
+        '<button type="button" class="rcpt-pop-close" data-pop-close aria-label="关闭">✕</button></div>' +
+        '<div class="rcpt-fmt-list">' +
+          FORMATS.map(function (f) {
+            return '<button type="button" class="rcpt-fmt-item' + (s.format === f.id ? " active" : "") + '" data-format="' + f.id + '">' +
+              '<span><span class="rcpt-fmt-glyph">' + esc(f.glyph) + "</span>" + f.name + "</span>" +
+              (s.format === f.id ? "<span>✓</span>" : "") + "</button>";
+          }).join("") +
+        "</div>";
+    } else if (activePop === "archive") {
+      var archived = state.receipts.filter(function (r) { return r.archived; }).slice().reverse();
+      var items = archived.length ? archived.map(function (r) {
+        var first = String(r.text || "").split("\n")[0] || "（空白）";
+        return '<div class="rcpt-archive-item">' +
+          '<div class="rcpt-archive-meta">' +
+            '<div class="rcpt-archive-text">No.' + pad3(r.serial || 1) + " · " + esc(first) + "</div>" +
+            '<div class="rcpt-archive-date">' + esc(fmtDate(r.createdAt)) + "</div>" +
+          "</div>" +
+          '<button type="button" class="rcpt-mini-btn" data-restore="' + r.id + '">恢复</button>' +
+          '<button type="button" class="rcpt-mini-btn danger" data-adel="' + r.id + '">删除</button>' +
+        "</div>";
+      }).join("") : '<div class="rcpt-empty">归档箱是空的</div>';
+      popoverEl.innerHTML =
+        '<div class="rcpt-pop-head"><div><div class="rcpt-pop-title">归档箱</div>' +
+        '<div class="rcpt-pop-sub">共 ' + archived.length + " 张已归档小票</div></div>" +
+        '<button type="button" class="rcpt-pop-close" data-pop-close aria-label="关闭">✕</button></div>' + items;
+    } else {
+      popoverEl.innerHTML =
+        '<div class="rcpt-pop-head"><div><div class="rcpt-pop-title">打印机设置</div>' +
+        '<div class="rcpt-pop-sub">外壳、纸张、装饰与显示偏好</div></div>' +
+        '<button type="button" class="rcpt-pop-close" data-pop-close aria-label="关闭">✕</button></div>' +
+        '<div class="rcpt-pop-row"><span class="rcpt-pop-label">机身颜色</span><span class="rcpt-swatches">' +
+          PRINTER_THEMES.map(function (c, i) {
+            return '<button type="button" class="rcpt-swatch' + (s.printer === i ? " active" : "") + '" data-printer="' + i + '" title="' + c.name + '" style="background:' + c.body + '"></button>';
+          }).join("") + "</span></div>" +
+        '<div class="rcpt-pop-row"><span class="rcpt-pop-label">纸张配色</span><span class="rcpt-swatches">' +
+          PAPER_THEMES.map(function (c, i) {
+            return '<button type="button" class="rcpt-swatch' + (s.paper === i ? " active" : "") + '" data-paper="' + i + '" title="' + c.name + '" style="background:' + c.bg + '"></button>';
+          }).join("") + "</span></div>" +
+        '<div class="rcpt-pop-sep"></div>' +
+        '<div class="rcpt-pop-sec">字体与尺寸</div>' +
+        '<div class="rcpt-seg" style="margin-bottom:8px;">' +
+          TYPEFACES.map(function (t) {
+            return '<button type="button" data-typeface="' + t.id + '"' + (s.typeface === t.id ? ' class="active"' : "") + ">" + t.name + "</button>";
+          }).join("") + "</div>" +
+        '<div class="rcpt-pop-row"><span class="rcpt-pop-label">字号</span><span class="rcpt-seg">' +
+          [[12, "小"], [13.5, "标准"], [15, "大"]].map(function (o) {
+            return '<button type="button" data-fontsize="' + o[0] + '"' + (Number(s.fontSize) === o[0] ? ' class="active"' : "") + ">" + o[1] + "</button>";
+          }).join("") + "</span></div>" +
+        '<div class="rcpt-pop-row"><span class="rcpt-pop-label">纸宽</span><span class="rcpt-seg">' +
+          [[210, "窄"], [245, "标准"], [285, "宽"]].map(function (o) {
+            return '<button type="button" data-width="' + o[0] + '"' + (Number(s.paperWidth) === o[0] ? ' class="active"' : "") + ">" + o[1] + "</button>";
+          }).join("") + "</span></div>" +
+        '<div class="rcpt-pop-sep"></div>' +
+        '<div class="rcpt-pop-sec">顶部装饰</div>' +
+        '<div class="rcpt-seg" style="margin-bottom:8px;">' +
+          DECOR_TYPES.map(function (d) {
+            return '<button type="button" data-decor-type="' + d.id + '"' + (s.decorType === d.id ? ' class="active"' : "") + ">" + d.name + "</button>";
+          }).join("") + "</div>" +
+        (s.decorType !== "none"
+          ? '<div class="rcpt-pop-row"><span class="rcpt-pop-label">装饰配色</span><span class="rcpt-swatches">' +
+              DECOR_COLORS.map(function (col, i) {
+                return '<button type="button" class="rcpt-swatch' + (s.decorColor === i ? " active" : "") + '" data-decor-color="' + i + '" style="background:' + col + '"></button>';
+              }).join("") + "</span></div>"
+          : "") +
+        '<div class="rcpt-pop-sep"></div>' +
+        switchHtml("显示日期时间", "showDate", s.showDate) +
+        switchHtml("显示底部条码", "showBarcode", s.showBarcode) +
+        switchHtml("打印与撕纸音效", "sound", s.sound);
+    }
+    placePopover();
   }
-  function onPanelClick(e) {
-    var s = state.settings;
-    var t = e.target;
-    if (t.closest("[data-close]")) { closePanel(); return; }
-    if (t.closest("[data-back]")) { panelView = "compose"; renderPanel(); return; }
-    if (t.closest("[data-archive]")) { panelView = "archive"; renderPanel(); return; }
+  function onPopoverChange(e) {
+    if (e.target.matches("[data-set]")) {
+      state.settings[e.target.dataset.set] = e.target.checked;
+      save();
+    }
+  }
+  function onPopoverClick(e) {
+    var t = e.target, s = state.settings;
+    if (t.closest("[data-pop-close]")) { closePopover(); return; }
     var fmt = t.closest("[data-format]");
-    if (fmt) { s.format = fmt.dataset.format; save(); renderPanel(); return; }
+    if (fmt) { s.format = fmt.dataset.format; save(); renderPopover(); return; }
     var pc = t.closest("[data-printer]");
-    if (pc) {
-      s.printer = Number(pc.dataset.printer); save();
-      printerEl.innerHTML = printerSvg(); renderPanel(); return;
-    }
+    if (pc) { s.printer = Number(pc.dataset.printer); save(); applyMachineTheme(); renderPopover(); return; }
     var pp = t.closest("[data-paper]");
-    if (pp) { s.paper = Number(pp.dataset.paper); save(); renderPanel(); return; }
+    if (pp) { s.paper = Number(pp.dataset.paper); save(); renderPopover(); return; }
+    var tf = t.closest("[data-typeface]");
+    if (tf) { s.typeface = tf.dataset.typeface; save(); renderPopover(); return; }
+    var fsBtn = t.closest("[data-fontsize]");
+    if (fsBtn) { s.fontSize = Number(fsBtn.dataset.fontsize); save(); renderPopover(); return; }
+    var wd = t.closest("[data-width]");
+    if (wd) { s.paperWidth = Number(wd.dataset.width); save(); renderPopover(); return; }
+    var dt = t.closest("[data-decor-type]");
+    if (dt) { s.decorType = dt.dataset.decorType; save(); renderPopover(); return; }
+    var dc = t.closest("[data-decor-color]");
+    if (dc) { s.decorColor = Number(dc.dataset.decorColor); save(); renderPopover(); return; }
     var rs = t.closest("[data-restore]");
     if (rs) {
       var r = state.receipts.find(function (x) { return x.id === rs.dataset.restore; });
       if (r) {
         r.archived = false;
-        var p = printerXY();
-        r.x = clamp(p.x - (r.style.paperWidth || 240) - 30, 16, window.innerWidth - 300);
-        r.y = clamp(p.y - 160, 16, window.innerHeight - 220);
-        bringFront(r, null); save(); renderReceipts(); renderPanel();
+        if (state.stowed) state.stowed = false;
+        var p = machineXY();
+        var rw = (r.style && r.style.paperWidth) || 245;
+        r.x = clamp(p.x - rw - 24, 16, window.innerWidth - rw - 16);
+        r.y = clamp(p.y, 16, window.innerHeight - 240);
+        bringFront(r, null);
+        save(); updateMachineUi(); renderReceipts(); renderPopover();
       }
       return;
     }
@@ -15442,189 +15198,355 @@ window.addEventListener("hashchange", routeFromHash);
       var aidx = state.receipts.findIndex(function (x) { return x.id === aid; });
       var aremoved = aidx !== -1 ? state.receipts[aidx] : null;
       state.receipts = state.receipts.filter(function (x) { return x.id !== aid; });
-      save(); renderPanel();
+      save(); updateMachineUi(); renderPopover();
       if (aremoved && typeof window.showUndoToast === "function") {
         window.showUndoToast("已永久删除归档小票", function () {
           state.receipts.splice(Math.min(aidx, state.receipts.length), 0, aremoved);
-          save(); renderReceipts(); if (panelOpen) renderPanel();
+          save(); updateMachineUi(); renderReceipts();
+          if (activePop === "archive") renderPopover();
         });
       }
-      return;
     }
-    if (t.closest("[data-print]")) startPrint();
   }
 
-  /* --- 打印 / 撕下 --- */
+  /* --- Bottom-Down Print & Interactive Sliding Cutter Tear-Off --- */
   function startPrint() {
     if (printing) return;
-    var ta = panelEl.querySelector("[data-text]");
+    var ta = machineEl && machineEl.querySelector(".rcpt-lcd-input");
     var text = ta ? ta.value.replace(/\s+$/, "") : "";
     if (!text.trim()) { if (ta) ta.focus(); return; }
+    closePopover();
     var s = state.settings;
+    var serial = state.nextSerial++;
+    var w = Number(s.paperWidth) || 245;
     var r = {
       id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      text: text, format: s.format, checks: [],
-      x: 0, y: 0, z: 85, rot: Math.round((Math.random() * 4 - 2) * 10) / 10,
-      archived: false, createdAt: Date.now(),
+      serial: serial,
+      text: text,
+      format: s.format || "plain",
+      checks: [],
+      x: 0, y: 0, z: 83,
+      rot: Math.round((Math.random() * 4 - 2) * 10) / 10,
+      pinned: false,
+      archived: false,
+      createdAt: Date.now(),
       code: String(Math.floor(100000000 + Math.random() * 900000000)),
       style: {
-        paper: PAPER_COLORS[s.paper].value, fontSize: s.fontSize, paperWidth: s.paperWidth,
-        showDate: s.showDate, showBarcode: s.showBarcode, decor: s.decor,
-        sticker: STICKERS[Math.floor(Math.random() * STICKERS.length)]
+        paperIdx: clamp(s.paper, 0, PAPER_THEMES.length - 1),
+        typeface: s.typeface || "mono",
+        fontSize: Number(s.fontSize) || 13.5,
+        paperWidth: w,
+        decorType: s.decorType || "none",
+        decorColor: DECOR_COLORS[clamp(s.decorColor, 0, DECOR_COLORS.length - 1)],
+        showDate: s.showDate !== false,
+        showBarcode: s.showBarcode !== false
       }
     };
-    var p = printerXY();
-    var w = s.paperWidth;
+    updateMachineUi();
+
     var sheet = makeSheet(r, false);
-    sheet.style.position = "relative";
     var out = document.createElement("div");
-    out.className = "rcpt-paper-out";
+    out.className = "rcpt-paper-feed";
     out.style.width = w + "px";
-    out.style.left = (p.x + 59 - w / 2) + "px";
+    out.style.height = "0px";
     out.appendChild(sheet);
     root.appendChild(out);
-    var fullH = sheet.offsetHeight + 16;
-    var slotY = p.y + 26;
-    out.style.bottom = (window.innerHeight - slotY) + "px";
-    out.style.height = "0px";
+    var fullH = sheet.offsetHeight + 18;
+
     var hint = document.createElement("button");
     hint.type = "button";
     hint.className = "rcpt-tear-hint";
-    hint.textContent = "✂ 点小票撕下";
-    hint.style.left = (p.x + 59) + "px";
+    hint.textContent = "✂ 滑动切刀或点击取下";
     hint.style.display = "none";
     root.appendChild(hint);
-    printing = { r: r, out: out, sheet: sheet, hint: hint, done: false };
-    var btn = panelEl.querySelector("[data-print]");
-    if (btn) { btn.disabled = true; btn.textContent = "打印中…"; }
 
-    function finish() {
+    printing = { r: r, out: out, sheet: sheet, hint: hint, w: w, fullH: fullH, curH: 0, done: false, tearing: false };
+    positionFeed();
+
+    var pBtn = machineEl.querySelector("[data-print]");
+    if (pBtn) { pBtn.disabled = true; pBtn.textContent = "PRINT..."; }
+
+    function onFeedDone() {
       if (!printing || printing.done) return;
       printing.done = true;
-      hint.style.top = Math.max(10, slotY - fullH - 42) + "px";
+      printing.curH = fullH;
+      positionFeed();
       hint.style.display = "block";
-      if (btn) { btn.disabled = false; btn.textContent = "打印小票"; }
+      var knob = machineEl.querySelector(".rcpt-cutter-knob");
+      if (knob) knob.classList.add("is-ready");
+      if (pBtn) { pBtn.disabled = false; pBtn.innerHTML = SVG.printer + " PRINT"; }
     }
-    function tear() {
-      if (!printing || !printing.done) return;
-      tearSound();
-      var rect = sheet.getBoundingClientRect();
-      r.x = clamp(rect.left, 8, window.innerWidth - w - 8);
-      r.y = clamp(rect.top, 8, window.innerHeight - 80);
-      state.receipts.push(r);
-      bringFront(r, null);
-      save();
-      out.remove(); hint.remove(); printing = null;
-      if (panelEl) panelEl._draft = "";
-      if (ta) ta.value = "";
-      renderReceipts();
-      var el = root.querySelector('.rcpt-sheet[data-id="' + r.id + '"]');
-      if (el && !reduced.matches && el.animate) {
-        el.animate(
-          [{ transform: "rotate(" + r.rot + "deg) translateY(-6px) scale(1.02)" },
-           { transform: "rotate(" + r.rot + "deg) translateY(0) scale(1)" }],
-          { duration: 260, easing: "cubic-bezier(.32,.72,0,1)" }
-        );
-      }
-    }
-    sheet.addEventListener("click", tear);
-    hint.addEventListener("click", tear);
+
+    sheet.addEventListener("click", function () { triggerTearWithCutter(); });
+    hint.addEventListener("click", function () { triggerTearWithCutter(); });
 
     if (reduced.matches) {
       out.style.height = fullH + "px";
-      finish();
+      onFeedDone();
       return;
     }
-    var steps = Math.max(6, Math.min(26, Math.round(fullH / 22)));
+
+    var steps = Math.max(7, Math.min(26, Math.round(fullH / 20)));
     var i = 0;
     (function step() {
       if (!printing) return;
       i++;
-      out.style.height = Math.round(fullH * i / steps) + "px";
+      var h = Math.round(fullH * i / steps);
+      printing.curH = h;
+      out.style.height = h + "px";
+      positionFeed();
       tickSound();
-      printerEl.animate(
-        [{ transform: "translateY(0)" }, { transform: "translateY(1.5px)" }, { transform: "translateY(0)" }],
-        { duration: 90 }
-      );
-      if (i < steps) setTimeout(step, 85 + Math.random() * 70);
-      else finish();
+      if (machineEl && machineEl.animate) {
+        machineEl.animate(
+          [{ transform: "translateY(0)" }, { transform: "translateY(1.5px)" }, { transform: "translateY(0)" }],
+          { duration: 85 }
+        );
+      }
+      if (i < steps) setTimeout(step, 70 + Math.random() * 55);
+      else onFeedDone();
     })();
   }
 
-  /* --- 构建 / 拆除 --- */
+  function triggerTearWithCutter() {
+    if (!printing || !printing.done || printing.tearing) return;
+    printing.tearing = true;
+    var knob = machineEl && machineEl.querySelector(".rcpt-cutter-knob");
+    var slot = machineEl && machineEl.querySelector(".rcpt-slot");
+    if (knob && slot && !reduced.matches) {
+      var maxSlide = Math.max(0, slot.clientWidth - knob.offsetWidth);
+      knob.classList.remove("is-ready");
+      knob.classList.add("is-sliding");
+      var anim = knob.animate(
+        [{ transform: "translate(0px, -50%)" }, { transform: "translate(" + maxSlide + "px, -50%)" }],
+        { duration: 220, easing: "cubic-bezier(.22, 1, .36, 1)" }
+      );
+      anim.onfinish = function () {
+        knob.classList.remove("is-sliding");
+        knob.style.transform = "translate(0px, -50%)";
+        finalizeTear();
+      };
+    } else {
+      finalizeTear();
+    }
+  }
+
+  function finalizeTear() {
+    if (!printing) return;
+    tearSound();
+    var p = printing;
+    var rect = p.sheet.getBoundingClientRect();
+    var r = p.r;
+    var nx = rect.left;
+    var ny = rect.top + 8;
+    if (ny + p.fullH > window.innerHeight - 16) {
+      var mp = machineXY();
+      nx = clamp(mp.x - p.w - 28, 16, window.innerWidth - p.w - 16);
+      ny = clamp(mp.y + 12, 16, Math.max(16, window.innerHeight - p.fullH - 20));
+    }
+    r.x = clamp(nx, 12, Math.max(12, window.innerWidth - p.w - 12));
+    r.y = clamp(ny, 12, Math.max(12, window.innerHeight - 90));
+    if (state.stowed) state.stowed = false;
+    state.receipts.push(r);
+    bringFront(r, null);
+    save();
+
+    p.out.remove();
+    p.hint.remove();
+    printing = null;
+    draftText = "";
+    var ta = machineEl && machineEl.querySelector(".rcpt-lcd-input");
+    if (ta) ta.value = "";
+    var knob = machineEl && machineEl.querySelector(".rcpt-cutter-knob");
+    if (knob) { knob.classList.remove("is-ready", "is-sliding"); knob.style.transform = "translate(0px, -50%)"; }
+    updateMachineUi();
+    renderReceipts();
+
+    var el = root.querySelector('.rcpt-sheet[data-id="' + r.id + '"]');
+    if (el && !reduced.matches && el.animate) {
+      el.animate(
+        [{ transform: "rotate(" + r.rot + "deg) translateY(-10px) scale(1.03)" },
+         { transform: "rotate(" + r.rot + "deg) translateY(0) scale(1)" }],
+        { duration: 300, easing: "cubic-bezier(.32, .72, 0, 1)" }
+      );
+    }
+  }
+
+  /* --- Build / Mount --- */
   function buildAll() {
     if (!root) return;
     root.innerHTML = "";
-    panelEl = null; panelOpen = false; printing = null;
-    printerEl = document.createElement("div");
-    printerEl.className = "rcpt-printer";
-    printerEl.title = "小票打印机（拖动移动，点击打开）";
-    printerEl.innerHTML = printerSvg();
-    root.appendChild(printerEl);
-    placePrinter();
-    bindPrinter();
+    popoverEl = null; activePop = null; printing = null;
+    if (state.hidden) {
+      machineEl = null;
+      launcherEl = document.createElement("button");
+      launcherEl.type = "button";
+      launcherEl.className = "rcpt-launcher";
+      launcherEl.title = "打开小票打印机";
+      launcherEl.setAttribute("aria-label", "打开小票打印机");
+      launcherEl.innerHTML = SVG.printer;
+      launcherEl.addEventListener("click", function () {
+        state.hidden = false;
+        save();
+        buildAll();
+      });
+      root.appendChild(launcherEl);
+      return;
+    }
+
+    launcherEl = null;
+    machineEl = document.createElement("div");
+    machineEl.className = "rcpt-machine";
+    machineEl.innerHTML =
+      '<div class="rcpt-bezel">' +
+        '<span class="rcpt-brand"><span class="rcpt-vents"><i></i><i></i><i></i><i></i></span><span class="rcpt-wordmark">RECEIPT NOTE</span></span>' +
+        '<span class="rcpt-bezel-right">' +
+          '<span class="rcpt-serial-pill" data-serial>No.001</span>' +
+          '<button type="button" class="rcpt-hw-btn" data-collapse title="收起机身" aria-label="收起机身">' + SVG.minus + "</button>" +
+          '<button type="button" class="rcpt-hw-btn" data-power title="隐藏打印机" aria-label="隐藏打印机">' + SVG.power + "</button>" +
+        "</span>" +
+      "</div>" +
+      '<div class="rcpt-lcd">' +
+        '<textarea class="rcpt-lcd-input" placeholder="Type here..."></textarea>' +
+        '<div class="rcpt-lcd-divider"></div>' +
+        '<div class="rcpt-lcd-bar">' +
+          '<span class="rcpt-ico-group">' +
+            '<button type="button" class="rcpt-ico-btn" data-open-pop="settings" title="设置" aria-label="设置">' + SVG.gear + "</button>" +
+            '<button type="button" class="rcpt-ico-btn" data-open-pop="format" title="列表格式" aria-label="列表格式">' + SVG.list + "</button>" +
+            '<button type="button" class="rcpt-ico-btn" data-stow title="一键收纳" aria-label="一键收纳">' + SVG.stow + "</button>" +
+            '<button type="button" class="rcpt-ico-btn" data-open-pop="archive" title="归档箱" aria-label="归档箱">' + SVG.archive + "</button>" +
+            '<button type="button" class="rcpt-ico-btn" data-stack title="一键叠放" aria-label="一键叠放">' + SVG.stack + "</button>" +
+          "</span>" +
+          '<button type="button" class="rcpt-print-btn" data-print>' + SVG.printer + " PRINT</button>" +
+        "</div>" +
+      "</div>" +
+      '<div class="rcpt-slot-wrap"><div class="rcpt-slot"><button type="button" class="rcpt-cutter-knob" aria-label="滑动切刀取下小票" title="滑动切刀取下小票"></button></div></div>';
+
+    root.appendChild(machineEl);
+    var ta = machineEl.querySelector(".rcpt-lcd-input");
+    if (ta) {
+      ta.value = draftText;
+      ta.addEventListener("input", function () { draftText = ta.value; });
+      ta.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); startPrint(); }
+      });
+    }
+    bindMachine();
+    updateMachineUi();
+    placeMachine();
     renderReceipts();
   }
-  function bindPrinter() {
+
+  function bindMachine() {
     var printerSpring = null;
-    printerEl.addEventListener("pointerdown", function (e) {
+    var bezel = machineEl.querySelector(".rcpt-bezel");
+    bezel.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button")) return;
       if (printerSpring) { printerSpring.stop(); printerSpring = null; }
       var startX = e.clientX, startY = e.clientY;
-      var p = printerXY(), ox = p.x, oy = p.y, moved = false;
+      var p = machineXY(), ox = p.x, oy = p.y, moved = false;
       var hist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
-      printerEl.setPointerCapture(e.pointerId);
-      printerEl.classList.add("is-dragging");
+      try { bezel.setPointerCapture(e.pointerId); } catch (err) {}
+      machineEl.classList.add("is-dragging");
       function move(ev) {
         var dx = ev.clientX - startX, dy = ev.clientY - startY;
-        if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
         if (!moved) return;
         hist.push({ x: ev.clientX, y: ev.clientY, t: performance.now() });
         if (hist.length > 6) hist.shift();
+        var mw = 276, mh = state.collapsed ? 46 : 210;
+        var minX = 10, maxX = Math.max(10, window.innerWidth - mw - 10);
+        var minY = 10, maxY = Math.max(10, window.innerHeight - mh - 10);
         var rawX = ox + dx, rawY = oy + dy;
-        var minX = 8, maxX = window.innerWidth - 126, minY = 8, maxY = window.innerHeight - 104;
         var F = window.__appleFluid;
-        var dispX = rawX < minX ? minX - F.rubberband(minX - rawX, 180, 0.55) : (rawX > maxX ? maxX + F.rubberband(rawX - maxX, 180, 0.55) : rawX);
-        var dispY = rawY < minY ? minY - F.rubberband(minY - rawY, 180, 0.55) : (rawY > maxY ? maxY + F.rubberband(rawY - maxY, 180, 0.55) : rawY);
-        state.printerPos = { x: dispX, y: dispY };
-        placePrinter();
+        state.printerPos = {
+          x: F ? (rawX < minX ? minX - F.rubberband(minX - rawX, 180, 0.55) : (rawX > maxX ? maxX + F.rubberband(rawX - maxX, 180, 0.55) : rawX)) : clamp(rawX, minX, maxX),
+          y: F ? (rawY < minY ? minY - F.rubberband(minY - rawY, 180, 0.55) : (rawY > maxY ? maxY + F.rubberband(rawY - maxY, 180, 0.55) : rawY)) : clamp(rawY, minY, maxY)
+        };
+        placeMachine();
       }
       function up() {
-        printerEl.classList.remove("is-dragging");
-        printerEl.removeEventListener("pointermove", move);
-        printerEl.removeEventListener("pointerup", up);
-        printerEl.removeEventListener("pointercancel", up);
+        machineEl.classList.remove("is-dragging");
+        bezel.removeEventListener("pointermove", move);
+        bezel.removeEventListener("pointerup", up);
+        bezel.removeEventListener("pointercancel", up);
         if (moved) {
           var F = window.__appleFluid;
           if (F) {
-            var cur = printerXY();
+            var cur = machineXY();
             var v = F.calcVelocity(hist);
-            var projX = cur.x + F.project(v.vx, 0.994);
-            var projY = cur.y + F.project(v.vy, 0.994);
-            var maxX = window.innerWidth - 126, maxY = window.innerHeight - 104;
-            // PiP-style horizontal edge snap on strong flick, otherwise clamp projected endpoint
-            var tx = Math.abs(v.vx) > 650 ? (projX < window.innerWidth / 2 - 59 ? 16 : Math.max(16, maxX - 8)) : clamp(projX, 8, maxX);
-            var ty = clamp(projY, 8, maxY);
+            var mw = 276, mh = state.collapsed ? 46 : 210;
+            var maxX = Math.max(10, window.innerWidth - mw - 10);
+            var maxY = Math.max(10, window.innerHeight - mh - 10);
+            var projX = cur.x + F.project(v.vx, 0.992);
+            var projY = cur.y + F.project(v.vy, 0.992);
+            var tx = Math.abs(v.vx) > 700 ? (projX < window.innerWidth / 2 - mw / 2 ? 18 : Math.max(18, maxX - 10)) : clamp(projX, 10, maxX);
+            var ty = clamp(projY, 10, maxY);
             printerSpring = F.animateSpring2D({
               x: cur.x, y: cur.y, vx: v.vx, vy: v.vy, tx: tx, ty: ty,
-              damping: 0.85, response: 0.38,
-              onUpdate: function (x, y) {
-                state.printerPos = { x: x, y: y };
-                placePrinter();
-              },
+              damping: 0.86, response: 0.36,
+              onUpdate: function (x, y) { state.printerPos = { x: x, y: y }; placeMachine(); },
               onComplete: function () { printerSpring = null; save(); }
             });
-          } else {
-            save();
-          }
+          } else { save(); }
         }
-        else if (panelOpen) closePanel();
-        else openPanel();
       }
-      printerEl.addEventListener("pointermove", move);
-      printerEl.addEventListener("pointerup", up);
-      printerEl.addEventListener("pointercancel", up);
+      bezel.addEventListener("pointermove", move);
+      bezel.addEventListener("pointerup", up);
+      bezel.addEventListener("pointercancel", up);
+    });
+
+    machineEl.addEventListener("click", function (e) {
+      if (e.target.closest("[data-collapse]")) {
+        state.collapsed = !state.collapsed;
+        if (state.collapsed) closePopover();
+        save(); updateMachineUi(); placeMachine(); return;
+      }
+      if (e.target.closest("[data-power]")) {
+        state.hidden = true;
+        save(); buildAll(); return;
+      }
+      var popBtn = e.target.closest("[data-open-pop]");
+      if (popBtn) { togglePopover(popBtn.dataset.openPop); return; }
+      if (e.target.closest("[data-stow]")) { toggleStow(); return; }
+      if (e.target.closest("[data-stack]")) { toggleStack(); return; }
+      if (e.target.closest("[data-print]")) { startPrint(); return; }
+    });
+
+    var knob = machineEl.querySelector(".rcpt-cutter-knob");
+    var slot = machineEl.querySelector(".rcpt-slot");
+    knob.addEventListener("pointerdown", function (e) {
+      e.stopPropagation();
+      var startX = e.clientX, maxSlide = Math.max(1, slot.clientWidth - knob.offsetWidth), dragged = false, lastRatio = 0;
+      knob.classList.add("is-sliding");
+      try { knob.setPointerCapture(e.pointerId); } catch (err) {}
+      function move(ev) {
+        var dx = ev.clientX - startX;
+        if (Math.abs(dx) > 4) dragged = true;
+        var pos = clamp(dx, 0, maxSlide);
+        lastRatio = pos / maxSlide;
+        knob.style.transform = "translate(" + pos.toFixed(1) + "px, -50%)";
+      }
+      function up() {
+        knob.classList.remove("is-sliding");
+        knob.removeEventListener("pointermove", move);
+        knob.removeEventListener("pointerup", up);
+        knob.removeEventListener("pointercancel", up);
+        if (printing && printing.done) {
+          if (!dragged || lastRatio >= 0.55) {
+            triggerTearWithCutter();
+          } else {
+            knob.style.transform = "translate(0px, -50%)";
+          }
+        } else {
+          knob.style.transform = "translate(0px, -50%)";
+        }
+      }
+      knob.addEventListener("pointermove", move);
+      knob.addEventListener("pointerup", up);
+      knob.addEventListener("pointercancel", up);
     });
   }
+
   function mount() {
     if (root) return;
     root = document.createElement("div");
@@ -15635,21 +15557,24 @@ window.addEventListener("hashchange", routeFromHash);
   function unmount() {
     if (!root) return;
     root.remove();
-    root = null; printerEl = null; panelEl = null; panelOpen = false; printing = null;
+    root = null; machineEl = null; launcherEl = null; popoverEl = null; activePop = null; printing = null;
   }
   function onMq() { if (mq.matches) mount(); else unmount(); }
   if (mq.addEventListener) mq.addEventListener("change", onMq);
   else if (mq.addListener) mq.addListener(onMq);
   window.addEventListener("resize", function () {
     if (!root) return;
-    placePrinter();
+    if (machineEl) placeMachine();
     renderReceipts();
   });
   document.addEventListener("pointerdown", function (e) {
-    if (!panelOpen || !panelEl) return;
-    if (panelEl.contains(e.target) || (printerEl && printerEl.contains(e.target))) return;
-    closePanel();
+    if (!activePop || !popoverEl) return;
+    if (popoverEl.contains(e.target) || (machineEl && machineEl.contains(e.target))) return;
+    closePopover();
   }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && activePop) closePopover();
+  });
   onMq();
 })();
 </script>
