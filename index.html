@@ -5136,6 +5136,438 @@
       }
     }
 
+    /* === v14 Studio Layout, Atmospheric KPI Strip, Spotlight Deck & Ruler UX === */
+    .wb-container { max-width: 1420px; padding: 20px 30px 72px; }
+    .wb-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--data-font);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+    .wb-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .wb-eyebrow-dot {
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.72), 0 0 0 3px rgba(74, 222, 128, 0.16);
+      }
+    }
+    :root[data-theme="dark"] .wb-eyebrow-dot {
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.72), 0 0 0 3px rgba(74, 222, 128, 0.16);
+    }
+    .wb-greeting {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.042em;
+      line-height: 1.04;
+    }
+    .wb-hero-head { align-items: flex-end; margin-bottom: 22px; gap: 16px; }
+    .studio-cmd-chip {
+      height: 34px;
+      padding: 0 10px 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--label-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      transition: color .16s ease, border-color .16s ease, background .16s ease, transform .16s var(--ease-smooth);
+    }
+    .studio-cmd-chip:hover { color: var(--label); border-color: var(--accent-emerald); transform: translateY(-1px); }
+    .studio-cmd-chip kbd {
+      font-family: var(--data-font);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--fill-2);
+      color: var(--label);
+      border: 1px solid var(--glass-border);
+      line-height: 1.2;
+    }
+
+    /* 4-Card Atmospheric Glass / RonDesignLab Color-Blocked KPI Cockpit Strip */
+    .studio-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .studio-kpi-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 20px 22px 18px;
+      min-height: 132px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      cursor: pointer;
+      isolation: isolate;
+      transition: transform .22s var(--ease-smooth), box-shadow .22s ease, border-color .22s ease;
+    }
+    .studio-kpi-card:hover { transform: translateY(-3px); box-shadow: var(--glass-shadow-hover); }
+    .studio-kpi-card:active { transform: scale(.985); }
+    .studio-kpi-eyebrow {
+      font-family: var(--data-font);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.86;
+      position: relative;
+      z-index: 2;
+    }
+    .studio-kpi-num-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .studio-kpi-num {
+      font-family: var(--font-studio);
+      font-size: clamp(32px, 3vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .studio-kpi-unit {
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+    .studio-kpi-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.86;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Light Mode: Bold RonDesignLab Pastel + Obsidian Color-Blocking */
+    .studio-kpi-card.kpi-frost { background: #d7eda9; color: #141716; border: 1px solid rgba(20, 23, 22, 0.08); box-shadow: 0 8px 24px -14px rgba(20, 23, 22, 0.24); }
+    .studio-kpi-card.kpi-sunset { background: #b5cefd; color: #141716; border: 1px solid rgba(20, 23, 22, 0.08); box-shadow: 0 8px 24px -14px rgba(20, 23, 22, 0.24); }
+    .studio-kpi-card.kpi-slate { background: #ffe99d; color: #141716; border: 1px solid rgba(20, 23, 22, 0.08); box-shadow: 0 8px 24px -14px rgba(20, 23, 22, 0.24); }
+    .studio-kpi-card.kpi-cobalt { background: #141716; color: #ffffff; border: 1px solid rgba(20, 23, 22, 0.16); box-shadow: 0 12px 28px -12px rgba(20, 23, 22, 0.42); }
+    .studio-kpi-card.kpi-cobalt .studio-kpi-eyebrow { color: #f4c6d2; opacity: 1; }
+    .studio-kpi-card.kpi-cobalt .studio-kpi-meta { color: #cfddc4; opacity: 1; }
+
+    /* Dark Mode: YCS Knowledge OS Atmospheric Nebula Glass Tiles with Readability Scrim */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .studio-kpi-card {
+        color: #f4f7f5;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 32px -12px rgba(0, 0, 0, 0.72);
+      }
+      :root:not([data-theme="light"]) .studio-kpi-card .studio-kpi-eyebrow { color: #d5e2db; opacity: 0.92; }
+      :root:not([data-theme="light"]) .studio-kpi-card .studio-kpi-meta { color: #e2ebe6; opacity: 0.9; }
+      :root:not([data-theme="light"]) .studio-kpi-card.kpi-frost {
+        background:
+          linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+          radial-gradient(circle at 18% 22%, rgba(226, 238, 232, 0.34), transparent 56%),
+          radial-gradient(circle at 86% 78%, rgba(148, 163, 184, 0.24), transparent 58%),
+          #141917;
+      }
+      :root:not([data-theme="light"]) .studio-kpi-card.kpi-sunset {
+        background:
+          linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+          radial-gradient(circle at 80% 24%, rgba(251, 146, 60, 0.38), transparent 58%),
+          radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.34), transparent 60%),
+          #12141c;
+      }
+      :root:not([data-theme="light"]) .studio-kpi-card.kpi-slate {
+        background:
+          linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+          radial-gradient(circle at 76% 18%, rgba(167, 139, 250, 0.24), transparent 58%),
+          radial-gradient(circle at 14% 78%, rgba(148, 163, 184, 0.20), transparent 58%),
+          #12151a;
+      }
+      :root:not([data-theme="light"]) .studio-kpi-card.kpi-cobalt {
+        background:
+          linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+          radial-gradient(circle at 78% 76%, rgba(59, 130, 246, 0.40), transparent 58%),
+          radial-gradient(circle at 20% 22%, rgba(244, 63, 94, 0.26), transparent 56%),
+          #11131d;
+      }
+    }
+    :root[data-theme="dark"] .studio-kpi-card {
+      color: #f4f7f5;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 32px -12px rgba(0, 0, 0, 0.72);
+    }
+    :root[data-theme="dark"] .studio-kpi-card .studio-kpi-eyebrow { color: #d5e2db; opacity: 0.92; }
+    :root[data-theme="dark"] .studio-kpi-card .studio-kpi-meta { color: #e2ebe6; opacity: 0.9; }
+    :root[data-theme="dark"] .studio-kpi-card.kpi-frost {
+      background:
+        linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+        radial-gradient(circle at 18% 22%, rgba(226, 238, 232, 0.34), transparent 56%),
+        radial-gradient(circle at 86% 78%, rgba(148, 163, 184, 0.24), transparent 58%),
+        #141917;
+    }
+    :root[data-theme="dark"] .studio-kpi-card.kpi-sunset {
+      background:
+        linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+        radial-gradient(circle at 80% 24%, rgba(251, 146, 60, 0.38), transparent 58%),
+        radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.34), transparent 60%),
+        #12141c;
+    }
+    :root[data-theme="dark"] .studio-kpi-card.kpi-slate {
+      background:
+        linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+        radial-gradient(circle at 76% 18%, rgba(167, 139, 250, 0.24), transparent 58%),
+        radial-gradient(circle at 14% 78%, rgba(148, 163, 184, 0.20), transparent 58%),
+        #12151a;
+    }
+    :root[data-theme="dark"] .studio-kpi-card.kpi-cobalt {
+      background:
+        linear-gradient(180deg, rgba(9, 13, 11, 0.46) 0%, rgba(9, 13, 11, 0.74) 100%),
+        radial-gradient(circle at 78% 76%, rgba(59, 130, 246, 0.40), transparent 58%),
+        radial-gradient(circle at 20% 22%, rgba(244, 63, 94, 0.26), transparent 56%),
+        #11131d;
+    }
+
+    /* Airier Asymmetric Bento Grid (keeps definite grid-auto-rows for container-type: size) */
+    .ios-widget-grid { grid-auto-rows: 238px; gap: 20px; }
+    .ios-widget {
+      padding: 20px 22px;
+      border-radius: 28px;
+      transition: transform .22s var(--ease-smooth), box-shadow .22s ease, border-color .22s ease;
+    }
+    .ios-widget-grid:not(.is-editing) .ios-widget:hover { transform: translateY(-2px); }
+
+    /* Spotlight Focus Card (#wg-focus) — Light Obsidian Anchor / Dark Emerald Deck */
+    #wg-focus {
+      background: #141716;
+      background-image: radial-gradient(circle at 90% 8%, rgba(215, 237, 169, 0.16), transparent 54%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 36px -18px rgba(20, 23, 22, 0.55);
+    }
+    #wg-focus .wg-title,
+    #wg-focus .focus-num,
+    #wg-focus #homeTodoRate { color: #ffffff; }
+    #wg-focus .focus-sub,
+    #wg-focus #homeTodoPending { color: #c8d2cc; }
+    #wg-focus .kpi-badge {
+      background: #d7eda9;
+      color: #141716;
+      border: 0;
+    }
+    #wg-focus .card-pill-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    #wg-focus .card-pill-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    #wg-focus .focus-prog-track {
+      position: relative;
+      overflow: visible;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    #wg-focus .focus-prog-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d7eda9, #4ade80);
+    }
+    .studio-prog-marker {
+      position: absolute;
+      top: -6px;
+      left: 0%;
+      width: 0;
+      height: 0;
+      transform: translateX(-50%);
+      border-left: 4.5px solid transparent;
+      border-right: 4.5px solid transparent;
+      border-top: 6px solid #ffffff;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+      transition: left .42s var(--ease-smooth);
+      pointer-events: none;
+    }
+    .studio-micro-ticks {
+      height: 6px;
+      margin-top: 4px;
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.32) 0 1px, transparent 1px 8px);
+      border-radius: 2px;
+      opacity: 0.72;
+    }
+    .studio-deck-back {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 46px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .studio-deck-back span {
+      position: absolute;
+      top: -10px;
+      width: 96px;
+      height: 30px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      transform: rotate(-7deg);
+    }
+    .studio-deck-back span:first-child { right: 64px; }
+    .studio-deck-back span:last-child { right: 16px; top: -6px; transform: rotate(5deg); background: rgba(215, 237, 169, 0.10); }
+    #wg-focus .focus-mini-todo {
+      background: rgba(255, 255, 255, 0.09);
+      color: #f4f7f5;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #wg-focus .focus-mini-todo:hover { background: rgba(255, 255, 255, 0.14); }
+    #wg-focus .focus-quick-add .wb-input {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    #wg-focus .focus-quick-add .wb-input::placeholder { color: rgba(226, 238, 232, 0.68); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #wg-focus {
+        background: linear-gradient(155deg, #0b3b24 0%, #115e38 52%, #157347 100%);
+        border: 1px solid rgba(134, 239, 172, 0.24);
+        box-shadow: inset 0 1px 0 rgba(220, 252, 231, 0.26), 0 18px 40px -16px rgba(16, 185, 129, 0.34);
+      }
+      :root:not([data-theme="light"]) #wg-focus .focus-sub,
+      :root:not([data-theme="light"]) #wg-focus #homeTodoPending { color: #dff7e8; }
+      :root:not([data-theme="light"]) #wg-focus .kpi-badge { background: #4ade80; color: #052e16; }
+      :root:not([data-theme="light"]) #wg-focus .focus-prog-bar { background: linear-gradient(90deg, #86efac, #ffffff); }
+      :root:not([data-theme="light"]) #wg-focus .focus-mini-todo { background: rgba(4, 24, 15, 0.36); border-color: rgba(220, 252, 231, 0.12); }
+      :root:not([data-theme="light"]) #wg-focus .focus-quick-add .wb-input { background: rgba(4, 24, 15, 0.38); border-color: rgba(220, 252, 231, 0.18); }
+    }
+    :root[data-theme="dark"] #wg-focus {
+      background: linear-gradient(155deg, #0b3b24 0%, #115e38 52%, #157347 100%);
+      border: 1px solid rgba(134, 239, 172, 0.24);
+      box-shadow: inset 0 1px 0 rgba(220, 252, 231, 0.26), 0 18px 40px -16px rgba(16, 185, 129, 0.34);
+    }
+    :root[data-theme="dark"] #wg-focus .focus-sub,
+    :root[data-theme="dark"] #wg-focus #homeTodoPending { color: #dff7e8; }
+    :root[data-theme="dark"] #wg-focus .kpi-badge { background: #4ade80; color: #052e16; }
+    :root[data-theme="dark"] #wg-focus .focus-prog-bar { background: linear-gradient(90deg, #86efac, #ffffff); }
+    :root[data-theme="dark"] #wg-focus .focus-mini-todo { background: rgba(4, 24, 15, 0.36); border-color: rgba(220, 252, 231, 0.12); }
+    :root[data-theme="dark"] #wg-focus .focus-quick-add .wb-input { background: rgba(4, 24, 15, 0.38); border-color: rgba(220, 252, 231, 0.18); }
+
+    /* Key Dates Micro-Tick Timeline Ruler Card (#homeCountdownCard) */
+    .studio-ruler {
+      position: relative;
+      height: 22px;
+      margin: 0 2px 10px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .studio-ruler-dots {
+      position: relative;
+      height: 10px;
+      width: 100%;
+    }
+    .studio-ruler-dot {
+      position: absolute;
+      top: 1px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px currentColor;
+    }
+    .studio-ruler-ticks {
+      height: 9px;
+      width: 100%;
+      background: repeating-linear-gradient(90deg, rgba(20, 23, 22, 0.22) 0 1px, transparent 1px 8px);
+      border-bottom: 1px solid rgba(20, 23, 22, 0.12);
+    }
+    #homeCountdownCard .cd-item:first-child .cd-badge-days {
+      background: #141716;
+      color: #d7eda9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #homeCountdownCard {
+        background: #141816;
+        background-image:
+          radial-gradient(circle at 96% 12%, rgba(251, 146, 60, 0.18), transparent 46%),
+          radial-gradient(circle at 6% 88%, rgba(56, 189, 248, 0.14), transparent 46%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+      }
+      :root:not([data-theme="light"]) .studio-ruler-ticks {
+        background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 8px);
+        border-bottom-color: rgba(255, 255, 255, 0.12);
+      }
+      :root:not([data-theme="light"]) #homeCountdownCard .cd-item:first-child .cd-badge-days {
+        background: #4ade80;
+        color: #052e16;
+        box-shadow: 0 0 14px -4px rgba(74, 222, 128, 0.55);
+      }
+    }
+    :root[data-theme="dark"] #homeCountdownCard {
+      background: #141816;
+      background-image:
+        radial-gradient(circle at 96% 12%, rgba(251, 146, 60, 0.18), transparent 46%),
+        radial-gradient(circle at 6% 88%, rgba(56, 189, 248, 0.14), transparent 46%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+    :root[data-theme="dark"] .studio-ruler-ticks {
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 8px);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+    :root[data-theme="dark"] #homeCountdownCard .cd-item:first-child .cd-badge-days {
+      background: #4ade80;
+      color: #052e16;
+      box-shadow: 0 0 14px -4px rgba(74, 222, 128, 0.55);
+    }
+
+    /* Editorial Hairline RSS Stream (#wg-rss) & Warm Paper Scratchpad (#wg-notes) */
+    #wg-rss .rss-mini-row {
+      background: transparent;
+      border-radius: 12px;
+      border-bottom: 1px solid var(--separator);
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    #wg-rss .rss-mini-row:last-child { border-bottom: 0; }
+    #wg-rss .rss-mini-row:hover { background: var(--fill-2); }
+    #wg-notes { background: #faf8f2; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #wg-notes { background: #161a18; }
+    }
+    :root[data-theme="dark"] #wg-notes { background: #161a18; }
+
+    @media (max-width: 960px) {
+      .studio-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wb-container { padding: 14px 14px 104px; }
+      .studio-kpi-card { padding: 16px 16px 14px; min-height: 112px; border-radius: 22px; }
+      .studio-kpi-strip { gap: 11px; margin-bottom: 16px; }
+      .studio-cmd-chip { display: none; }
+    }
+
     /* === iOS 26 Official iPhone Liquid Glass Tab Bar (dickwu/apple-design-skill) ===
        Pure neutral crystal capsule + detached circular 更多 orb + quiet resting pill
        that blooms into a magnifying Liquid Lens dome on press/glide/scrub +
@@ -6042,35 +6474,40 @@
       .rcpt-rail svg { width: 13.5px; height: 13.5px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
       /* Crumple -> NBA 3-Pointer High-Arc Shot -> Trash Bin -> Mario +3 Coin */
+      @keyframes rcptCrumple {
+        0%   { transform: scale(1) rotate(0deg); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+        35%  { transform: scale(0.84, 0.72) skew(-6deg, 3deg) rotate(-6deg); clip-path: polygon(6% 2%, 95% 8%, 92% 94%, 4% 88%); opacity: 1; }
+        72%  { transform: scale(0.46, 0.54) skew(7deg, -4deg) rotate(16deg); clip-path: polygon(16% 6%, 86% 12%, 92% 84%, 14% 92%); opacity: .92; }
+        100% { transform: scale(0.22) rotate(32deg); clip-path: polygon(24% 14%, 78% 18%, 82% 80%, 20% 84%); opacity: .15; }
+      }
       .rcpt-sheet.is-crumpling {
         pointer-events: none;
-        transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .18s ease, filter .2s ease;
-        transform: scale(0.18) rotate(24deg) !important;
-        opacity: 0;
-        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+        animation: rcptCrumple .26s cubic-bezier(.34, .06, .22, 1) forwards !important;
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
       }
       .rcpt-ball {
-        position: fixed; left: 0; top: 0; width: 34px; height: 34px; z-index: 98;
+        position: fixed; left: 0; top: 0; width: 40px; height: 40px; z-index: 122;
         pointer-events: none; will-change: transform, opacity;
-        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+        filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.34));
       }
       .rcpt-ball svg { display: block; width: 100%; height: 100%; }
       .rcpt-trail-dot {
-        position: fixed; left: 0; top: 0; width: 6px; height: 6px; border-radius: 50%;
-        pointer-events: none; z-index: 95; background: var(--accent);
-        margin-left: -3px; margin-top: -3px;
+        position: fixed; left: 0; top: 0; width: 7px; height: 7px; border-radius: 50%;
+        pointer-events: none; z-index: 119; background: var(--accent-emerald, var(--accent));
+        box-shadow: 0 0 8px var(--accent-emerald, var(--accent));
+        margin-left: -3.5px; margin-top: -3.5px;
         animation: rcptTrailFade .42s ease-out forwards;
       }
       @keyframes rcptTrailFade {
-        0% { opacity: .62; transform: scale(1); }
+        0% { opacity: .68; transform: scale(1); }
         100% { opacity: 0; transform: scale(.25); }
       }
       .rcpt-trash-bin {
-        position: fixed; right: 26px; bottom: 24px; width: 82px; height: 94px; z-index: 96;
+        position: fixed; right: 28px; bottom: 26px; width: 88px; height: 100px; z-index: 120;
         pointer-events: none; transform-origin: 50% 90%;
         opacity: 0; transform: translateY(84px) scale(.72);
         transition: transform .34s cubic-bezier(.22, 1.28, .36, 1), opacity .22s ease;
-        filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.26));
+        filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.30));
       }
       .rcpt-trash-bin svg { display: block; width: 100%; height: 100%; }
       .rcpt-trash-bin.is-open { opacity: 1; transform: translateY(0) scale(1); }
@@ -6083,7 +6520,7 @@
         100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
       }
       .rcpt-mario-pop {
-        position: fixed; z-index: 99; pointer-events: none;
+        position: fixed; z-index: 125; pointer-events: none;
         display: flex; flex-direction: column; align-items: center; gap: 3px;
         transform: translate(-50%, 0); perspective: 400px;
       }
@@ -6117,7 +6554,7 @@
         100% { transform: translateY(-76px) scale(.92); opacity: 0; }
       }
       .rcpt-spark {
-        position: fixed; z-index: 97; width: 7px; height: 7px; border-radius: 2px;
+        position: fixed; z-index: 123; width: 7px; height: 7px; border-radius: 2px;
         background: #ffd43b; pointer-events: none;
         box-shadow: 0 0 8px rgba(255, 212, 59, 0.9);
         animation: rcptSparkBurst .56s cubic-bezier(.16, 1, .3, 1) forwards;
@@ -6142,10 +6579,8 @@
       .rcpt-edit-actions button.save { background: var(--accent); border-color: var(--accent); color: #fff; }
 
       @media (prefers-reduced-motion: reduce) {
-        .rcpt-popover, .rcpt-tear-hint, .rcpt-cutter-knob.is-ready,
-        .rcpt-trash-bin.is-swish, .rcpt-mario-coin, .rcpt-score-badge,
-        .rcpt-spark, .rcpt-trail-dot { animation: none; }
-        .rcpt-machine, .rcpt-sheet, .rcpt-rail, .rcpt-launcher, .rcpt-trash-bin { transition: none; }
+        .rcpt-popover, .rcpt-tear-hint, .rcpt-cutter-knob.is-ready { animation: none; }
+        .rcpt-machine, .rcpt-rail, .rcpt-launcher { transition: none; }
       }
 
       /* Theme-adaptive Receipt Printer Hardware (is-auto follows Light & Dark theme) */
@@ -6327,6 +6762,7 @@
       <section class="wb-view" id="view-home" aria-label="工作台总览">
         <div class="wb-hero-head">
           <div>
+            <div class="wb-eyebrow"><span class="wb-eyebrow-dot" aria-hidden="true"></span>WORKBENCH OS &middot; STUDIO</div>
             <h1 class="wb-greeting" id="heroGreeting">My Workbench</h1>
             <div class="wb-date" id="heroDate">--</div>
           </div>
@@ -6334,13 +6770,38 @@
             <button type="button" class="pwa-install-btn" id="pwaInstallBtn" hidden>+ 安装到桌面</button>
             <button type="button" class="lg-edit-pill" id="widgetResetBtn" hidden>恢复默认</button>
             <button type="button" class="lg-edit-pill" id="widgetEditToggleBtn" aria-pressed="false">自定义小组件</button>
+            <button type="button" class="studio-cmd-chip" id="heroCmdBtn" title="打开命令面板 (Ctrl+K)"><span>搜索 / 跳转</span><kbd>⌘K</kbd></button>
             <div class="wb-status-chip" id="homeStatusChip">准备就绪</div>
           </div>
+        </div>
+
+        <div class="studio-kpi-strip" id="homeKpiStrip" aria-label="工作台核心指标">
+          <button type="button" class="studio-kpi-card kpi-frost" data-kpi-go="todo" aria-label="查看今日待办">
+            <div class="studio-kpi-eyebrow">TODAY / 今日待办</div>
+            <div class="studio-kpi-num-row"><span class="studio-kpi-num" id="kpiTodoCount">0</span><span class="studio-kpi-unit">项待办</span></div>
+            <div class="studio-kpi-meta" id="kpiTodoDelta">完成率 0%</div>
+          </button>
+          <button type="button" class="studio-kpi-card kpi-sunset" data-kpi-go="rss" aria-label="查看订阅资讯">
+            <div class="studio-kpi-eyebrow">INBOX / 订阅资讯</div>
+            <div class="studio-kpi-num-row"><span class="studio-kpi-num" id="kpiRssCount">0</span><span class="studio-kpi-unit">篇资讯</span></div>
+            <div class="studio-kpi-meta" id="kpiRssMeta">等待同步</div>
+          </button>
+          <button type="button" class="studio-kpi-card kpi-slate" data-kpi-go="countdown" aria-label="查看关键倒数日">
+            <div class="studio-kpi-eyebrow">TIMELINE / 关键倒数</div>
+            <div class="studio-kpi-num-row"><span class="studio-kpi-num" id="kpiCdDays">--</span><span class="studio-kpi-unit" id="kpiCdUnit">天后</span></div>
+            <div class="studio-kpi-meta" id="kpiCdMeta">点击添加纪念日</div>
+          </button>
+          <button type="button" class="studio-kpi-card kpi-cobalt" data-kpi-go="notes" aria-label="查看随手记录与便签">
+            <div class="studio-kpi-eyebrow">WORKSPACE / 灵感记录</div>
+            <div class="studio-kpi-num-row"><span class="studio-kpi-num" id="kpiNotesCount">0</span><span class="studio-kpi-unit">条笔记</span></div>
+            <div class="studio-kpi-meta" id="kpiNotesMeta">云端与桌面小票</div>
+          </button>
         </div>
 
         <div class="ios-widget-grid" id="homeWidgetGrid">
           <!-- 1. Today's Focus / Todo Widget -->
           <article class="ios-widget tint-indigo" id="wg-focus" data-widget-id="focus" data-size="m" data-sizes="s,m,l" style="view-transition-name: wg-focus;">
+            <div class="studio-deck-back" aria-hidden="true"><span></span><span></span></div>
             <div class="wg-head">
               <div class="wg-title-wrap">
                 <span class="wg-icon-dot" style="background:linear-gradient(135deg,#4f46e5,#6366f1);">✓</span>
@@ -6362,7 +6823,8 @@
                   <div style="font-size:11px;color:var(--text-dim);" id="homeTodoPending">0 项待完成</div>
                 </div>
               </div>
-              <div class="focus-prog-track"><div class="focus-prog-bar" id="homeFocusProgBar"></div></div>
+              <div class="focus-prog-track"><div class="focus-prog-bar" id="homeFocusProgBar"></div><span class="studio-prog-marker" id="homeFocusProgMarker" aria-hidden="true"></span></div>
+              <div class="studio-micro-ticks" aria-hidden="true"></div>
               <div class="focus-inline-todos wg-only-l" id="homeFocusTodoList"></div>
               <form class="focus-quick-add wg-only-l" id="homeFocusQuickForm">
                 <label for="homeFocusQuickInput" class="sr-only">快速新增待办</label>
@@ -6383,6 +6845,7 @@
               <button type="button" class="card-pill-btn" id="cdAddBtn">+ 添加</button>
             </div>
             <div class="wg-body">
+              <div class="studio-ruler" id="homeCountdownRuler" aria-hidden="true"><div class="studio-ruler-dots" id="homeCountdownDots"></div><div class="studio-ruler-ticks"></div></div>
               <div class="cd-list" id="homeCountdownList"></div>
             </div>
           </article>
@@ -9596,6 +10059,8 @@ function renderHomeTodoWidgets() {
   if (totalBadge) totalBadge.textContent = total + " 项";
   var progBar = document.getElementById("homeFocusProgBar");
   if (progBar) progBar.style.width = rate + "%";
+  var progMarker = document.getElementById("homeFocusProgMarker");
+  if (progMarker) progMarker.style.left = Math.max(0, Math.min(100, rate)) + "%";
 
   var inlineList = document.getElementById("homeFocusTodoList");
   if (inlineList) {
@@ -9665,7 +10130,59 @@ function renderHomeTodoWidgets() {
     }).join("");
   }
   updateHomeStatusChip();
+  syncHomeKpiStrip();
 }
+
+function syncHomeKpiStrip() {
+  var total = Array.isArray(todos) ? todos.length : 0;
+  var doneCount = Array.isArray(todos) ? todos.filter(function(t) { return t.done; }).length : 0;
+  var pendingCount = Math.max(0, total - doneCount);
+  var rate = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+  var kTodo = document.getElementById("kpiTodoCount");
+  var kTodoDelta = document.getElementById("kpiTodoDelta");
+  if (kTodo) kTodo.textContent = String(pendingCount);
+  if (kTodoDelta) kTodoDelta.textContent = "完成率 " + rate + "% · 共 " + total + " 项";
+
+  var kRss = document.getElementById("kpiRssCount");
+  var kRssMeta = document.getElementById("kpiRssMeta");
+  var rssLen = typeof rssItems !== "undefined" && Array.isArray(rssItems) ? rssItems.length : 0;
+  var feedsLen = typeof rssFeeds !== "undefined" && Array.isArray(rssFeeds) ? rssFeeds.length : 0;
+  if (kRss) kRss.textContent = String(rssLen);
+  if (kRssMeta) kRssMeta.textContent = feedsLen + " 个订阅源";
+
+  var kCdDays = document.getElementById("kpiCdDays");
+  var kCdUnit = document.getElementById("kpiCdUnit");
+  var kCdMeta = document.getElementById("kpiCdMeta");
+  if (kCdDays && typeof countdowns !== "undefined" && Array.isArray(countdowns) && typeof calcCountdownMeta === "function") {
+    var upcoming = countdowns.map(function(item) { return { item: item, meta: calcCountdownMeta(item) }; })
+      .filter(function(p) { return p.meta.status !== "past"; })
+      .toSorted(function(a, b) { return a.meta.diffDays - b.meta.diffDays; });
+    if (upcoming.length) {
+      var near = upcoming[0];
+      kCdDays.textContent = near.meta.status === "today" ? "0" : String(near.meta.diffDays);
+      if (kCdUnit) kCdUnit.textContent = near.meta.status === "today" ? "今天" : "天后";
+      if (kCdMeta) kCdMeta.textContent = near.item.title || "重要日期";
+    } else {
+      kCdDays.textContent = "--";
+      if (kCdUnit) kCdUnit.textContent = "";
+      if (kCdMeta) kCdMeta.textContent = "点击添加纪念日";
+    }
+  }
+
+  var kNotes = document.getElementById("kpiNotesCount");
+  var kNotesMeta = document.getElementById("kpiNotesMeta");
+  var notesLen = typeof notes !== "undefined" && Array.isArray(notes) ? notes.length : 0;
+  var rcptLen = 0;
+  try {
+    var rState = typeof window.__wbReceiptsCollect === "function" ? window.__wbReceiptsCollect() : null;
+    if (rState && Array.isArray(rState.receipts)) {
+      rcptLen = rState.receipts.filter(function(r) { return !r.archived; }).length;
+    }
+  } catch (e) {}
+  if (kNotes) kNotes.textContent = String(notesLen + rcptLen);
+  if (kNotesMeta) kNotesMeta.textContent = notesLen + " 笔记 · " + rcptLen + " 桌面小票";
+}
+window.__syncHomeKpiStrip = syncHomeKpiStrip;
 
 function renderTodoUI() {
   var total = todos.length;
@@ -10147,6 +10664,7 @@ function renderRssUI() {
     }
   }
   updateHomeStatusChip();
+  if (typeof syncHomeKpiStrip === "function") syncHomeKpiStrip();
 }
 
 async function fetchSingleFeedWithMirrors(f) {
@@ -11508,6 +12026,7 @@ function renderNotesUI() {
     if (quickIn && document.activeElement !== quickIn) quickIn.value = cur.body || "";
     if (metaEl) metaEl.textContent = (cur.body || "").length + " 字 · 已自动保存";
   }
+  if (typeof syncHomeKpiStrip === "function") syncHomeKpiStrip();
 }
 
 function initNotesModule() {
@@ -12524,7 +13043,27 @@ function renderCountdowns() {
     row.appendChild(right);
     frag.appendChild(row);
   });
+  var cdDots = document.getElementById("homeCountdownDots");
+  if (cdDots) {
+    var dotPalette = ["#4ade80", "#fbbf24", "#fb7185", "#38bdf8", "#a78bfa"];
+    var dotFrag = document.createDocumentFragment();
+    var rulerItems = sorted.slice(0, 5);
+    rulerItems.forEach(function(pair, i) {
+      var dot = document.createElement("span");
+      dot.className = "studio-ruler-dot";
+      var pct = rulerItems.length === 1 ? 22 : (12 + (i / (rulerItems.length - 1)) * 76);
+      var col = pair.meta.status === "today" ? "#4ade80" : dotPalette[i % dotPalette.length];
+      dot.style.left = pct.toFixed(1) + "%";
+      dot.style.background = col;
+      dot.style.color = col;
+      var label = (pair.item.title || "纪念日") + " · " + (pair.meta.status === "today" ? "就是今天" : (pair.meta.status === "upcoming" ? ("还有 " + pair.meta.diffDays + " 天") : ("已过 " + Math.abs(pair.meta.diffDays) + " 天")));
+      dot.title = label;
+      dotFrag.appendChild(dot);
+    });
+    cdDots.replaceChildren(dotFrag);
+  }
   listEl.replaceChildren(frag);
+  if (typeof syncHomeKpiStrip === "function") syncHomeKpiStrip();
 }
 
 function openCountdownDialog() {
@@ -14697,6 +15236,36 @@ initToolsSuiteModule();
 initHomeWidgetSystem();
 initBackupActions();
 initPwaSupport();
+
+// Wire v14 Hero command button & 4-card KPI cockpit strip
+(function() {
+  var heroCmdBtn = document.getElementById("heroCmdBtn");
+  if (heroCmdBtn) {
+    heroCmdBtn.addEventListener("click", function() {
+      var tb = document.getElementById("topbarSearchBtn");
+      if (tb) tb.click();
+    });
+  }
+  var kpiStrip = document.getElementById("homeKpiStrip");
+  if (kpiStrip) {
+    kpiStrip.addEventListener("click", function(e) {
+      var card = e.target.closest("[data-kpi-go]");
+      if (!card) return;
+      var target = card.getAttribute("data-kpi-go");
+      if (target === "countdown") {
+        var cdCard = document.getElementById("homeCountdownCard");
+        if (cdCard) cdCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (!countdowns.length) {
+          var addBtn = document.getElementById("cdAddBtn");
+          if (addBtn) addBtn.click();
+        }
+      } else if (target && typeof navigateTo === "function") {
+        navigateTo(target);
+      }
+    });
+  }
+  syncHomeKpiStrip();
+})();
 // --- Frosted-Glass Select Fallback (non-base-select browsers) -------------
 function initGlassSelectFallbacks() {
   if (window.CSS && typeof CSS.supports === "function" && CSS.supports("appearance", "base-select")) {
@@ -15375,6 +15944,7 @@ window.addEventListener("hashchange", routeFromHash);
   function save(sync) {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     if (sync !== false && typeof markLocalDataDirty === "function") markLocalDataDirty();
+    if (typeof window.__syncHomeKpiStrip === "function") window.__syncHomeKpiStrip();
   }
   window.__wbReceiptsCollect = function () { return state; };
   window.__wbReceiptsApply = function (remote) {
@@ -15548,31 +16118,31 @@ window.addEventListener("hashchange", routeFromHash);
         if (old && !old.classList.contains("is-open") && old.parentNode) old.remove();
         if (trashBinEl === old) trashBinEl = null;
       }, 360);
-    }, 1300);
+    }, 1450);
   }
   function spawnMarioCoinAndSparks(tx, ty) {
     if (!root) return;
     // Golden starburst particles around the hoop rim
-    for (var k = 0; k < 8; k++) {
-      var ang = (Math.PI * 2 * k) / 8 + (Math.random() * 0.25 - 0.12);
-      var dist = 28 + Math.random() * 24;
+    for (var k = 0; k < 10; k++) {
+      var ang = (Math.PI * 2 * k) / 10 + (Math.random() * 0.25 - 0.12);
+      var dist = 30 + Math.random() * 28;
       var sp = document.createElement("span");
       sp.className = "rcpt-spark";
       sp.style.left = (tx - 3.5) + "px";
       sp.style.top = (ty - 3.5) + "px";
       sp.style.setProperty("--sx", Math.round(Math.cos(ang) * dist) + "px");
-      sp.style.setProperty("--sy", Math.round(Math.sin(ang) * dist - 14) + "px");
+      sp.style.setProperty("--sy", Math.round(Math.sin(ang) * dist - 16) + "px");
       root.appendChild(sp);
-      setTimeout(function (node) { if (node.parentNode) node.remove(); }, 600, sp);
+      setTimeout(function (node) { if (node.parentNode) node.remove(); }, 620, sp);
     }
     // Iconic Mario spinning coin + "+3" score pop
     var pop = document.createElement("div");
     pop.className = "rcpt-mario-pop";
     pop.style.left = tx + "px";
-    pop.style.top = (ty - 12) + "px";
+    pop.style.top = (ty - 14) + "px";
     pop.innerHTML = '<div class="rcpt-mario-coin">3</div><div class="rcpt-score-badge">+3</div>';
     root.appendChild(pop);
-    setTimeout(function () { if (pop.parentNode) pop.remove(); }, 950);
+    setTimeout(function () { if (pop.parentNode) pop.remove(); }, 980);
   }
   function shootReceiptToTrash(el, r) {
     if (!root || !el) return;
@@ -15582,8 +16152,8 @@ window.addEventListener("hashchange", routeFromHash);
     var startX = rect.left + rect.width / 2;
     var startY = rect.top + rect.height / 2;
     var bin = openTrashBin();
-    var targetX = window.innerWidth - 26 - 41;
-    var targetY = window.innerHeight - 24 - 74;
+    var targetX = window.innerWidth - 28 - 44;
+    var targetY = window.innerHeight - 26 - 80;
 
     el.classList.add("is-crumpling");
     crumpleSound();
@@ -15597,12 +16167,12 @@ window.addEventListener("hashchange", routeFromHash);
       root.appendChild(ball);
 
       var dist = Math.hypot(targetX - startX, targetY - startY);
-      var peakY = Math.min(startY, targetY) - Math.max(170, Math.min(320, dist * 0.45));
-      var ctrlX = (startX + targetX) * 0.5 + (startX < targetX ? 28 : -28);
+      var peakY = Math.min(startY, targetY) - Math.max(200, Math.min(340, dist * 0.48));
+      var ctrlX = (startX + targetX) * 0.5 + (startX < targetX ? 34 : -34);
       var spinDir = startX <= targetX ? 1 : -1;
-      var duration = 580;
+      var duration = 640;
       var t0 = performance.now();
-      var nextTrail = 0.16;
+      var nextTrail = 0.12;
 
       function frame(now) {
         if (!root || !ball.parentNode) return;
@@ -15610,18 +16180,18 @@ window.addEventListener("hashchange", routeFromHash);
         var inv = 1 - p;
         var bx = inv * inv * startX + 2 * inv * p * ctrlX + p * p * targetX;
         var by = inv * inv * startY + 2 * inv * p * peakY + p * p * targetY;
-        var scale = p < 0.45 ? (1 + (p / 0.45) * 0.2) : (1.2 - ((p - 0.45) / 0.55) * 0.48);
-        var rot = spinDir * p * 760;
-        ball.style.transform = "translate3d(" + (bx - 17).toFixed(1) + "px," + (by - 17).toFixed(1) + "px,0) rotate(" + rot.toFixed(0) + "deg) scale(" + scale.toFixed(2) + ")";
+        var scale = p < 0.45 ? (1 + (p / 0.45) * 0.28) : (1.28 - ((p - 0.45) / 0.55) * 0.60);
+        var rot = spinDir * p * 780;
+        ball.style.transform = "translate3d(" + (bx - 20).toFixed(1) + "px," + (by - 20).toFixed(1) + "px,0) rotate(" + rot.toFixed(0) + "deg) scale(" + scale.toFixed(2) + ")";
 
-        if (p >= nextTrail && p < 0.92) {
-          nextTrail += 0.13;
+        if (p >= nextTrail && p < 0.94) {
+          nextTrail += 0.10;
           var dot = document.createElement("span");
           dot.className = "rcpt-trail-dot";
           dot.style.left = bx.toFixed(1) + "px";
           dot.style.top = by.toFixed(1) + "px";
           root.appendChild(dot);
-          setTimeout(function (node) { if (node.parentNode) node.remove(); }, 450, dot);
+          setTimeout(function (node) { if (node.parentNode) node.remove(); }, 460, dot);
         }
 
         if (p < 1) {
@@ -15640,7 +16210,7 @@ window.addEventListener("hashchange", routeFromHash);
         }
       }
       requestAnimationFrame(frame);
-    }, 170);
+    }, 250);
   }
   function syncRailSide(el, w) {
     if (!el) return;
@@ -15973,11 +16543,7 @@ window.addEventListener("hashchange", routeFromHash);
         state.receipts = state.receipts.filter(function (x) { return x.id !== r.id; });
         save(); updateMachineUi();
         if (activePop === "archive") renderPopover();
-        if (reduced.matches) {
-          renderReceipts();
-        } else {
-          shootReceiptToTrash(el, r);
-        }
+        shootReceiptToTrash(el, r);
         if (removed && typeof window.showUndoToast === "function") {
           window.showUndoToast("三分命中！已删除小票 No." + pad3(removed.serial || 1), function () {
             state.receipts.splice(Math.min(idx, state.receipts.length), 0, removed);
@@ -16633,6 +17199,7 @@ window.addEventListener("hashchange", routeFromHash);
     root.id = "rcptRoot";
     document.body.appendChild(root);
     buildAll();
+    if (typeof window.__syncHomeKpiStrip === "function") window.__syncHomeKpiStrip();
   }
   function unmount() {
     if (!root) return;
