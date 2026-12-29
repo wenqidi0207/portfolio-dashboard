@@ -5760,18 +5760,30 @@
         font-size: 9px; letter-spacing: .2em; color: var(--rcpt-muted, #6b7280);
       }
 
-      /* Vertical Floating Apple Liquid Glass Action Rail (right edge of receipt) */
+      /* Vertical Floating Apple Liquid Glass Action Rail (hover bridge + edge-flip + grace delay) */
       .rcpt-rail {
-        position: absolute; top: 8px; right: -40px; z-index: 5;
+        position: absolute; top: 8px; right: -38px; z-index: 5;
         display: flex; flex-direction: column; gap: 4px; padding: 4px;
         border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border);
         backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%);
         box-shadow: var(--glass-shadow);
         opacity: 0; pointer-events: none; transform: translateX(-4px);
-        transition: opacity .16s ease, transform .18s var(--spring);
+        transition: opacity .16s ease .14s, transform .18s var(--spring) .14s;
+      }
+      .rcpt-rail::before {
+        content: ""; position: absolute; top: -8px; bottom: -8px; left: -14px; right: -4px;
+      }
+      .rcpt-sheet.rail-left .rcpt-rail {
+        right: auto; left: -38px; transform: translateX(4px);
+      }
+      .rcpt-sheet.rail-left .rcpt-rail::before {
+        left: -4px; right: -14px;
       }
       .rcpt-sheet:hover .rcpt-rail,
-      .rcpt-sheet:focus-within .rcpt-rail { opacity: 1; pointer-events: auto; transform: translateX(0); }
+      .rcpt-sheet:focus-within .rcpt-rail,
+      .rcpt-rail:hover {
+        opacity: 1; pointer-events: auto; transform: translateX(0); transition-delay: 0s;
+      }
       .rcpt-rail button {
         width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0;
         display: grid; place-items: center; cursor: pointer;
@@ -5782,6 +5794,92 @@
       .rcpt-rail button.is-active { background: var(--accent-soft); color: var(--accent); }
       .rcpt-rail button.danger:hover { background: var(--down-soft); color: var(--down); }
       .rcpt-rail svg { width: 13.5px; height: 13.5px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Crumple -> NBA 3-Pointer High-Arc Shot -> Trash Bin -> Mario +3 Coin */
+      .rcpt-sheet.is-crumpling {
+        pointer-events: none;
+        transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .18s ease, filter .2s ease;
+        transform: scale(0.18) rotate(24deg) !important;
+        opacity: 0;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+      }
+      .rcpt-ball {
+        position: fixed; left: 0; top: 0; width: 34px; height: 34px; z-index: 98;
+        pointer-events: none; will-change: transform, opacity;
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+      }
+      .rcpt-ball svg { display: block; width: 100%; height: 100%; }
+      .rcpt-trail-dot {
+        position: fixed; left: 0; top: 0; width: 6px; height: 6px; border-radius: 50%;
+        pointer-events: none; z-index: 95; background: var(--accent);
+        margin-left: -3px; margin-top: -3px;
+        animation: rcptTrailFade .42s ease-out forwards;
+      }
+      @keyframes rcptTrailFade {
+        0% { opacity: .62; transform: scale(1); }
+        100% { opacity: 0; transform: scale(.25); }
+      }
+      .rcpt-trash-bin {
+        position: fixed; right: 26px; bottom: 24px; width: 82px; height: 94px; z-index: 96;
+        pointer-events: none; transform-origin: 50% 90%;
+        opacity: 0; transform: translateY(84px) scale(.72);
+        transition: transform .34s cubic-bezier(.22, 1.28, .36, 1), opacity .22s ease;
+        filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.26));
+      }
+      .rcpt-trash-bin svg { display: block; width: 100%; height: 100%; }
+      .rcpt-trash-bin.is-open { opacity: 1; transform: translateY(0) scale(1); }
+      .rcpt-trash-bin.is-swish { animation: rcptBinSwish .46s cubic-bezier(.22, 1, .36, 1); }
+      @keyframes rcptBinSwish {
+        0% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+        22% { transform: translateY(4px) scale(1.16, 0.85) rotate(-5deg); }
+        52% { transform: translateY(-4px) scale(0.94, 1.07) rotate(3deg); }
+        78% { transform: translateY(1px) scale(1.03, 0.98) rotate(-1deg); }
+        100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      }
+      .rcpt-mario-pop {
+        position: fixed; z-index: 99; pointer-events: none;
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        transform: translate(-50%, 0); perspective: 400px;
+      }
+      .rcpt-mario-coin {
+        width: 38px; height: 38px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: radial-gradient(circle at 35% 28%, #fff3a1 0%, #ffd43b 48%, #f59f00 100%);
+        border: 2.5px solid #d97706;
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(180, 83, 9, 0.45), 0 6px 14px rgba(245, 159, 0, 0.45);
+        color: #92400e; font-family: var(--data-font); font-size: 18px; font-weight: 800; line-height: 1;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+        animation: rcptMarioCoinJump .88s cubic-bezier(.18, .9, .32, 1) forwards;
+      }
+      @keyframes rcptMarioCoinJump {
+        0% { transform: translateY(8px) scale(.45) rotateY(0deg); opacity: 0; }
+        14% { opacity: 1; }
+        42% { transform: translateY(-92px) scale(1.12) rotateY(360deg); opacity: 1; }
+        68% { transform: translateY(-84px) scale(1.04) rotateY(540deg); opacity: 1; }
+        100% { transform: translateY(-56px) scale(.86) rotateY(720deg); opacity: 0; }
+      }
+      .rcpt-score-badge {
+        font-family: var(--data-font); font-weight: 800; font-size: 16px; letter-spacing: .04em;
+        color: #ffd43b; white-space: nowrap;
+        text-shadow: 0 2px 0 #b45309, 0 -1px 0 #92400e, 1px 0 0 #92400e, -1px 0 0 #92400e, 0 5px 12px rgba(0, 0, 0, 0.38);
+        animation: rcptScoreFloat .9s ease-out forwards;
+      }
+      @keyframes rcptScoreFloat {
+        0% { transform: translateY(-10px) scale(.55); opacity: 0; }
+        22% { transform: translateY(-34px) scale(1.18); opacity: 1; }
+        70% { transform: translateY(-56px) scale(1); opacity: 1; }
+        100% { transform: translateY(-76px) scale(.92); opacity: 0; }
+      }
+      .rcpt-spark {
+        position: fixed; z-index: 97; width: 7px; height: 7px; border-radius: 2px;
+        background: #ffd43b; pointer-events: none;
+        box-shadow: 0 0 8px rgba(255, 212, 59, 0.9);
+        animation: rcptSparkBurst .56s cubic-bezier(.16, 1, .3, 1) forwards;
+      }
+      @keyframes rcptSparkBurst {
+        0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+        100% { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, -40px)) scale(0) rotate(140deg); }
+      }
 
       /* Inline Receipt Editor */
       .rcpt-edit-area {
@@ -5798,8 +5896,10 @@
       .rcpt-edit-actions button.save { background: var(--accent); border-color: var(--accent); color: #fff; }
 
       @media (prefers-reduced-motion: reduce) {
-        .rcpt-popover, .rcpt-tear-hint, .rcpt-cutter-knob.is-ready { animation: none; }
-        .rcpt-machine, .rcpt-sheet, .rcpt-rail, .rcpt-launcher { transition: none; }
+        .rcpt-popover, .rcpt-tear-hint, .rcpt-cutter-knob.is-ready,
+        .rcpt-trash-bin.is-swish, .rcpt-mario-coin, .rcpt-score-badge,
+        .rcpt-spark, .rcpt-trail-dot { animation: none; }
+        .rcpt-machine, .rcpt-sheet, .rcpt-rail, .rcpt-launcher, .rcpt-trash-bin { transition: none; }
       }
     }
   </style>
@@ -14960,6 +15060,211 @@ window.addEventListener("hashchange", routeFromHash);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
     src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t);
   }
+  function crumpleSound() {
+    var ctx = ac(); if (!ctx) return;
+    var base = ctx.currentTime;
+    [0, 0.055, 0.115].forEach(function (offset, idx) {
+      var t = base + offset;
+      var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx, 0.065);
+      var bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+      bp.frequency.value = 1900 + idx * 750 + Math.random() * 450; bp.Q.value = 1.6;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(0.09, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t);
+    });
+  }
+  function swishSound() {
+    var ctx = ac(); if (!ctx) return;
+    var t = ctx.currentTime;
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx, 0.24);
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(3200, t);
+    bp.frequency.exponentialRampToValueAtTime(1100, t + 0.22);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.11, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+    src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t);
+    var osc = ctx.createOscillator(); osc.type = "triangle";
+    osc.frequency.setValueAtTime(140, t);
+    osc.frequency.exponentialRampToValueAtTime(75, t + 0.11);
+    var og = ctx.createGain();
+    og.gain.setValueAtTime(0.065, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    osc.connect(og); og.connect(ctx.destination); osc.start(t); osc.stop(t + 0.13);
+  }
+  function marioCoinSound() {
+    var ctx = ac(); if (!ctx) return;
+    var t = ctx.currentTime;
+    var notes = [{ f: 987.77, s: 0, d: 0.09 }, { f: 1318.51, s: 0.085, d: 0.34 }];
+    notes.forEach(function (n) {
+      var o1 = ctx.createOscillator(); o1.type = "square"; o1.frequency.setValueAtTime(n.f, t + n.s);
+      var o2 = ctx.createOscillator(); o2.type = "triangle"; o2.frequency.setValueAtTime(n.f * 2, t + n.s);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, t + n.s);
+      g.gain.exponentialRampToValueAtTime(0.075, t + n.s + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + n.s + n.d);
+      var g2 = ctx.createGain(); g2.gain.value = 0.22;
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(ctx.destination);
+      o1.start(t + n.s); o2.start(t + n.s);
+      o1.stop(t + n.s + n.d + 0.02); o2.stop(t + n.s + n.d + 0.02);
+    });
+  }
+
+  /* --- Bottom-Right Trash Bin + NBA 3-Pointer + Mario +3 Coin Shot --- */
+  var trashBinEl = null, trashHideTimer = null;
+  function trashBinSvg() {
+    return '<svg viewBox="0 0 82 94" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="rcptBinBody" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#4b5563" stop-opacity="0.88"/>' +
+          '<stop offset="48%" stop-color="#9ca3af" stop-opacity="0.72"/>' +
+          '<stop offset="100%" stop-color="#374151" stop-opacity="0.90"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="41" cy="87" rx="28" ry="5.5" fill="rgba(0,0,0,0.28)"/>' +
+      '<path d="M13 22 L21 82 Q22 86 27 86 L55 86 Q60 86 61 82 L69 22 Z" fill="url(#rcptBinBody)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>' +
+      '<path d="M18 36 L64 36 M20 52 L62 52 M22 68 L60 68 M27 23 L31 85 M41 23 L41 86 M55 23 L51 85" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<ellipse cx="41" cy="21" rx="29" ry="7.5" fill="rgba(17,24,39,0.58)"/>' +
+      '<ellipse cx="41" cy="20" rx="29.5" ry="7.8" fill="none" stroke="#ff5a26" stroke-width="4.2"/>' +
+      '<ellipse cx="41" cy="19.2" rx="29.5" ry="7.2" fill="none" stroke="rgba(255,214,196,0.58)" stroke-width="1"/>' +
+    '</svg>';
+  }
+  function paperBallSvg(color) {
+    var base = esc(color || "#f9ecc7");
+    return '<svg viewBox="0 0 36 36" aria-hidden="true">' +
+      '<polygon points="18,2 28,5 34,15 31,27 21,34 9,31 2,21 6,8" fill="' + base + '" stroke="rgba(15,23,42,0.18)" stroke-width="1"/>' +
+      '<polygon points="18,2 28,5 21,16 12,13" fill="rgba(255,255,255,0.42)"/>' +
+      '<polygon points="21,16 34,15 31,27 19,24" fill="rgba(15,23,42,0.14)"/>' +
+      '<polygon points="12,13 21,16 19,24 9,31 2,21" fill="rgba(15,23,42,0.08)"/>' +
+      '<path d="M12 13 L21 16 L19 24 M21 16 L28 5 M12 13 L6 8 M19 24 L31 27" fill="none" stroke="rgba(15,23,42,0.22)" stroke-width="1" stroke-linejoin="round"/>' +
+    '</svg>';
+  }
+  function openTrashBin() {
+    if (!root) return null;
+    if (trashHideTimer) { clearTimeout(trashHideTimer); trashHideTimer = null; }
+    if (!trashBinEl || !trashBinEl.isConnected) {
+      trashBinEl = document.createElement("div");
+      trashBinEl.className = "rcpt-trash-bin";
+      trashBinEl.setAttribute("aria-hidden", "true");
+      trashBinEl.innerHTML = trashBinSvg();
+      root.appendChild(trashBinEl);
+      void trashBinEl.offsetWidth;
+    }
+    trashBinEl.classList.add("is-open");
+    return trashBinEl;
+  }
+  function scheduleTrashHide() {
+    if (trashHideTimer) clearTimeout(trashHideTimer);
+    trashHideTimer = setTimeout(function () {
+      if (!trashBinEl) return;
+      trashBinEl.classList.remove("is-open", "is-swish");
+      var old = trashBinEl;
+      trashHideTimer = setTimeout(function () {
+        if (old && !old.classList.contains("is-open") && old.parentNode) old.remove();
+        if (trashBinEl === old) trashBinEl = null;
+      }, 360);
+    }, 1300);
+  }
+  function spawnMarioCoinAndSparks(tx, ty) {
+    if (!root) return;
+    // Golden starburst particles around the hoop rim
+    for (var k = 0; k < 8; k++) {
+      var ang = (Math.PI * 2 * k) / 8 + (Math.random() * 0.25 - 0.12);
+      var dist = 28 + Math.random() * 24;
+      var sp = document.createElement("span");
+      sp.className = "rcpt-spark";
+      sp.style.left = (tx - 3.5) + "px";
+      sp.style.top = (ty - 3.5) + "px";
+      sp.style.setProperty("--sx", Math.round(Math.cos(ang) * dist) + "px");
+      sp.style.setProperty("--sy", Math.round(Math.sin(ang) * dist - 14) + "px");
+      root.appendChild(sp);
+      setTimeout(function (node) { if (node.parentNode) node.remove(); }, 600, sp);
+    }
+    // Iconic Mario spinning coin + "+3" score pop
+    var pop = document.createElement("div");
+    pop.className = "rcpt-mario-pop";
+    pop.style.left = tx + "px";
+    pop.style.top = (ty - 12) + "px";
+    pop.innerHTML = '<div class="rcpt-mario-coin">3</div><div class="rcpt-score-badge">+3</div>';
+    root.appendChild(pop);
+    setTimeout(function () { if (pop.parentNode) pop.remove(); }, 950);
+  }
+  function shootReceiptToTrash(el, r) {
+    if (!root || !el) return;
+    var rect = el.getBoundingClientRect();
+    var st = r.style || {};
+    var pt = PAPER_THEMES[clamp(typeof st.paperIdx === "number" ? st.paperIdx : 1, 0, PAPER_THEMES.length - 1)];
+    var startX = rect.left + rect.width / 2;
+    var startY = rect.top + rect.height / 2;
+    var bin = openTrashBin();
+    var targetX = window.innerWidth - 26 - 41;
+    var targetY = window.innerHeight - 24 - 74;
+
+    el.classList.add("is-crumpling");
+    crumpleSound();
+
+    setTimeout(function () {
+      if (el.parentNode) el.remove();
+      if (!root) return;
+      var ball = document.createElement("div");
+      ball.className = "rcpt-ball";
+      ball.innerHTML = paperBallSvg(pt.bg);
+      root.appendChild(ball);
+
+      var dist = Math.hypot(targetX - startX, targetY - startY);
+      var peakY = Math.min(startY, targetY) - Math.max(170, Math.min(320, dist * 0.45));
+      var ctrlX = (startX + targetX) * 0.5 + (startX < targetX ? 28 : -28);
+      var spinDir = startX <= targetX ? 1 : -1;
+      var duration = 580;
+      var t0 = performance.now();
+      var nextTrail = 0.16;
+
+      function frame(now) {
+        if (!root || !ball.parentNode) return;
+        var p = Math.min(1, (now - t0) / duration);
+        var inv = 1 - p;
+        var bx = inv * inv * startX + 2 * inv * p * ctrlX + p * p * targetX;
+        var by = inv * inv * startY + 2 * inv * p * peakY + p * p * targetY;
+        var scale = p < 0.45 ? (1 + (p / 0.45) * 0.2) : (1.2 - ((p - 0.45) / 0.55) * 0.48);
+        var rot = spinDir * p * 760;
+        ball.style.transform = "translate3d(" + (bx - 17).toFixed(1) + "px," + (by - 17).toFixed(1) + "px,0) rotate(" + rot.toFixed(0) + "deg) scale(" + scale.toFixed(2) + ")";
+
+        if (p >= nextTrail && p < 0.92) {
+          nextTrail += 0.13;
+          var dot = document.createElement("span");
+          dot.className = "rcpt-trail-dot";
+          dot.style.left = bx.toFixed(1) + "px";
+          dot.style.top = by.toFixed(1) + "px";
+          root.appendChild(dot);
+          setTimeout(function (node) { if (node.parentNode) node.remove(); }, 450, dot);
+        }
+
+        if (p < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          ball.remove();
+          swishSound();
+          if (bin) {
+            bin.classList.remove("is-swish");
+            void bin.offsetWidth;
+            bin.classList.add("is-swish");
+          }
+          marioCoinSound();
+          spawnMarioCoinAndSparks(targetX, targetY);
+          scheduleTrashHide();
+        }
+      }
+      requestAnimationFrame(frame);
+    }, 170);
+  }
+  function syncRailSide(el, w) {
+    if (!el) return;
+    var left = parseFloat(el.style.left);
+    if (!isFinite(left)) left = el.getBoundingClientRect().left;
+    el.classList.toggle("rail-left", left + (w || el.offsetWidth || 245) > window.innerWidth - 52);
+  }
 
   /* --- Positioning Helpers --- */
   function machineXY() {
@@ -15135,6 +15440,7 @@ window.addEventListener("hashchange", routeFromHash);
       el.style.top = clamp(r.y, 8, window.innerHeight - 56) + "px";
       el.style.zIndex = r.pinned ? Math.max(86, Math.min(89, r.z || 87)) : clamp(r.z || 80, 80, 84);
       el.style.transform = "rotate(" + (state.stacked ? 0 : (r.rot || 0)) + "deg)";
+      syncRailSide(el, w);
       root.appendChild(el);
       bindSheet(el, r);
     });
@@ -15219,12 +15525,16 @@ window.addEventListener("hashchange", routeFromHash);
         el.removeEventListener("pointerup", up);
         el.removeEventListener("pointercancel", up);
         if (isGroup) {
-          groupItems.forEach(function (g) { g.el.classList.remove("is-dragging"); });
+          groupItems.forEach(function (g) {
+            g.el.classList.remove("is-dragging");
+            syncRailSide(g.el, (g.r.style && g.r.style.paperWidth) || 245);
+          });
           if (moved) save();
           return;
         }
         el.classList.remove("is-dragging");
         el.style.transform = "rotate(" + (r.rot || 0) + "deg)";
+        var rw = (r.style && r.style.paperWidth) || 245;
         var F = window.__appleFluid;
         if (moved && F) {
           var v = F.calcVelocity(hist);
@@ -15238,9 +15548,10 @@ window.addEventListener("hashchange", routeFromHash);
               el.style.left = x + "px";
               el.style.top = y + "px";
             },
-            onComplete: function () { sheetSpring = null; save(); }
+            onComplete: function () { sheetSpring = null; syncRailSide(el, rw); save(); }
           });
         } else if (moved) {
+          syncRailSide(el, rw);
           save();
         }
       }
@@ -15273,13 +15584,19 @@ window.addEventListener("hashchange", routeFromHash);
         save(); updateMachineUi(); renderReceipts();
         if (activePop === "archive") renderPopover();
       } else if (act === "del") {
+        if (sheetSpring) { sheetSpring.stop(); sheetSpring = null; }
         var idx = state.receipts.findIndex(function (x) { return x.id === r.id; });
         var removed = idx !== -1 ? state.receipts[idx] : null;
         state.receipts = state.receipts.filter(function (x) { return x.id !== r.id; });
-        save(); updateMachineUi(); renderReceipts();
+        save(); updateMachineUi();
         if (activePop === "archive") renderPopover();
+        if (reduced.matches) {
+          renderReceipts();
+        } else {
+          shootReceiptToTrash(el, r);
+        }
         if (removed && typeof window.showUndoToast === "function") {
-          window.showUndoToast("已删除小票 No." + pad3(removed.serial || 1), function () {
+          window.showUndoToast("三分命中！已删除小票 No." + pad3(removed.serial || 1), function () {
             state.receipts.splice(Math.min(idx, state.receipts.length), 0, removed);
             save(); updateMachineUi(); renderReceipts();
             if (activePop === "archive") renderPopover();
@@ -15925,6 +16242,8 @@ window.addEventListener("hashchange", routeFromHash);
   }
   function unmount() {
     if (!root) return;
+    if (trashHideTimer) { clearTimeout(trashHideTimer); trashHideTimer = null; }
+    trashBinEl = null;
     root.remove();
     root = null; machineEl = null; launcherEl = null; popoverEl = null; activePop = null; printing = null;
   }
