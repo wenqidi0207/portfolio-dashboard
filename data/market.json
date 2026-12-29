@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T23:43:19.278Z",
+  "updatedAt": "2026-12-29T02:51:42.950Z",
   "quotes": {
     "VTI": {
       "price": 363.99,
@@ -2766,31 +2766,27 @@
   "fx": {
     "USDCNY": {
       "rate": 6.6831,
-      "changePct": 0.27608144402598395,
+      "changePct": 0.2790907044789449,
       "source": "ECB reference rates"
     },
     "USDHKD": {
       "rate": 7.8392,
-      "changePct": -0.021681184557901245,
+      "changePct": -0.033155653038845136,
       "source": "ECB reference rates"
     },
     "EURCNY": {
       "rate": 7.135566256312794,
-      "changePct": -2.1253882564721005,
+      "changePct": -2.336587645610657,
       "source": "ECB reference rates"
     },
     "HKDCNY": {
       "rate": 0.8525232166547606,
-      "changePct": 0.2978272010490022,
+      "changePct": 0.312349919173254,
       "source": "ECB reference rates"
     }
   },
   "fxHistory": {
     "USDCNY": [
-      {
-        "date": "2026-11-23",
-        "value": 6.6647
-      },
       {
         "date": "2026-11-24",
         "value": 6.6645
@@ -2890,10 +2886,6 @@
     ],
     "USDHKD": [
       {
-        "date": "2026-11-23",
-        "value": 7.8409
-      },
-      {
         "date": "2026-11-24",
         "value": 7.8418
       },
@@ -2992,10 +2984,6 @@
     ],
     "EURCNY": [
       {
-        "date": "2026-11-23",
-        "value": 7.290518071234795
-      },
-      {
         "date": "2026-11-24",
         "value": 7.306283985265743
       },
@@ -3093,10 +3081,6 @@
       }
     ],
     "HKDCNY": [
-      {
-        "date": "2026-11-23",
-        "value": 0.849991710135316
-      },
       {
         "date": "2026-11-24",
         "value": 0.8498686526052692
