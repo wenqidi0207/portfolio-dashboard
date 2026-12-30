@@ -16,7 +16,7 @@
       }
     } catch (e) {}
   </script>
-  <meta name="theme-color" id="themeColorMeta" content="#dfe9e6">
+  <meta name="theme-color" id="themeColorMeta" content="#d6e4e1">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -415,7 +415,7 @@
       .airport-meta .airport-type-badge { display: none; }
     }
 
-    /* Sliding Liquid Glass Water-Droplet Capsule */
+    /* Sliding Liquid Glass Water-Droplet Capsule (no nested backdrop-filter so parent glass stays strong & 60fps) */
     .lg-nav-glider {
       position: absolute;
       left: 0;
@@ -425,8 +425,6 @@
       border-radius: 999px;
       background: var(--lg-droplet-bg);
       box-shadow: var(--lg-droplet-shadow);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
@@ -434,12 +432,10 @@
       transition:
         transform .42s cubic-bezier(.22, 1.18, .36, 1),
         width .36s cubic-bezier(.22, 1.1, .36, 1),
+        height .36s cubic-bezier(.22, 1.1, .36, 1),
         opacity .18s ease;
     }
     .lg-nav-glider.is-ready { opacity: 1; }
-    .lg-nav-glider.is-gliding {
-      filter:;
-    }
 
     .wb-nav-tab {
       position: relative;
@@ -4514,33 +4510,33 @@
       .ios-widget, .glass-card, dialog.cmd-dialog, #wbPillNav, .wb-tab-capsule, .wb-more-circle { border: 1.5px solid var(--glass-border); }
     }
 
-    /* === RonDesignLab × Obsidian Emerald 3D Frosted Glass OS (v15) ===
-       Multi-layered optical frosted glass (strong blur + chromatic saturation + 3D Fresnel
-       double specular rims) floating over a vivid prism-orb & micro-dot refraction canvas
-       in BOTH Light Mode and Dark Mode (Desktop + Mobile). */
+    /* === Apple macOS Tahoe / iOS 26 High-Refraction Liquid Glass OS (v16) ===
+       Authentic multi-layered Apple optical glass: vivid silk-aurora wave wallpaper +
+       44px high-saturation backdrop blur + 1.25px 3D Fresnel specular rim + curved top glass sheen
+       + Desktop Left Frosted Sidebar + Apple Theme Switch. */
     :root {
-      --bg: #dfe9e6;
-      --bg-grouped: #dfe9e6;
-      --bg-cell: rgba(255, 255, 255, 0.50);
-      --bg-2: rgba(255, 255, 255, 0.56);
-      --bg-elevated: rgba(255, 255, 255, 0.82);
-      --label: #0f1714;
-      --label-2: #3b4742;
-      --label-3: rgba(15, 23, 20, 0.40);
-      --label-4: rgba(15, 23, 20, 0.14);
-      --placeholder: #47544e;
-      --separator: rgba(15, 23, 20, 0.10);
-      --fill: rgba(255, 255, 255, 0.76);
-      --fill-2: rgba(255, 255, 255, 0.52);
-      --segment-track: rgba(255, 255, 255, 0.46);
-      --segment-selected: #0f1714;
-      --switch-off: rgba(15, 23, 20, 0.14);
+      --bg: #d6e4e1;
+      --bg-grouped: #d6e4e1;
+      --bg-cell: rgba(255, 255, 255, 0.42);
+      --bg-2: rgba(255, 255, 255, 0.50);
+      --bg-elevated: rgba(255, 255, 255, 0.78);
+      --label: #0c1411;
+      --label-2: #36433e;
+      --label-3: rgba(12, 20, 17, 0.42);
+      --label-4: rgba(12, 20, 17, 0.14);
+      --placeholder: #43514b;
+      --separator: rgba(12, 20, 17, 0.10);
+      --fill: rgba(255, 255, 255, 0.72);
+      --fill-2: rgba(255, 255, 255, 0.46);
+      --segment-track: rgba(255, 255, 255, 0.42);
+      --segment-selected: #0c1411;
+      --switch-off: rgba(12, 20, 17, 0.14);
       --accent: #047857;
       --accent-emerald: #047857;
-      --accent-fill: #0f1714;
+      --accent-fill: #0c1411;
       --accent-fg: #ffffff;
       --accent-text: #065f46;
-      --accent-soft: rgba(16, 185, 129, 0.15);
+      --accent-soft: rgba(16, 185, 129, 0.16);
       --red: #e11d48;
       --red-fill: #be123c;
       --green: #047857;
@@ -4551,64 +4547,68 @@
       --rdl-rose: #f4c6d2;
       --rdl-peach: #ffb39e;
       --rdl-sage: #cfddc4;
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.84);
+      --glass-bg: rgba(255, 255, 255, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.76);
       --glass-highlight: rgba(255, 255, 255, 0.98);
+      --lg-fresnel-v16: linear-gradient(138deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.30) 36%, rgba(255, 255, 255, 0.14) 66%, rgba(255, 255, 255, 0.82) 100%);
       --text: var(--label);
       --text-dim: var(--label-2);
       --up: #065f46;
-      --up-soft: rgba(16, 185, 129, 0.15);
+      --up-soft: rgba(16, 185, 129, 0.16);
       --up-pill-bg: rgba(215, 237, 169, 0.85);
-      --up-pill-fg: #0f1714;
+      --up-pill-fg: #0c1411;
       --down: #be123c;
       --down-soft: rgba(225, 29, 72, 0.12);
       --down-pill-bg: rgba(244, 198, 210, 0.85);
-      --down-pill-fg: #0f1714;
+      --down-pill-fg: #0c1411;
       --warn: #92400e;
       --warn-soft: rgba(255, 233, 157, 0.65);
-      --glass: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.38) 52%, rgba(255, 255, 255, 0.56) 100%);
-      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 255, 255, 0.48) 100%);
+      --glass-strong: rgba(255, 255, 255, 0.74);
       --glass-subtle: var(--fill-2);
       --glass-pill: var(--glass-bg);
-      --glass-blur: blur(32px) saturate(200%);
+      --glass-blur: blur(44px) saturate(220%) contrast(104%);
       --glass-shadow:
         inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-        inset 1px 0 0 rgba(255, 255, 255, 0.68),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.38),
-        0 18px 42px -14px rgba(14, 38, 30, 0.16),
-        0 4px 12px -2px rgba(14, 38, 30, 0.07),
-        0 0 0 0.5px rgba(15, 35, 28, 0.07);
+        inset 0 22px 36px -18px rgba(255, 255, 255, 0.42),
+        inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.38),
+        0 20px 46px -14px rgba(12, 38, 30, 0.18),
+        0 5px 14px -3px rgba(12, 38, 30, 0.08),
+        0 0 0 0.5px rgba(12, 38, 30, 0.07);
       --glass-shadow-hover:
         inset 0 1.5px 1px #ffffff,
-        inset 1px 0 0 rgba(255, 255, 255, 0.82),
-        0 24px 50px -14px rgba(14, 38, 30, 0.22),
-        0 6px 16px -2px rgba(14, 38, 30, 0.09),
-        0 0 0 0.5px rgba(4, 120, 87, 0.20);
-      --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 8px -3px rgba(14, 38, 30, 0.08);
-      --tile-shadow-hover: inset 0 1px 0 #ffffff, 0 6px 14px -4px rgba(14, 38, 30, 0.12);
-      --lg-droplet-bg: #0f1714;
+        inset 0 24px 40px -18px rgba(255, 255, 255, 0.52),
+        0 26px 54px -14px rgba(12, 38, 30, 0.24),
+        0 8px 18px -3px rgba(12, 38, 30, 0.10),
+        0 0 0 0.5px rgba(4, 120, 87, 0.22);
+      --tile-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.90), 0 3px 10px -3px rgba(12, 38, 30, 0.09);
+      --tile-shadow-hover: inset 0 1px 0.5px #ffffff, 0 8px 18px -4px rgba(12, 38, 30, 0.14);
+      --lg-droplet-bg: #0c1411;
       --lg-droplet-fg: #ffffff;
-      --lg-droplet-shadow: 0 6px 16px -4px rgba(15, 23, 20, 0.32);
+      --lg-droplet-shadow: 0 6px 16px -4px rgba(12, 20, 17, 0.32);
+      --sidebar-active-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(215, 237, 169, 0.58));
+      --sidebar-active-fg: #065f46;
+      --sidebar-active-shadow: inset 0 1.5px 1px #ffffff, 0 6px 16px -6px rgba(12, 38, 30, 0.18);
       --spring-physics: linear(0, 0.009, 0.037 1.7%, 0.153 3.6%, 0.776 10.3%, 1.001 13.8%, 1.055 16%, 1.064 17.8%, 1.049 20.4%, 0.999 26.8%, 0.988 30.8%, 1.001 42.4%, 1);
-      --font-studio: "Urbanist", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-studio: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Urbanist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-system: var(--font-studio);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #060a08;
-        --bg-grouped: #060a08;
-        --bg-cell: rgba(18, 26, 22, 0.52);
-        --bg-2: rgba(24, 34, 29, 0.58);
-        --bg-elevated: rgba(20, 29, 25, 0.84);
+        --bg: #050908;
+        --bg-grouped: #050908;
+        --bg-cell: rgba(18, 28, 24, 0.42);
+        --bg-2: rgba(24, 36, 31, 0.48);
+        --bg-elevated: rgba(18, 28, 24, 0.78);
         --label: #f4f7f5;
-        --label-2: #a5b4ad;
-        --label-3: rgba(244, 247, 245, 0.36);
+        --label-2: #a9b8b1;
+        --label-3: rgba(244, 247, 245, 0.38);
         --label-4: rgba(244, 247, 245, 0.14);
-        --placeholder: #94a39c;
-        --separator: rgba(255, 255, 255, 0.09);
-        --fill: rgba(255, 255, 255, 0.13);
-        --fill-2: rgba(255, 255, 255, 0.07);
-        --segment-track: rgba(255, 255, 255, 0.075);
+        --placeholder: #96a69f;
+        --separator: rgba(255, 255, 255, 0.10);
+        --fill: rgba(255, 255, 255, 0.14);
+        --fill-2: rgba(255, 255, 255, 0.075);
+        --segment-track: rgba(255, 255, 255, 0.08);
         --segment-selected: #4ade80;
         --switch-off: #272e2b;
         --accent: #4ade80;
@@ -4616,14 +4616,15 @@
         --accent-fill: #4ade80;
         --accent-fg: #052e16;
         --accent-text: #4ade80;
-        --accent-soft: rgba(74, 222, 128, 0.15);
+        --accent-soft: rgba(74, 222, 128, 0.16);
         --red: #fb7185;
         --red-fill: #f43f5e;
         --green: #4ade80;
         --orange: #fbbf24;
-        --glass-bg: rgba(16, 24, 20, 0.56);
-        --glass-border: rgba(255, 255, 255, 0.16);
-        --glass-highlight: rgba(255, 255, 255, 0.26);
+        --glass-bg: rgba(16, 25, 21, 0.46);
+        --glass-border: rgba(255, 255, 255, 0.18);
+        --glass-highlight: rgba(255, 255, 255, 0.34);
+        --lg-fresnel-v16: linear-gradient(138deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.09) 38%, rgba(74, 222, 128, 0.16) 70%, rgba(255, 255, 255, 0.34) 100%);
         --up: #4ade80;
         --up-pill-bg: rgba(74, 222, 128, 0.18);
         --up-pill-fg: #86efac;
@@ -4632,42 +4633,47 @@
         --down-pill-fg: #fda4af;
         --warn: #fcd34d;
         --warn-soft: rgba(251, 191, 36, 0.18);
-        --glass: linear-gradient(145deg, rgba(28, 40, 34, 0.64) 0%, rgba(13, 19, 16, 0.44) 54%, rgba(22, 32, 27, 0.56) 100%);
-        --glass-strong: rgba(18, 26, 22, 0.80);
+        --glass: linear-gradient(145deg, rgba(32, 46, 40, 0.54) 0%, rgba(12, 18, 15, 0.34) 52%, rgba(22, 34, 29, 0.46) 100%);
+        --glass-strong: rgba(18, 27, 23, 0.74);
         --glass-subtle: var(--fill-2);
         --glass-pill: var(--glass-bg);
+        --glass-blur: blur(44px) saturate(215%) contrast(105%);
         --glass-shadow:
-          inset 0 1.5px 0.5px rgba(255, 255, 255, 0.24),
-          inset 1px 0 0 rgba(255, 255, 255, 0.09),
-          0 20px 46px -14px rgba(0, 0, 0, 0.74),
-          0 4px 14px rgba(0, 0, 0, 0.42);
+          inset 0 1.5px 0.5px rgba(255, 255, 255, 0.34),
+          inset 0 22px 38px -20px rgba(255, 255, 255, 0.11),
+          inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+          0 22px 48px -14px rgba(0, 0, 0, 0.76),
+          0 5px 16px rgba(0, 0, 0, 0.45);
         --glass-shadow-hover:
-          inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
-          inset 1px 0 0 rgba(74, 222, 128, 0.18),
-          0 26px 54px -14px rgba(0, 0, 0, 0.84),
-          0 0 0 0.5px rgba(74, 222, 128, 0.22);
-        --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
-        --tile-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -4px rgba(0, 0, 0, 0.58);
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+          inset 0 24px 40px -18px rgba(74, 222, 128, 0.14),
+          0 28px 56px -14px rgba(0, 0, 0, 0.85),
+          0 0 0 0.5px rgba(74, 222, 128, 0.24);
+        --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.48);
+        --tile-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -4px rgba(0, 0, 0, 0.62);
         --lg-droplet-bg: linear-gradient(135deg, #4ade80, #22c55e);
         --lg-droplet-fg: #052e16;
         --lg-droplet-shadow: 0 0 22px -4px rgba(74, 222, 128, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.55);
+        --sidebar-active-bg: linear-gradient(135deg, rgba(74, 222, 128, 0.18), rgba(255, 255, 255, 0.08));
+        --sidebar-active-fg: #86efac;
+        --sidebar-active-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(74, 222, 128, 0.28), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
       }
     }
     :root[data-theme="dark"] {
-      --bg: #060a08;
-      --bg-grouped: #060a08;
-      --bg-cell: rgba(18, 26, 22, 0.52);
-      --bg-2: rgba(24, 34, 29, 0.58);
-      --bg-elevated: rgba(20, 29, 25, 0.84);
+      --bg: #050908;
+      --bg-grouped: #050908;
+      --bg-cell: rgba(18, 28, 24, 0.42);
+      --bg-2: rgba(24, 36, 31, 0.48);
+      --bg-elevated: rgba(18, 28, 24, 0.78);
       --label: #f4f7f5;
-      --label-2: #a5b4ad;
-      --label-3: rgba(244, 247, 245, 0.36);
+      --label-2: #a9b8b1;
+      --label-3: rgba(244, 247, 245, 0.38);
       --label-4: rgba(244, 247, 245, 0.14);
-      --placeholder: #94a39c;
-      --separator: rgba(255, 255, 255, 0.09);
-      --fill: rgba(255, 255, 255, 0.13);
-      --fill-2: rgba(255, 255, 255, 0.07);
-      --segment-track: rgba(255, 255, 255, 0.075);
+      --placeholder: #96a69f;
+      --separator: rgba(255, 255, 255, 0.10);
+      --fill: rgba(255, 255, 255, 0.14);
+      --fill-2: rgba(255, 255, 255, 0.075);
+      --segment-track: rgba(255, 255, 255, 0.08);
       --segment-selected: #4ade80;
       --switch-off: #272e2b;
       --accent: #4ade80;
@@ -4675,14 +4681,15 @@
       --accent-fill: #4ade80;
       --accent-fg: #052e16;
       --accent-text: #4ade80;
-      --accent-soft: rgba(74, 222, 128, 0.15);
+      --accent-soft: rgba(74, 222, 128, 0.16);
       --red: #fb7185;
       --red-fill: #f43f5e;
       --green: #4ade80;
       --orange: #fbbf24;
-      --glass-bg: rgba(16, 24, 20, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-highlight: rgba(255, 255, 255, 0.26);
+      --glass-bg: rgba(16, 25, 21, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.34);
+      --lg-fresnel-v16: linear-gradient(138deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.09) 38%, rgba(74, 222, 128, 0.16) 70%, rgba(255, 255, 255, 0.34) 100%);
       --up: #4ade80;
       --up-pill-bg: rgba(74, 222, 128, 0.18);
       --up-pill-fg: #86efac;
@@ -4691,28 +4698,33 @@
       --down-pill-fg: #fda4af;
       --warn: #fcd34d;
       --warn-soft: rgba(251, 191, 36, 0.18);
-      --glass: linear-gradient(145deg, rgba(28, 40, 34, 0.64) 0%, rgba(13, 19, 16, 0.44) 54%, rgba(22, 32, 27, 0.56) 100%);
-      --glass-strong: rgba(18, 26, 22, 0.80);
+      --glass: linear-gradient(145deg, rgba(32, 46, 40, 0.54) 0%, rgba(12, 18, 15, 0.34) 52%, rgba(22, 34, 29, 0.46) 100%);
+      --glass-strong: rgba(18, 27, 23, 0.74);
       --glass-subtle: var(--fill-2);
       --glass-pill: var(--glass-bg);
+      --glass-blur: blur(44px) saturate(215%) contrast(105%);
       --glass-shadow:
-          inset 0 1.5px 0.5px rgba(255, 255, 255, 0.24),
-          inset 1px 0 0 rgba(255, 255, 255, 0.09),
-          0 20px 46px -14px rgba(0, 0, 0, 0.74),
-          0 4px 14px rgba(0, 0, 0, 0.42);
+        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.34),
+        inset 0 22px 38px -20px rgba(255, 255, 255, 0.11),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+        0 22px 48px -14px rgba(0, 0, 0, 0.76),
+        0 5px 16px rgba(0, 0, 0, 0.45);
       --glass-shadow-hover:
-          inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
-          inset 1px 0 0 rgba(74, 222, 128, 0.18),
-          0 26px 54px -14px rgba(0, 0, 0, 0.84),
-          0 0 0 0.5px rgba(74, 222, 128, 0.22);
-      --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
-      --tile-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -4px rgba(0, 0, 0, 0.58);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+        inset 0 24px 40px -18px rgba(74, 222, 128, 0.14),
+        0 28px 56px -14px rgba(0, 0, 0, 0.85),
+        0 0 0 0.5px rgba(74, 222, 128, 0.24);
+      --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.48);
+      --tile-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -4px rgba(0, 0, 0, 0.62);
       --lg-droplet-bg: linear-gradient(135deg, #4ade80, #22c55e);
       --lg-droplet-fg: #052e16;
       --lg-droplet-shadow: 0 0 22px -4px rgba(74, 222, 128, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.55);
+      --sidebar-active-bg: linear-gradient(135deg, rgba(74, 222, 128, 0.18), rgba(255, 255, 255, 0.08));
+      --sidebar-active-fg: #86efac;
+      --sidebar-active-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(74, 222, 128, 0.28), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
     }
 
-    /* Multi-Orb Prism Wallpaper & Micro-Dot Refraction Matrix behind Frosted Glass */
+    /* Apple macOS Tahoe Liquid-Silk Wave Wallpaper (distinct light/color ridges so blur refracts vividly) */
     body {
       font-family: var(--font-studio);
       background-color: var(--bg-grouped);
@@ -4726,12 +4738,13 @@
       z-index: -2;
       pointer-events: none;
       background-image:
-        radial-gradient(540px circle at 12% 16%, rgba(16, 185, 129, 0.38), transparent 62%),
-        radial-gradient(580px circle at 88% 14%, rgba(59, 130, 246, 0.34), transparent 64%),
-        radial-gradient(500px circle at 80% 60%, rgba(251, 146, 120, 0.30), transparent 62%),
-        radial-gradient(560px circle at 20% 84%, rgba(45, 212, 191, 0.32), transparent 64%),
-        radial-gradient(460px circle at 52% 44%, rgba(215, 237, 169, 0.45), transparent 66%);
-      filter: blur(36px) saturate(140%);
+        radial-gradient(460px 320px at 14% 18%, rgba(16, 185, 129, 0.52), transparent 66%),
+        radial-gradient(500px 340px at 84% 15%, rgba(56, 189, 248, 0.48), transparent 66%),
+        radial-gradient(440px 300px at 78% 58%, rgba(251, 146, 120, 0.42), transparent 66%),
+        radial-gradient(520px 340px at 22% 82%, rgba(45, 212, 191, 0.46), transparent 66%),
+        radial-gradient(380px 260px at 50% 42%, rgba(255, 255, 255, 0.85), transparent 68%),
+        linear-gradient(125deg, #cde3de 0%, #e4eef9 34%, #d5ebe3 68%, #e8e4f5 100%);
+      filter: blur(22px) saturate(145%);
       transform: translateZ(0);
     }
     body::after {
@@ -4741,30 +4754,37 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image: radial-gradient(rgba(15, 35, 28, 0.095) 1px, transparent 1px);
-      background-size: 22px 22px;
+      background:
+        linear-gradient(118deg, transparent 14%, rgba(255, 255, 255, 0.56) 27%, transparent 39%, rgba(16, 185, 129, 0.16) 56%, rgba(255, 255, 255, 0.48) 72%, transparent 86%);
+      background-size: 100% 100%;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) body::before {
         background-image:
-          radial-gradient(580px circle at 16% 18%, rgba(16, 185, 129, 0.30), transparent 62%),
-          radial-gradient(560px circle at 86% 18%, rgba(37, 99, 235, 0.26), transparent 62%),
-          radial-gradient(480px circle at 76% 68%, rgba(249, 115, 22, 0.18), transparent 60%),
-          radial-gradient(540px circle at 22% 86%, rgba(20, 184, 166, 0.22), transparent 64%);
+          radial-gradient(480px 320px at 16% 18%, rgba(16, 185, 129, 0.44), transparent 66%),
+          radial-gradient(500px 320px at 86% 20%, rgba(37, 99, 235, 0.40), transparent 66%),
+          radial-gradient(440px 280px at 74% 66%, rgba(249, 115, 22, 0.28), transparent 66%),
+          radial-gradient(500px 320px at 24% 84%, rgba(20, 184, 166, 0.34), transparent 66%),
+          radial-gradient(380px 240px at 48% 46%, rgba(99, 102, 241, 0.24), transparent 68%),
+          linear-gradient(130deg, #040907 0%, #091512 38%, #071019 72%, #050a08 100%);
       }
       :root:not([data-theme="light"]) body::after {
-        background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+        background:
+          linear-gradient(118deg, transparent 16%, rgba(74, 222, 128, 0.12) 29%, transparent 43%, rgba(56, 189, 248, 0.12) 64%, transparent 80%);
       }
     }
     :root[data-theme="dark"] body::before {
       background-image:
-        radial-gradient(580px circle at 16% 18%, rgba(16, 185, 129, 0.30), transparent 62%),
-        radial-gradient(560px circle at 86% 18%, rgba(37, 99, 235, 0.26), transparent 62%),
-        radial-gradient(480px circle at 76% 68%, rgba(249, 115, 22, 0.18), transparent 60%),
-        radial-gradient(540px circle at 22% 86%, rgba(20, 184, 166, 0.22), transparent 64%);
+        radial-gradient(480px 320px at 16% 18%, rgba(16, 185, 129, 0.44), transparent 66%),
+        radial-gradient(500px 320px at 86% 20%, rgba(37, 99, 235, 0.40), transparent 66%),
+        radial-gradient(440px 280px at 74% 66%, rgba(249, 115, 22, 0.28), transparent 66%),
+        radial-gradient(500px 320px at 24% 84%, rgba(20, 184, 166, 0.34), transparent 66%),
+        radial-gradient(380px 240px at 48% 46%, rgba(99, 102, 241, 0.24), transparent 68%),
+        linear-gradient(130deg, #040907 0%, #091512 38%, #071019 72%, #050a08 100%);
     }
     :root[data-theme="dark"] body::after {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background:
+        linear-gradient(118deg, transparent 16%, rgba(74, 222, 128, 0.12) 29%, transparent 43%, rgba(56, 189, 248, 0.12) 64%, transparent 80%);
     }
 
     .wb-greeting,
@@ -4774,7 +4794,7 @@
       letter-spacing: -0.032em;
     }
 
-    /* TRUE OPTICAL FROSTED GLASS CARDS (Desktop + Mobile, Light + Dark) */
+    /* TRUE APPLE OPTICAL LIQUID GLASS CARDS + 1.25px 3D FRESNEL SPECULAR BEVEL */
     .glass-card,
     .ios-widget,
     .kpi-glass-card,
@@ -4783,12 +4803,28 @@
       background: var(--glass);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border);
+      border: 0;
       border-radius: 26px;
       box-shadow: var(--glass-shadow);
     }
     .glass-card::before,
     .ios-widget::before,
+    .studio-kpi-card::before,
+    .studio-3d-stage::before {
+      display: block !important;
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.2px;
+      background: var(--lg-fresnel-v16);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 4;
+    }
     .wb-brand::before,
     .wb-clock-pill::before,
     .wb-circle-btn::before,
@@ -5670,16 +5706,294 @@
       box-shadow: 0 0 14px -4px rgba(74, 222, 128, 0.55);
     }
 
-    /* Editorial Hairline RSS Stream (#wg-rss) & Warm Paper Scratchpad (#wg-notes) */
-    #wg-rss .rss-mini-row {
-      background: transparent;
-      border-radius: 12px;
-      border-bottom: 1px solid var(--separator);
-      padding-left: 8px;
-      padding-right: 8px;
+    /* Fix Image 1 (#wg-rss) giant empty void & give rows crisp Apple Liquid Glass styling */
+    #wg-rss .wg-rss-body {
+      justify-content: flex-start;
+      gap: 8px;
+      overflow-y: auto;
+      scrollbar-width: none;
     }
-    #wg-rss .rss-mini-row:last-child { border-bottom: 0; }
-    #wg-rss .rss-mini-row:hover { background: var(--fill-2); }
+    #wg-rss .wg-rss-body::-webkit-scrollbar { display: none; }
+    #wg-rss .rss-mini-row {
+      flex: 0 0 auto;
+      background: var(--fill-2);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      box-shadow: var(--tile-shadow);
+    }
+    #wg-rss .rss-mini-row:hover {
+      background: var(--fill);
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    /* Apple iOS / macOS Liquid Glass Theme Switch (#themeBtn) */
+    .wb-sidebar-only { display: none; }
+    .wb-theme-switch {
+      position: relative;
+      width: 60px;
+      height: 32px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      box-shadow: inset 0 1.5px 3px rgba(12, 38, 30, 0.14), 0 2px 8px rgba(12, 38, 30, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .32s ease, border-color .32s ease, box-shadow .32s ease;
+    }
+    .wb-theme-switch.is-dark {
+      background: rgba(52, 199, 89, 0.30);
+      border-color: rgba(74, 222, 128, 0.42);
+      box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.38), 0 0 14px -4px rgba(74, 222, 128, 0.45);
+    }
+    .wb-theme-switch-ico {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 2;
+      color: var(--label-2);
+      transition: color .28s ease, transform .32s var(--spring);
+    }
+    .wb-theme-switch-ico svg { width: 13.5px; height: 13.5px; }
+    .wb-theme-switch:not(.is-dark) .ico-sun { color: #d97706; transform: scale(1.06); }
+    .wb-theme-switch.is-dark .ico-moon { color: #052e16; transform: scale(1.06); }
+    .wb-theme-switch-thumb {
+      position: absolute;
+      top: 2.5px;
+      left: 3px;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #f2f6f4 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), 0 0.5px 1px rgba(0, 0, 0, 0.14), inset 0 1px 0 #ffffff;
+      z-index: 1;
+      transition: transform .38s cubic-bezier(.32, .72, 0, 1), background .3s ease;
+    }
+    .wb-theme-switch.is-dark .wb-theme-switch-thumb {
+      transform: translate3d(27px, 0, 0);
+      background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42), 0 0 10px rgba(74, 222, 128, 0.55);
+    }
+
+    /* Desktop Left Frosted-Glass OS Sidebar (>= 961px, Apple macOS Sidebar + YCS Reference Layout) */
+    @media (min-width: 961px) {
+      .wb-sidebar-only { display: inline-flex; }
+      .wb-container {
+        max-width: 1540px;
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        padding: 18px 26px 64px;
+      }
+      .wb-stage { min-width: 0; width: 100%; }
+      .wb-topbar {
+        position: sticky;
+        top: 18px;
+        height: calc(100vh - 36px);
+        max-height: 920px;
+        margin-bottom: 0;
+        padding: 16px 12px 14px;
+        border-radius: 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--glass);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        border: 0;
+        box-shadow: var(--glass-shadow);
+      }
+      .wb-topbar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1.2px;
+        background: var(--lg-fresnel-v16);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .wb-brand {
+        width: 100%;
+        padding: 6px 10px 10px;
+        border-radius: 16px;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: 0;
+        border-bottom: 1px solid var(--separator);
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .wb-brand:hover { transform: none; box-shadow: none; }
+      .wb-brand-sub {
+        font-family: var(--data-font);
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--label-2);
+        letter-spacing: 0.04em;
+        margin-left: auto;
+        opacity: 0.85;
+      }
+      #wbPillNav {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 3px;
+        padding: 4px;
+        border-radius: 18px;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: 0;
+        box-shadow: none;
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+      #wbPillNav::-webkit-scrollbar { display: none; }
+      #wbPillNav .wb-nav-tab {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        height: 41px;
+        min-width: 0;
+        padding: 0 13px;
+        border-radius: 14px;
+        color: var(--label-2);
+        position: relative;
+        z-index: 2;
+      }
+      #wbPillNav .wb-nav-tab .wb-nav-icon svg { width: 18px; height: 18px; }
+      #wbPillNav .wb-nav-tab .wb-nav-label { font-size: 13.5px; font-weight: 600; }
+      #wbPillNav .wb-nav-tab:hover { color: var(--label); background: rgba(255, 255, 255, 0.08); }
+      #wbPillNav .wb-nav-tab.active {
+        color: var(--sidebar-active-fg);
+        font-weight: 700;
+        background: transparent;
+      }
+      #wbPillNav .wb-nav-tab.active::after {
+        content: "›";
+        margin-left: auto;
+        font-size: 16px;
+        font-weight: 700;
+        opacity: 0.72;
+      }
+      #wbPillNav .lg-nav-glider {
+        left: 4px;
+        top: 0;
+        width: calc(100% - 8px) !important;
+        border-radius: 14px;
+        background: var(--sidebar-active-bg);
+        box-shadow: var(--sidebar-active-shadow);
+        transition: transform .46s cubic-bezier(.22, 1, .36, 1), height .36s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
+        transition-timing-function: var(--spring-physics);
+      }
+      .wb-topbar-right {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--separator);
+      }
+      .wb-clock-pill {
+        width: 100%;
+        height: 36px;
+        justify-content: space-between;
+        padding: 0 12px;
+        font-size: 11.5px;
+        border-radius: 13px;
+        background: var(--fill-2);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: var(--tile-shadow);
+      }
+      .wb-sidebar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #topbarSearchBtn {
+        flex: 1;
+        width: auto;
+        height: 34px;
+        border-radius: 12px;
+        padding: 0 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 7px;
+        background: var(--fill-2);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: var(--tile-shadow);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--label-2);
+      }
+      #topbarSearchBtn:hover { color: var(--label); background: var(--fill); }
+      .wb-account-btn {
+        width: 100%;
+        height: auto;
+        min-height: 48px;
+        padding: 8px 11px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        text-align: left;
+        background: var(--fill-2);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: var(--tile-shadow);
+      }
+      .wb-account-btn:hover { background: var(--fill); }
+      .wb-acct-meta {
+        flex: 1;
+        min-width: 0;
+        flex-direction: column;
+        line-height: 1.25;
+      }
+      .wb-acct-name {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--label);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .wb-acct-role {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--label-2);
+      }
+    }
+    @media (max-width: 960px) {
+      .wb-sidebar-row { display: inline-flex; align-items: center; gap: 8px; }
+    }
     #wg-notes {
       background: linear-gradient(145deg, rgba(255, 252, 242, 0.68) 0%, rgba(255, 246, 224, 0.44) 100%);
     }
@@ -5887,36 +6201,34 @@
       transition: width .45s var(--ease-smooth);
     }
 
-    /* 3D Perspective Viewport & Rotating Cylindrical Ring */
+    /* 3D Perspective Viewport & Retina-Sharp 60fps Parametric Elliptical Ring */
     .studio-3d-scene {
       position: relative;
       width: 100%;
-      height: 224px;
-      perspective: 1120px;
+      height: 226px;
       display: grid;
       place-items: center;
       margin-left: 44px;
     }
     .studio-3d-ring {
       position: relative;
-      width: 142px;
-      height: 190px;
-      transform-style: preserve-3d;
-      will-change: transform;
+      width: 146px;
+      height: 192px;
     }
     .studio-3d-floor-glow {
       position: absolute;
-      bottom: 8px;
+      bottom: 6px;
       left: 50%;
-      width: 210px;
-      height: 36px;
+      width: 224px;
+      height: 38px;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(closest-side, rgba(16, 185, 129, 0.42), rgba(16, 185, 129, 0.10) 58%, transparent 100%);
+      background: radial-gradient(closest-side, rgba(16, 185, 129, 0.46), rgba(16, 185, 129, 0.12) 58%, transparent 100%);
       filter: blur(8px);
       pointer-events: none;
     }
 
+    /* Zero per-card backdrop-filter & zero transform CSS transition -> 100% Retina crisp & 0 rAF stutter */
     .s3d-card {
       position: absolute;
       inset: 0;
@@ -5928,35 +6240,73 @@
       text-align: left;
       font-family: inherit;
       cursor: pointer;
-      backface-visibility: visible;
-      -webkit-backface-visibility: visible;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(226, 237, 233, 0.56) 100%);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.90);
-      color: #0f1714;
+      will-change: transform, opacity;
+      -webkit-font-smoothing: antialiased;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 243, 239, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      color: #0c1411;
       box-shadow:
         inset 0 1.5px 1px #ffffff,
-        0 14px 28px -10px rgba(14, 38, 30, 0.22);
-      transition: transform .52s cubic-bezier(.22, 1, .36, 1), background .3s ease, border-color .3s ease, box-shadow .3s ease, color .3s ease, opacity .3s ease;
+        0 14px 28px -10px rgba(12, 38, 30, 0.22);
+      transition: background .26s ease, border-color .26s ease, box-shadow .26s ease, color .26s ease;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .s3d-card {
-        background: linear-gradient(160deg, rgba(226, 238, 232, 0.24) 0%, rgba(148, 166, 158, 0.12) 100%);
+        background: linear-gradient(160deg, rgba(38, 52, 46, 0.94) 0%, rgba(20, 29, 25, 0.92) 100%);
         border-color: rgba(255, 255, 255, 0.24);
         color: #eef5f1;
         box-shadow:
-          inset 0 1.5px 0.5px rgba(255, 255, 255, 0.34),
-          0 16px 32px -10px rgba(0, 0, 0, 0.72);
+          inset 0 1.5px 0.5px rgba(255, 255, 255, 0.32),
+          0 16px 32px -10px rgba(0, 0, 0, 0.76);
       }
     }
     :root[data-theme="dark"] .s3d-card {
-      background: linear-gradient(160deg, rgba(226, 238, 232, 0.24) 0%, rgba(148, 166, 158, 0.12) 100%);
+      background: linear-gradient(160deg, rgba(38, 52, 46, 0.94) 0%, rgba(20, 29, 25, 0.92) 100%);
       border-color: rgba(255, 255, 255, 0.24);
       color: #eef5f1;
       box-shadow:
-        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.34),
-        0 16px 32px -10px rgba(0, 0, 0, 0.72);
+        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.32),
+        0 16px 32px -10px rgba(0, 0, 0, 0.76);
+    }
+
+    /* Apple Fitness Activity Rings (#wg-stats) */
+    .fitness-rings-svg {
+      display: block;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.14));
+    }
+    .fitness-ring-prog {
+      transition: stroke-dashoffset .65s cubic-bezier(.22, 1, .36, 1);
+    }
+    #wg-stats .donut-center-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--label-2);
+    }
+    #wg-stats .donut-center-val {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    #wg-stats .fitness-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: var(--fill-2);
+      border: 1px solid var(--glass-border);
+      font-size: 11.5px;
+    }
+    #wg-stats .fitness-ring-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px currentColor;
     }
 
     /* Front-focused Luminous Emerald Glass Card (centerpiece of YCS reference) */
@@ -6708,11 +7058,8 @@
       #wbPillNav.is-minimized .wb-nav-label { opacity: 1; }
       .wb-more-sheet { transform: none; }
       #wbPillNav .wb-nav-tab:active, #wbPillNav .wb-more-circle:active, .wb-more-item:active { transform: none; }
-      #wbPillNav .lg-nav-glider { transition: none !important; }
-      #wbPillNav .wb-nav-tab.is-popping .wb-nav-icon,
-      #wbPillNav .wb-more-circle.is-popping .wb-nav-icon { animation: none; }
       .wb-view.wb-view-leave { animation: none; opacity: 0; }
-      .wb-view.wb-view-enter { animation: wbScrimFade .16s ease-out both; }
+      .wb-view.wb-view-enter { animation: wbScrimFade .26s ease-out both; }
     }
     @keyframes wbScrimFade { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-transparency: reduce) {
@@ -6775,7 +7122,15 @@
           inset 0 -4px 6px var(--rcpt-body-lo),
           0 0 0 1px rgba(15, 23, 42, 0.12);
       }
-      .rcpt-machine.is-collapsed { padding: 10px 13px; border-radius: 16px; }
+      .rcpt-machine.is-collapsed {
+        padding: 9px 12px; border-radius: 999px;
+        box-shadow:
+          0 16px 34px -10px rgba(15, 23, 42, 0.30),
+          0 4px 12px -3px rgba(15, 23, 42, 0.16),
+          inset 0 1.5px 1px var(--rcpt-body-hi),
+          inset 0 -2px 4px var(--rcpt-body-lo),
+          0 0 0 1px rgba(255, 255, 255, 0.22);
+      }
       .rcpt-machine.is-collapsed .rcpt-lcd,
       .rcpt-machine.is-collapsed .rcpt-slot-wrap { display: none; }
 
@@ -6874,34 +7229,74 @@
       }
       .rcpt-slot {
         position: relative; width: 100%; height: 7px; border-radius: 999px;
-        background: #1c1e22;
-        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.65);
+        background: linear-gradient(180deg, #121518 0%, #232830 100%);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.78), 0 1px 0 rgba(255, 255, 255, 0.65);
+        overflow: visible;
       }
+      .rcpt-cut-line {
+        position: absolute; left: 3px; top: 50%; height: 2.5px; width: 0%; max-width: calc(100% - 6px);
+        transform: translateY(-50%); border-radius: 999px; pointer-events: none; z-index: 2;
+        background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, #34d399 68%, #ecfdf5 100%);
+        box-shadow: 0 0 9px rgba(52, 211, 153, 0.85), 0 0 3px rgba(255, 255, 255, 0.9);
+        opacity: 0; transition: opacity .16s ease;
+      }
+      .rcpt-cut-line.is-active { opacity: 1; }
       .rcpt-cutter-knob {
-        position: absolute; left: 0; top: 50%; width: 18px; height: 18px; border-radius: 50%;
+        position: absolute; left: 0; top: 50%; width: 20px; height: 20px; border-radius: 50%;
         border: 0; padding: 0; cursor: grab; transform: translateY(-50%);
-        background: radial-gradient(circle at 35% 30%, #ffffff 0%, #eef0ec 55%, #cfd4cc 100%);
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-        touch-action: none; z-index: 3;
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #e7ece9 52%, #b8c2bd 100%);
+        box-shadow: 0 2px 7px rgba(15, 23, 42, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.96), 0 0 0 1px rgba(15, 23, 42, 0.16);
+        touch-action: none; z-index: 4;
+        display: grid; place-items: center;
         transition: box-shadow .2s ease, background .2s ease;
+      }
+      .rcpt-cutter-knob::after {
+        content: ""; width: 10px; height: 10px; border-radius: 50%;
+        border: 1.5px dashed rgba(15, 23, 42, 0.42);
+        background: radial-gradient(circle, #475569 0 28%, transparent 32%);
+        transform: rotate(var(--blade-rot, 0deg));
+        pointer-events: none;
       }
       .rcpt-cutter-knob:active { cursor: grabbing; }
       .rcpt-cutter-knob.is-ready {
-        background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e0e7ff 55%, #818cf8 100%);
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #d1fae5 52%, #34d399 100%);
         animation: rcptCutterPulse 1.35s ease-in-out infinite;
       }
+      .rcpt-cutter-knob.is-ready::after { border-color: rgba(6, 78, 59, 0.62); }
       @keyframes rcptCutterPulse {
-        0%, 100% { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.32), 0 0 0 0 rgba(99, 102, 241, 0.45); }
-        50% { box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45), 0 0 0 6px rgba(99, 102, 241, 0); }
+        0%, 100% { box-shadow: 0 2px 7px rgba(15, 23, 42, 0.34), 0 0 0 0 rgba(16, 185, 129, 0.48); }
+        50% { box-shadow: 0 2px 10px rgba(5, 150, 105, 0.52), 0 0 0 6px rgba(16, 185, 129, 0); }
       }
-      .rcpt-cutter-knob.is-sliding { animation: none; }
+      .rcpt-cutter-knob.is-sliding {
+        animation: none;
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #a7f3d0 50%, #10b981 100%);
+        box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.32), 0 4px 12px rgba(15, 23, 42, 0.42);
+      }
+      .rcpt-cut-glint {
+        position: fixed; z-index: 95; width: 6px; height: 6px; border-radius: 50%;
+        pointer-events: none; background: #ecfdf5;
+        box-shadow: 0 0 8px #34d399, 0 0 14px rgba(52, 211, 153, 0.9);
+        animation: rcptCutGlintPop .42s cubic-bezier(.16, 1, .3, 1) forwards;
+      }
+      @keyframes rcptCutGlintPop {
+        0% { opacity: 1; transform: translate(0, 0) scale(1.1); }
+        100% { opacity: 0; transform: translate(var(--gx, 10px), var(--gy, -12px)) scale(0.15); }
+      }
 
       /* Bottom-Down Paper Feed Container */
       .rcpt-paper-feed {
-        position: fixed; z-index: 85; overflow: hidden; pointer-events: none;
+        position: fixed; z-index: 85; overflow: visible; clip-path: inset(0 -28px -40px -28px); pointer-events: none;
+      }
+      .rcpt-tear-seam {
+        position: absolute; left: 0; top: 1px; height: 3px; width: 0%; z-index: 7; pointer-events: none;
+        border-top: 1.5px dashed rgba(15, 23, 42, 0.58);
+        background: linear-gradient(90deg, rgba(52, 211, 153, 0.28), rgba(255, 255, 255, 0.92));
+        box-shadow: 0 1px 4px rgba(52, 211, 153, 0.55);
       }
       .rcpt-paper-feed .rcpt-sheet {
-        position: relative; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.20));
+        position: relative; pointer-events: auto; cursor: pointer;
+        transform-origin: 100% 0%;
+        filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.20));
       }
       .rcpt-tear-hint {
         position: fixed; z-index: 87; transform: translateX(-50%); white-space: nowrap;
@@ -7148,20 +7543,36 @@
         100% { opacity: 0; transform: scale(.25); }
       }
       .rcpt-trash-bin {
-        position: fixed; right: 28px; bottom: 26px; width: 88px; height: 100px; z-index: 120;
+        position: fixed; right: 26px; bottom: 24px; width: 96px; height: 112px; z-index: 120;
         pointer-events: none; transform-origin: 50% 90%;
-        opacity: 0; transform: translateY(84px) scale(.72);
-        transition: transform .34s cubic-bezier(.22, 1.28, .36, 1), opacity .22s ease;
-        filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.30));
+        opacity: 0; transform: translateY(88px) scale(.74);
+        transition: transform .36s cubic-bezier(.22, 1.28, .36, 1), opacity .24s ease;
+        filter: drop-shadow(0 18px 30px rgba(2, 10, 8, 0.38));
       }
-      .rcpt-trash-bin svg { display: block; width: 100%; height: 100%; }
+      .rcpt-trash-bin svg { display: block; width: 100%; height: 100%; overflow: visible; }
       .rcpt-trash-bin.is-open { opacity: 1; transform: translateY(0) scale(1); }
-      .rcpt-trash-bin.is-swish { animation: rcptBinSwish .46s cubic-bezier(.22, 1, .36, 1); }
+      .rcpt-trash-bin .rcpt-bin-ripple {
+        opacity: 0; transform-origin: 48px 25px;
+      }
+      .rcpt-trash-bin .rcpt-bin-tag {
+        transition: fill .2s ease, opacity .2s ease;
+      }
+      .rcpt-trash-bin.is-swish { animation: rcptBinSwish .5s cubic-bezier(.22, 1, .36, 1); }
+      .rcpt-trash-bin.is-swish .rcpt-bin-ripple {
+        animation: rcptBinRippleOut .56s cubic-bezier(.16, 1, .3, 1) forwards;
+      }
+      .rcpt-trash-bin.is-swish .rcpt-bin-rim-glow {
+        stroke: #34d399; filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.95));
+      }
+      @keyframes rcptBinRippleOut {
+        0% { opacity: .95; transform: scale(0.86); }
+        100% { opacity: 0; transform: scale(1.45); }
+      }
       @keyframes rcptBinSwish {
         0% { transform: translateY(0) scale(1, 1) rotate(0deg); }
-        22% { transform: translateY(4px) scale(1.16, 0.85) rotate(-5deg); }
-        52% { transform: translateY(-4px) scale(0.94, 1.07) rotate(3deg); }
-        78% { transform: translateY(1px) scale(1.03, 0.98) rotate(-1deg); }
+        20% { transform: translateY(5px) scale(1.14, 0.86) rotate(-4deg); }
+        48% { transform: translateY(-5px) scale(0.95, 1.07) rotate(2.5deg); }
+        76% { transform: translateY(1.5px) scale(1.03, 0.98) rotate(-1deg); }
         100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
       }
       .rcpt-mario-pop {
@@ -7381,6 +7792,7 @@
           </svg>
         </span>
         <span class="wb-brand-name">workbench</span>
+        <span class="wb-brand-sub wb-sidebar-only">OS</span>
       </a>
 
       <nav class="wb-pill-nav" id="wbPillNav" aria-label="主导航"></nav>
@@ -7391,12 +7803,27 @@
           <span>BJ <strong id="clockBJ">--:--</strong></span>
           <span>NY <strong id="clockNY">--:--</strong></span>
         </div>
-        <button type="button" class="wb-circle-btn" id="topbarSearchBtn" title="命令面板 (Ctrl+K)" aria-label="打开命令面板">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button type="button" class="wb-circle-btn" id="themeBtn" aria-label="切换明暗主题" title="切换明暗主题">&#9790;</button>
+        <div class="wb-sidebar-row">
+          <button type="button" class="wb-circle-btn" id="topbarSearchBtn" title="命令面板 (Ctrl+K)" aria-label="打开命令面板">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span class="wb-sidebar-only">搜索 <kbd style="margin-left:auto;font-family:var(--data-font);font-size:10px;opacity:.75;">⌘K</kbd></span>
+          </button>
+          <button type="button" class="wb-theme-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="切换明暗主题" title="切换明暗主题">
+            <span class="wb-theme-switch-ico ico-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.3M12 19.5v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.2 12h2.3M19.5 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+            </span>
+            <span class="wb-theme-switch-ico ico-moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.8A8.5 8.5 0 0 1 9.2 3.6a.75.75 0 0 0-.94-.94A9.8 9.8 0 1 0 21.34 15.74a.75.75 0 0 0-.94-.94z"/></svg>
+            </span>
+            <span class="wb-theme-switch-thumb" aria-hidden="true"></span>
+          </button>
+        </div>
         <button type="button" class="wb-circle-btn wb-account-btn" id="accountBtn" title="访客模式 · 点击登录" aria-label="登录账号">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="wb-acct-meta wb-sidebar-only">
+            <span class="wb-acct-name" id="accountSidebarName">访客工作台</span>
+            <span class="wb-acct-role" id="accountSidebarRole">点击登录云同步</span>
+          </span>
           <span class="account-online-dot" id="accountOnlineDot" hidden aria-hidden="true"></span>
         </button>
       </div>
@@ -9160,12 +9587,13 @@ function applyTheme(storedOverride) {
   var resolved = (storedOverride === "light" || storedOverride === "dark") ? storedOverride : systemScheme();
   document.documentElement.setAttribute("data-theme", resolved);
   var tc = document.getElementById("themeColorMeta");
-  if (tc) tc.content = resolved === "dark" ? "#060a08" : "#dfe9e6";
+  if (tc) tc.content = resolved === "dark" ? "#050908" : "#d6e4e1";
   var btn = document.getElementById("themeBtn");
   if (btn) {
-    btn.textContent = String.fromCharCode(resolved === "dark" ? 0x2600 : 0x263e);
+    btn.classList.toggle("is-dark", resolved === "dark");
+    btn.setAttribute("aria-checked", resolved === "dark" ? "true" : "false");
     btn.setAttribute("aria-label", resolved === "dark" ? "切换为浅色模式" : "切换为深色模式");
-    btn.title = resolved === "dark" ? "切换为浅色模式" : "切换为深色模式";
+    btn.title = resolved === "dark" ? "当前深色 · 点击切换浅色" : "当前浅色 · 点击切换深色";
   }
   broadcastThemeToIframes(storedOverride === "light" || storedOverride === "dark" ? storedOverride : null);
 }
@@ -9208,8 +9636,12 @@ function prefersReducedMotion() {
   return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 }
 
+function isDesktopSidebar() {
+  return (document.documentElement.clientWidth || window.innerWidth) >= 961;
+}
+
 function triggerTabIconPop(btn, force) {
-  if (!btn || !isMobileTabBar() || prefersReducedMotion()) return;
+  if (!btn || !isMobileTabBar()) return;
   var key = btn.getAttribute("data-app") || (btn.hasAttribute("data-more") ? "more" : "");
   if (!force && key && key === lastPoppedTabKey) return;
   lastPoppedTabKey = key || null;
@@ -9233,26 +9665,58 @@ function syncPillNavGlider(animate) {
     if (glider._stretchAnim) { try { glider._stretchAnim.cancel(); } catch (e) {} glider._stretchAnim = null; }
     return;
   }
+
+  // Desktop Left Vertical Frosted Sidebar (>= 961px)
+  if (isDesktopSidebar()) {
+    var y = activeBtn.offsetTop;
+    var h = activeBtn.offsetHeight;
+    if (!h) return;
+    if (glider._stretchAnim) { try { glider._stretchAnim.cancel(); } catch (e) {} glider._stretchAnim = null; }
+    glider.classList.remove("is-gliding", "is-lens", "is-pressing");
+    glider.style.width = "";
+    if (!animate || glider._mode !== "v") {
+      var prevV = glider.style.transition;
+      glider.style.transition = "none";
+      glider.style.height = h + "px";
+      glider.style.transform = "translate3d(0, " + y + "px, 0)";
+      void glider.offsetWidth;
+      glider.style.transition = prevV;
+    } else {
+      glider.style.height = h + "px";
+      glider.style.transform = "translate3d(0, " + y + "px, 0)";
+    }
+    glider._mode = "v";
+    glider._posY = y;
+    glider.classList.add("is-ready");
+    nav.classList.add("has-glider");
+    return;
+  }
+
+  // Horizontal capsule mode (Mobile <= 640px & Tablet 641px–960px)
+  if (glider._mode === "v") {
+    glider.style.height = "";
+    glider._posX = undefined;
+  }
+  glider._mode = "h";
+
   var x = activeBtn.offsetLeft;
   var w = activeBtn.offsetWidth;
   if (!w) return;
   var mobile = isMobileTabBar();
-  var reduced = prefersReducedMotion();
 
-  if (!animate || reduced) {
+  if (!animate) {
     if (glider._stretchAnim) { try { glider._stretchAnim.cancel(); } catch (e) {} glider._stretchAnim = null; }
     glider.classList.remove("is-gliding");
     var prev = glider.style.transition;
     glider.style.transition = "none";
     glider.style.width = w + "px";
     glider.style.transform = "translate3d(" + x + "px, 0, 0)";
-    void glider.offsetWidth; // commit before restoring transition (rebuild only)
+    void glider.offsetWidth;
     glider.style.transition = prev;
     glider._posX = x;
     glider._posW = w;
     lastPoppedTabKey = activeBtn.getAttribute("data-app") || null;
   } else if (mobile && glider._posX !== undefined && typeof glider.animate === "function") {
-    // Fuse pointerdown optimistic call + click navigateTo into one unbroken stretch
     if (Math.abs(x - glider._posX) < 2) {
       triggerTabIconPop(activeBtn, false);
     } else {
@@ -9266,23 +9730,24 @@ function syncPillNavGlider(animate) {
         glider._stretchAnim = null;
       }
       var dx = x - fromX;
-      var stretchX = Math.min(1.32, 1.13 + Math.abs(dx) / 480);
-      var overshoot = Math.sign(dx) * Math.min(4.8, Math.max(1.8, Math.abs(dx) * 0.026));
+      var stretchX = Math.min(1.26, 1.10 + Math.abs(dx) / 560);
+      var overshoot = Math.sign(dx) * Math.min(3.6, Math.max(1.4, Math.abs(dx) * 0.02));
       var glideToken = (glider._glideToken || 0) + 1;
       glider._glideToken = glideToken;
 
       glider.classList.add("is-gliding");
       glider.style.width = w + "px";
       glider.style.transform = "translate3d(" + x + "px, 0, 0)";
+      // Calm, viscous 780ms iOS 26 liquid-droplet glide (no front-loaded snap!)
       var anim = glider.animate([
-        { transform: "translate3d(" + fromX.toFixed(1) + "px, 0, 0) scale(1, 1)", easing: "cubic-bezier(.32, 0, .42, 1)" },
-        { transform: "translate3d(" + (fromX + dx * 0.16).toFixed(1) + "px, 0, 0) scale(1.05, 1.04)", offset: 0.16, easing: "cubic-bezier(.25, .46, .45, .94)" },
-        { transform: "translate3d(" + (fromX + dx * 0.58).toFixed(1) + "px, 0, 0) scale(" + stretchX.toFixed(3) + ", 0.90)", offset: 0.46, easing: "cubic-bezier(.22, .68, .36, 1)" },
-        { transform: "translate3d(" + (x + overshoot).toFixed(1) + "px, 0, 0) scale(0.95, 1.05)", offset: 0.76, easing: "cubic-bezier(.34, 1, .64, 1)" },
-        { transform: "translate3d(" + (x - overshoot * 0.2).toFixed(1) + "px, 0, 0) scale(1.014, 0.992)", offset: 0.90, easing: "ease-out" },
+        { transform: "translate3d(" + fromX.toFixed(1) + "px, 0, 0) scale(1, 1)", easing: "cubic-bezier(.36, 0, .52, 1)" },
+        { transform: "translate3d(" + (fromX + dx * 0.14).toFixed(1) + "px, 0, 0) scale(1.04, 1.03)", offset: 0.16, easing: "cubic-bezier(.30, .20, .38, .92)" },
+        { transform: "translate3d(" + (fromX + dx * 0.52).toFixed(1) + "px, 0, 0) scale(" + stretchX.toFixed(3) + ", 0.92)", offset: 0.48, easing: "cubic-bezier(.24, .56, .34, 1)" },
+        { transform: "translate3d(" + (x + overshoot).toFixed(1) + "px, 0, 0) scale(0.965, 1.035)", offset: 0.80, easing: "cubic-bezier(.32, 1, .60, 1)" },
+        { transform: "translate3d(" + (x - overshoot * 0.18).toFixed(1) + "px, 0, 0) scale(1.01, 0.995)", offset: 0.92, easing: "ease-out" },
         { transform: "translate3d(" + x.toFixed(1) + "px, 0, 0) scale(1, 1)" }
       ], {
-        duration: 640,
+        duration: 780,
         fill: "none"
       });
       glider._stretchAnim = anim;
@@ -9903,9 +10368,16 @@ function closeEditSheet() {
     if (!glider) return;
 
     if (!scrub.active) {
-      if (Math.abs(dx) < 8 || Math.abs(dy) > Math.abs(dx)) return;
+      // Require 18px intentional horizontal scrub so normal thumb taps NEVER hijack & teleport the glider!
+      if (Math.abs(dx) < 18 || Math.abs(dy) > Math.abs(dx) * 0.85) return;
       scrub.active = true;
       suppressNavClick = true;
+      var startGliderX = typeof glider._posX === "number" ? glider._posX : 4;
+      try {
+        var liveM = new DOMMatrix(getComputedStyle(glider).transform);
+        if (isFinite(liveM.m41)) startGliderX = liveM.m41;
+      } catch (err) {}
+      scrub.curX = startGliderX;
       if (glider._stretchAnim) { try { glider._stretchAnim.cancel(); } catch (err) {} glider._stretchAnim = null; }
       glider.classList.remove("is-gliding");
       scrub.capsule.classList.add("is-scrubbing");
@@ -9928,14 +10400,18 @@ function closeEditSheet() {
     if (rawX < minX) clampedX = minX - (F ? F.rubberband(minX - rawX, 110, 0.5) : 0);
     else if (rawX > maxX) clampedX = maxX + (F ? F.rubberband(rawX - maxX, 110, 0.5) : 0);
 
+    // Smooth viscous追随 toward finger instead of 1-frame teleport
+    scrub.curX = scrub.curX + (clampedX - scrub.curX) * 0.34;
+    var shownX = scrub.curX;
+
     var vx = F ? F.calcVelocity(scrub.hist).vx : 0;
-    var stretch = Math.min(0.14, Math.abs(vx) / 2600);
+    var stretch = Math.min(0.12, Math.abs(vx) / 2800);
     glider.style.width = tabW + "px";
-    glider.style.transform = "translate3d(" + clampedX.toFixed(1) + "px, 0, 0) scale(" + (1 + stretch).toFixed(3) + ", " + (1 - stretch * 0.45).toFixed(3) + ")";
+    glider.style.transform = "translate3d(" + shownX.toFixed(1) + "px, 0, 0) scale(" + (1 + stretch).toFixed(3) + ", " + (1 - stretch * 0.42).toFixed(3) + ")";
     glider.classList.add("is-ready");
 
     // Highlight tab under lens center with subtle haptic tick
-    var center = clampedX + tabW / 2;
+    var center = shownX + tabW / 2;
     var hitBtn = scrub.tabs[0], bestDist = Infinity;
     scrub.tabs.forEach(function(t) {
       var tc = t.offsetLeft + t.offsetWidth / 2;
@@ -10266,14 +10742,20 @@ function maskVal(s) { return privacyMode ? "••••" : s; }
 function updateAccountBtnUI() {
   var btn = document.getElementById("accountBtn");
   var dot = document.getElementById("accountOnlineDot");
+  var sbName = document.getElementById("accountSidebarName");
+  var sbRole = document.getElementById("accountSidebarRole");
   if (dot) dot.hidden = !currentAccount;
   if (btn) {
     if (currentAccount) {
       btn.title = "已登录 · " + currentAccount.username + (ownerUnlocked ? "（管理员）" : "");
       btn.setAttribute("aria-label", "账号设置");
+      if (sbName) sbName.textContent = currentAccount.username;
+      if (sbRole) sbRole.textContent = ownerUnlocked ? "管理员 · 已同步" : "已登录 · 云同步";
     } else {
       btn.title = "访客模式 · 点击登录";
       btn.setAttribute("aria-label", "登录账号");
+      if (sbName) sbName.textContent = "访客工作台";
+      if (sbRole) sbRole.textContent = "点击登录云同步";
     }
   }
 }
@@ -10819,35 +11301,50 @@ function renderHomeTodoWidgets() {
     }
   }
 
-  // Donut Chart
+  // Apple Fitness 3 Concentric Activity Rings (Move / Exercise / Stand)
   var wrap = document.getElementById("todoDonutWrap");
   var legend = document.getElementById("todoDonutLegend");
   if (wrap && legend) {
-    var groups = [
-      { label: "已完成", count: doneCount, color: "#6ee7b7" },
-      { label: "工作", count: pendingList.filter(function(t) { return t.category === "工作"; }).length, color: "#c084fc" },
-      { label: "个人", count: pendingList.filter(function(t) { return t.category === "个人"; }).length, color: "#38bdf8" },
-      { label: "学习", count: pendingList.filter(function(t) { return t.category === "学习"; }).length, color: "#facc15" }
-    ];
-    var r = 56, cx = 74, cy = 74, sw = 18;
-    var circ = 2 * Math.PI * r;
-    var offset = 0;
-    var segs = total > 0 ? groups.filter(function(g) { return g.count > 0; }).map(function(g) {
-      var frac = g.count / total;
-      var len = Math.max(0, frac * circ - (total === g.count ? 0 : 3));
-      var svg = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + g.color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + len.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" />';
-      offset += frac * circ;
-      return svg;
-    }).join("") : "";
-    wrap.innerHTML = '<svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="待办分布环形图">' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="' + sw + '" />' +
-      segs + '</svg>' +
-      '<div class="donut-center"><span class="donut-center-label">已完成</span><span class="donut-center-val">' + rate + '%</span></div>';
+    var workList = todos.filter(function(t) { return (t.category || "工作") === "工作"; });
+    var workDone = workList.filter(function(t) { return t.done; }).length;
+    var workRate = workList.length > 0 ? Math.round((workDone / workList.length) * 100) : rate;
 
-    legend.innerHTML = groups.map(function(g) {
-      return '<div class="legend-item">' +
-        '<span class="legend-name">' + g.label + '</span>' +
-        '<span class="legend-val"><span class="legend-tick" style="background:' + g.color + '"></span>' + g.count + ' 项</span>' +
+    var lifeList = todos.filter(function(t) { return (t.category || "工作") !== "工作"; });
+    var lifeDone = lifeList.filter(function(t) { return t.done; }).length;
+    var lifeRate = lifeList.length > 0 ? Math.round((lifeDone / lifeList.length) * 100) : rate;
+
+    var rings = [
+      { id: "move", label: "总完成", sub: doneCount + "/" + total, pct: rate, r: 58, c1: "#fa114f", c2: "#ff5e8a", track: "rgba(250, 17, 79, 0.18)" },
+      { id: "exer", label: "工作",   sub: workDone + "/" + workList.length, pct: workRate, r: 43, c1: "#2ee54d", c2: "#a8ff3e", track: "rgba(46, 229, 77, 0.18)" },
+      { id: "stnd", label: "个人·学", sub: lifeDone + "/" + lifeList.length, pct: lifeRate, r: 28, c1: "#00c7fc", c2: "#64d2ff", track: "rgba(0, 199, 252, 0.18)" }
+    ];
+    var cx = 74, cy = 74, sw = 12;
+    var defs = '<defs>' + rings.map(function(rg) {
+      return '<linearGradient id="afGrad_' + rg.id + '" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + rg.c1 + '"/>' +
+        '<stop offset="100%" stop-color="' + rg.c2 + '"/>' +
+      '</linearGradient>';
+    }).join("") + '</defs>';
+    var tracksSvg = rings.map(function(rg) {
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="' + rg.r + '" fill="none" stroke="' + rg.track + '" stroke-width="' + sw + '" />';
+    }).join("");
+    var progsSvg = rings.map(function(rg) {
+      var circ = 2 * Math.PI * rg.r;
+      var clamped = Math.max(4, Math.min(100, total > 0 ? rg.pct : 4));
+      var dashOffset = circ * (1 - clamped / 100);
+      return '<circle class="fitness-ring-prog" cx="' + cx + '" cy="' + cy + '" r="' + rg.r + '" fill="none" stroke="url(#afGrad_' + rg.id + ')" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + dashOffset.toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" />';
+    }).join("");
+
+    wrap.innerHTML = '<svg class="fitness-rings-svg" width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="苹果运动三圆环待办分布">' +
+      defs + tracksSvg + progsSvg + '</svg>' +
+      '<div class="donut-center"><span class="donut-center-val">' + rate + '%</span></div>';
+
+    legend.innerHTML = rings.map(function(rg) {
+      return '<div class="fitness-legend-row">' +
+        '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--label);">' +
+          '<span class="fitness-ring-dot" style="background:' + rg.c1 + ';color:' + rg.c1 + ';"></span>' + rg.label +
+        '</span>' +
+        '<span style="font-family:var(--data-font);font-weight:700;color:var(--label-2);">' + rg.sub + ' (' + rg.pct + '%)</span>' +
       '</div>';
     }).join("");
   }
@@ -11350,7 +11847,7 @@ function renderRssUI() {
   if (homeList) {
     var rssCard = document.getElementById("wg-rss");
     var rssSz = (rssCard && rssCard.getAttribute("data-size")) || "l";
-    var maxItems = rssSz === "s" ? 1 : (rssSz === "m" ? 2 : (rssSz === "xl" ? 3 : 5));
+    var maxItems = rssSz === "s" ? 2 : (rssSz === "m" ? 3 : (rssSz === "xl" ? 3 : 6));
     if (!rssItems.length) {
       var emptyRss = document.createElement("div");
       emptyRss.className = "empty-state";
@@ -13071,10 +13568,9 @@ setInterval(updateClockAndGreeting, 15 * 1000);
 document.getElementById("themeBtn").addEventListener("click", toggleTheme);
 document.getElementById("wbPillNav").addEventListener("pointerdown", function(e) {
   if (editSheetOpen) return;
-  if (isMobileTabBar() && e.target.closest("[data-more]")) {
-    optimisticPillNav(moreSheetOpen ? activeTabKey() : "more");
-    return;
-  }
+  // On mobile, pressing blooms the Liquid Lens dome in place; the 780ms viscous
+  // glide launches cleanly on tap release so thumb micro-movement never cancels/teleports it.
+  if (isMobileTabBar()) return;
   var btn = e.target.closest("[data-app]");
   if (btn) optimisticPillNav(btn.getAttribute("data-app"));
 });
@@ -16047,11 +16543,7 @@ initPwaSupport();
   }
 
   function layoutCards() {
-    if (is3dMode) {
-      ring.style.transform = "rotateX(-4deg) rotateY(" + angle.toFixed(2) + "deg)";
-    } else {
-      ring.style.transform = "none";
-    }
+    ring.style.transform = "none";
     var bestI = 0, bestAbs = 999;
     for (var i = 0; i < N; i++) {
       var rel = normDeg(i * STEP + angle);
@@ -16063,27 +16555,45 @@ initPwaSupport();
       var badge = document.getElementById("ring3dFocusBadge");
       if (badge) badge.textContent = CARDS[frontIdx].title;
     }
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var rx = vw <= 640 ? 126 : (vw <= 1120 ? 194 : 254);
+
     for (var j = 0; j < N; j++) {
       var el = cardEls[j];
       var isFront = j === frontIdx;
       el.classList.toggle("is-front", isFront);
       if (is3dMode) {
-        var cardDeg = j * STEP;
-        var relDeg = Math.abs(normDeg(cardDeg + angle));
-        var op = relDeg > 130 ? 0.34 : (relDeg > 80 ? 0.68 : 1);
-        var lift = isFront ? " scale(1.06)" : "";
-        el.style.opacity = op.toFixed(2);
-        el.style.transform = "rotateY(" + cardDeg + "deg) translateZ(var(--ring-radius))" + lift;
+        var relDeg = normDeg(j * STEP + angle);
+        var rad = (relDeg * Math.PI) / 180;
+        var s = Math.sin(rad);
+        var c = Math.cos(rad);
+        var norm = (c + 1) * 0.5; // 0 (back) -> 1 (front)
+        var x = s * rx;
+        var y = (1 - norm) * -14;
+        var sc = 0.72 + norm * 0.28; // front card sc = 1.000 -> native Retina sharpness
+        var ry = -s * 30;
+        var op = 0.22 + Math.pow(norm, 1.25) * 0.78;
+        el.style.zIndex = String(10 + Math.round(norm * 80));
+        el.style.opacity = op.toFixed(3);
+        el.style.pointerEvents = norm < 0.16 ? "none" : "auto";
+        if (isFront && Math.abs(relDeg) < 0.6) {
+          el.style.transform = "translate3d(0px, 0px, 0px)";
+        } else {
+          el.style.transform = "perspective(960px) translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0px) rotateY(" + ry.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+        }
       } else {
         var diff = j - frontIdx;
         if (diff > N / 2) diff -= N;
         if (diff < -N / 2) diff += N;
         var shown = Math.abs(diff) <= 2;
-        el.style.opacity = shown ? (diff === 0 ? "1" : "0.78") : "0";
+        el.style.zIndex = String(60 - Math.abs(diff) * 10);
+        el.style.opacity = shown ? (diff === 0 ? "1" : "0.80") : "0";
         el.style.pointerEvents = shown ? "auto" : "none";
-        el.style.transform = "translate3d(" + (diff * 124) + "px, " + (Math.abs(diff) * 8) + "px, " + (-Math.abs(diff) * 40) + "px) scale(" + (diff === 0 ? 1.05 : 0.92) + ")";
+        var spread = vw <= 640 ? 94 : 134;
+        el.style.transform = diff === 0
+          ? "translate3d(0px, 0px, 0px)"
+          : "perspective(960px) translate3d(" + (diff * spread) + "px, " + (Math.abs(diff) * 8) + "px, 0px) rotateY(" + (-diff * 10) + "deg) scale(0.90)";
       }
-      if (is3dMode) el.style.pointerEvents = "auto";
     }
   }
 
@@ -16116,27 +16626,33 @@ initPwaSupport();
     targetAngle = -(curSlot + diff) * STEP;
   }
 
-  function tick() {
+  var lastTickT = 0;
+  function tick(now) {
     rafId = null;
-    if (document.hidden || (typeof activeAppId !== "undefined" && activeAppId !== "home")) return;
+    if (document.hidden || (typeof activeAppId !== "undefined" && activeAppId !== "home")) {
+      lastTickT = 0;
+      return;
+    }
+    var dt = lastTickT ? Math.min(0.04, Math.max(0.004, (now - lastTickT) / 1000)) : 0.016;
+    lastTickT = now;
     var keepGoing = false;
     if (!isDragging) {
       if (autoOrbit && !isHovering && is3dMode) {
-        angle -= 0.16 * speedMult;
+        angle -= 16 * speedMult * dt;
         targetAngle = angle;
         keepGoing = true;
       } else {
-        if (Math.abs(vel) > 0.04) {
-          angle += vel;
-          vel *= 0.92;
+        if (Math.abs(vel) > 1.8) {
+          angle += vel * dt;
+          vel *= Math.pow(0.035, dt);
           targetAngle = angle;
           keepGoing = true;
-          if (Math.abs(vel) <= 0.08) snapToNearest();
+          if (Math.abs(vel) <= 2.4) { vel = 0; snapToNearest(); }
         } else {
           vel = 0;
           var d = targetAngle - angle;
-          if (Math.abs(d) > 0.08) {
-            angle += d * 0.14;
+          if (Math.abs(d) > 0.06) {
+            angle += d * (1 - Math.exp(-10.5 * dt));
             keepGoing = true;
           } else {
             angle = targetAngle;
@@ -16146,13 +16662,14 @@ initPwaSupport();
     }
     layoutCards();
     if (keepGoing) rafId = requestAnimationFrame(tick);
+    else lastTickT = 0;
   }
 
   function ensureLoop() {
-    if (!rafId) rafId = requestAnimationFrame(tick);
+    if (!rafId) { lastTickT = 0; rafId = requestAnimationFrame(tick); }
   }
 
-  // Pointer drag / swipe with inertia
+  // Pointer drag / swipe with frame-rate-independent angular velocity
   var dragStartX = 0, dragStartY = 0, dragBaseAngle = 0, dragMoved = false, lastDragX = 0, lastDragT = 0;
   arena.addEventListener("pointerenter", function(e) {
     if (e.pointerType === "mouse") isHovering = true;
@@ -16185,11 +16702,12 @@ initPwaSupport();
       dragMoved = true;
     }
     var now = performance.now();
-    var dt = Math.max(8, now - lastDragT);
-    vel = ((e.clientX - lastDragX) / dt) * 7.5;
+    var dtMs = Math.max(8, now - lastDragT);
+    var instVel = ((e.clientX - lastDragX) / dtMs) * 380; // deg/sec
+    vel = vel * 0.35 + instVel * 0.65;
     lastDragX = e.clientX;
     lastDragT = now;
-    angle = dragBaseAngle + dx * 0.42;
+    angle = dragBaseAngle + dx * 0.38;
     targetAngle = angle;
     layoutCards();
   });
@@ -16197,7 +16715,7 @@ initPwaSupport();
     if (!isDragging) return;
     isDragging = false;
     arena.classList.remove("is-dragging");
-    if (Math.abs(vel) < 0.35) { vel = 0; snapToNearest(); }
+    if (performance.now() - lastDragT > 90 || Math.abs(vel) < 18) { vel = 0; snapToNearest(); }
     ensureLoop();
   }
   window.addEventListener("pointerup", endDrag);
@@ -17219,23 +17737,73 @@ window.addEventListener("hashchange", routeFromHash);
     });
   }
 
-  /* --- Bottom-Right Trash Bin + NBA 3-Pointer + Mario +3 Coin Shot --- */
+  /* --- Viewport Helpers (exclude scrollbar width so right edge never clips) --- */
+  function vpW() { return document.documentElement.clientWidth || window.innerWidth; }
+  function vpH() { return document.documentElement.clientHeight || window.innerHeight; }
+
+  /* --- Bottom-Right 3D Anodized Mesh Trash Bin + NBA 3-Pointer + Mario +3 Coin Shot --- */
   var trashBinEl = null, trashHideTimer = null;
   function trashBinSvg() {
-    return '<svg viewBox="0 0 82 94" aria-hidden="true">' +
+    return '<svg viewBox="0 0 96 112" aria-hidden="true">' +
       '<defs>' +
+        '<radialGradient id="rcptBinShadow" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="#020617" stop-opacity="0.48"/>' +
+          '<stop offset="100%" stop-color="#020617" stop-opacity="0"/>' +
+        '</radialGradient>' +
         '<linearGradient id="rcptBinBody" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0%" stop-color="#4b5563" stop-opacity="0.88"/>' +
-          '<stop offset="48%" stop-color="#9ca3af" stop-opacity="0.72"/>' +
-          '<stop offset="100%" stop-color="#374151" stop-opacity="0.90"/>' +
+          '<stop offset="0%" stop-color="#334155" stop-opacity="0.92"/>' +
+          '<stop offset="24%" stop-color="#cbd5e1" stop-opacity="0.82"/>' +
+          '<stop offset="52%" stop-color="#94a3b8" stop-opacity="0.68"/>' +
+          '<stop offset="82%" stop-color="#475569" stop-opacity="0.88"/>' +
+          '<stop offset="100%" stop-color="#1e293b" stop-opacity="0.95"/>' +
         '</linearGradient>' +
+        '<linearGradient id="rcptBinBase" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#1e293b"/>' +
+          '<stop offset="38%" stop-color="#94a3b8"/>' +
+          '<stop offset="100%" stop-color="#0f172a"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="rcptRimOuter" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#f8fafc"/>' +
+          '<stop offset="45%" stop-color="#94a3b8"/>' +
+          '<stop offset="100%" stop-color="#334155"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="rcptRimTarget" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#10b981"/>' +
+          '<stop offset="50%" stop-color="#6ee7b7"/>' +
+          '<stop offset="100%" stop-color="#059669"/>' +
+        '</linearGradient>' +
+        '<clipPath id="rcptBinClip">' +
+          '<path d="M16 26 L25 92 Q26 98 34 98 L62 98 Q70 98 71 92 L80 26 Z"/>' +
+        '</clipPath>' +
       '</defs>' +
-      '<ellipse cx="41" cy="87" rx="28" ry="5.5" fill="rgba(0,0,0,0.28)"/>' +
-      '<path d="M13 22 L21 82 Q22 86 27 86 L55 86 Q60 86 61 82 L69 22 Z" fill="url(#rcptBinBody)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>' +
-      '<path d="M18 36 L64 36 M20 52 L62 52 M22 68 L60 68 M27 23 L31 85 M41 23 L41 86 M55 23 L51 85" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" stroke-linecap="round"/>' +
-      '<ellipse cx="41" cy="21" rx="29" ry="7.5" fill="rgba(17,24,39,0.58)"/>' +
-      '<ellipse cx="41" cy="20" rx="29.5" ry="7.8" fill="none" stroke="#ff5a26" stroke-width="4.2"/>' +
-      '<ellipse cx="41" cy="19.2" rx="29.5" ry="7.2" fill="none" stroke="rgba(255,214,196,0.58)" stroke-width="1"/>' +
+      '<ellipse cx="48" cy="103" rx="33" ry="6.5" fill="url(#rcptBinShadow)"/>' +
+      /* Inner dark cavity behind mouth */
+      '<ellipse cx="48" cy="26" rx="31.5" ry="8.5" fill="#0b1320"/>' +
+      '<path d="M18 27 L26 90 Q48 95 70 90 L78 27 Z" fill="rgba(15,23,42,0.42)"/>' +
+      /* Frosted Anodized Metallic Cylinder + Mac Pro Diamond Mesh */
+      '<g clip-path="url(#rcptBinClip)">' +
+        '<rect x="14" y="24" width="68" height="76" fill="url(#rcptBinBody)"/>' +
+        '<g stroke="rgba(255,255,255,0.28)" stroke-width="1.05">' +
+          '<path d="M6 34 L46 102 M16 26 L58 102 M28 26 L70 102 M40 26 L82 102 M52 26 L90 94 M64 26 L92 76"/>' +
+          '<path d="M90 34 L50 102 M80 26 L38 102 M68 26 L26 102 M56 26 L14 102 M44 26 L6 94 M32 26 L4 76"/>' +
+        '</g>' +
+        '<path d="M17 44 Q48 50 79 44 M20 62 Q48 68 76 62 M23 80 Q48 85 73 80" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.15"/>' +
+        /* Left cylindrical specular highlight */
+        '<path d="M21 27 L29 94" stroke="rgba(255,255,255,0.52)" stroke-width="3.2" stroke-linecap="round"/>' +
+      '</g>' +
+      /* Outer bevel contour & solid anodized base foot */
+      '<path d="M16 26 L25 92 Q26 98 34 98 L62 98 Q70 98 71 92 L80 26" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.25"/>' +
+      '<path d="M24.5 90 Q48 96 71.5 90 L70.5 95 Q69.5 99.5 62 99.5 L34 99.5 Q26.5 99.5 25.5 95 Z" fill="url(#rcptBinBase)" stroke="rgba(255,255,255,0.36)" stroke-width="0.9"/>' +
+      /* Mouth cavity & Emerald Target Hoop Collar */
+      '<ellipse cx="48" cy="25.5" rx="31.5" ry="8.4" fill="rgba(7,14,22,0.78)"/>' +
+      '<ellipse cx="48" cy="25" rx="33" ry="9" fill="none" stroke="url(#rcptRimOuter)" stroke-width="4.4"/>' +
+      '<ellipse class="rcpt-bin-rim-glow" cx="48" cy="24.6" rx="31.2" ry="7.8" fill="none" stroke="url(#rcptRimTarget)" stroke-width="2.1"/>' +
+      '<ellipse cx="48" cy="23.8" rx="32.6" ry="8.5" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="0.85"/>' +
+      /* Swish Shockwave Ripple Ring */
+      '<ellipse class="rcpt-bin-ripple" cx="48" cy="25" rx="33" ry="9" fill="none" stroke="#6ee7b7" stroke-width="2.4"/>' +
+      /* Mini 3PT Anodized Badge on Front */
+      '<rect x="35" y="54" width="26" height="14" rx="7" fill="rgba(15,23,42,0.72)" stroke="rgba(110,231,183,0.65)" stroke-width="1"/>' +
+      '<text x="48" y="63.6" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.2" font-weight="800" letter-spacing="0.5">3PT</text>' +
     '</svg>';
   }
   function paperBallSvg(color) {
@@ -17306,8 +17874,8 @@ window.addEventListener("hashchange", routeFromHash);
     var startX = rect.left + rect.width / 2;
     var startY = rect.top + rect.height / 2;
     var bin = openTrashBin();
-    var targetX = window.innerWidth - 28 - 44;
-    var targetY = window.innerHeight - 26 - 80;
+    var targetX = vpW() - 26 - 48;
+    var targetY = vpH() - 24 - 87;
 
     el.classList.add("is-crumpling");
     crumpleSound();
@@ -17370,20 +17938,24 @@ window.addEventListener("hashchange", routeFromHash);
     if (!el) return;
     var left = parseFloat(el.style.left);
     if (!isFinite(left)) left = el.getBoundingClientRect().left;
-    el.classList.toggle("rail-left", left + (w || el.offsetWidth || 245) > window.innerWidth - 52);
+    el.classList.toggle("rail-left", left + (w || el.offsetWidth || 245) > vpW() - 52);
   }
 
   /* --- Positioning Helpers --- */
   function machineXY() {
-    var mw = 276;
-    var mh = state.collapsed ? 46 : 210;
+    var vw = vpW(), vh = vpH();
+    var mw = (machineEl && machineEl.offsetWidth) || 276;
+    var mh = (machineEl && machineEl.offsetHeight) || (state.collapsed ? 44 : 210);
+    var minY = vw < 961 ? 84 : 16;
+    var maxX = Math.max(16, vw - mw - 16);
+    var maxY = Math.max(minY, vh - mh - 16);
     if (state.printerPos) {
       return {
-        x: clamp(state.printerPos.x, 10, Math.max(10, window.innerWidth - mw - 10)),
-        y: clamp(state.printerPos.y, 10, Math.max(10, window.innerHeight - mh - 10))
+        x: clamp(state.printerPos.x, 16, maxX),
+        y: clamp(state.printerPos.y, minY, maxY)
       };
     }
-    return { x: Math.max(16, window.innerWidth - mw - 36), y: 92 };
+    return { x: Math.max(16, vw - mw - 24), y: vw < 961 ? 88 : 22 };
   }
   function placeMachine() {
     if (!machineEl) return;
@@ -17395,26 +17967,28 @@ window.addEventListener("hashchange", routeFromHash);
   }
   function positionFeed() {
     if (!printing || !machineEl) return;
+    var vw = vpW(), vh = vpH();
     var rect = machineEl.getBoundingClientRect();
     var slotEl = machineEl.querySelector(".rcpt-slot");
     var sRect = slotEl ? slotEl.getBoundingClientRect() : rect;
     var w = printing.w;
-    var feedLeft = clamp(rect.left + rect.width / 2 - w / 2, 8, window.innerWidth - w - 8);
+    var feedLeft = clamp(rect.left + rect.width / 2 - w / 2, 10, Math.max(10, vw - w - 10));
     var feedTop = sRect.top + sRect.height - 1;
     printing.out.style.left = feedLeft + "px";
     printing.out.style.top = feedTop + "px";
     printing.hint.style.left = (feedLeft + w / 2) + "px";
-    printing.hint.style.top = Math.min(window.innerHeight - 44, feedTop + printing.curH + 14) + "px";
+    printing.hint.style.top = Math.min(vh - 44, feedTop + printing.curH + 14) + "px";
   }
   function placePopover() {
     if (!popoverEl || !machineEl) return;
+    var vw = vpW(), vh = vpH();
     var mRect = machineEl.getBoundingClientRect();
     var pw = popoverEl.offsetWidth || (activePop === "format" ? 220 : 310);
     var ph = popoverEl.offsetHeight || 380;
     var x = mRect.left - pw - 12;
     if (x < 12) x = mRect.right + 12;
-    x = clamp(x, 12, window.innerWidth - pw - 12);
-    var y = clamp(mRect.top, 12, Math.max(12, window.innerHeight - ph - 12));
+    x = clamp(x, 12, Math.max(12, vw - pw - 14));
+    var y = clamp(mRect.top, 12, Math.max(12, vh - ph - 14));
     popoverEl.style.left = x + "px";
     popoverEl.style.top = y + "px";
   }
@@ -17540,11 +18114,12 @@ window.addEventListener("hashchange", routeFromHash);
       if (!!a.pinned !== !!b.pinned) return a.pinned ? 1 : -1;
       return (a.z || 80) - (b.z || 80);
     });
+    var vw = vpW(), vh = vpH();
     list.forEach(function (r) {
       var el = makeSheet(r, true);
       var w = (r.style && r.style.paperWidth) || 245;
-      el.style.left = clamp(r.x, -40, window.innerWidth - Math.min(80, w)) + "px";
-      el.style.top = clamp(r.y, 8, window.innerHeight - 56) + "px";
+      el.style.left = clamp(r.x, -40, vw - Math.min(80, w)) + "px";
+      el.style.top = clamp(r.y, 8, vh - 56) + "px";
       el.style.zIndex = r.pinned ? Math.max(86, Math.min(89, r.z || 87)) : clamp(r.z || 80, 80, 84);
       el.style.transform = "rotate(" + (state.stacked ? 0 : (r.rot || 0)) + "deg)";
       syncRailSide(el, w);
@@ -17571,16 +18146,16 @@ window.addEventListener("hashchange", routeFromHash);
     return el;
   }
 
-  /* --- Dragging Individual Receipt OR Whole Stack --- */
+  /* --- Dragging Individual Receipt Independently (Shift+Drag moves neat stack) --- */
   function bindSheet(el, r) {
     var sheetSpring = null;
     el.addEventListener("pointerdown", function (e) {
       if (e.target.closest("button, input, textarea, label")) return;
       if (sheetSpring) { sheetSpring.stop(); sheetSpring = null; }
-      var isGroup = !!state.stacked;
+      var isGroup = !!(state.stacked && e.shiftKey);
       if (!isGroup) bringFront(r, el);
 
-      var startX = e.clientX, startY = e.clientY, moved = false;
+      var startX = e.clientX, startY = e.clientY, moved = false, detachedFromStack = false;
       var ox = r.x, oy = r.y;
       var groupItems = [];
       if (isGroup) {
@@ -17599,10 +18174,20 @@ window.addEventListener("hashchange", routeFromHash);
 
       function move(ev) {
         var dx = ev.clientX - startX, dy = ev.clientY - startY;
-        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        if (Math.abs(dx) + Math.abs(dy) > 3) {
+          moved = true;
+          if (!isGroup && state.stacked && !detachedFromStack) {
+            detachedFromStack = true;
+            state.stacked = false;
+            delete r._savedPos;
+            el.classList.remove("is-stacked");
+            updateMachineUi();
+          }
+        }
         hist.push({ x: ev.clientX, y: ev.clientY, t: performance.now() });
         if (hist.length > 6) hist.shift();
         var F = window.__appleFluid;
+        var vw = vpW(), vh = vpH();
         if (isGroup) {
           groupItems.forEach(function (g) {
             g.r.x = g.ox + dx;
@@ -17615,7 +18200,7 @@ window.addEventListener("hashchange", routeFromHash);
           }
         } else {
           var rawX = ox + dx, rawY = oy + dy;
-          var minX = -60, maxX = window.innerWidth - 60, minY = 6, maxY = window.innerHeight - 50;
+          var minX = -60, maxX = vw - 60, minY = 6, maxY = vh - 50;
           var dispX = F ? (rawX < minX ? minX - F.rubberband(minX - rawX, 200, 0.5) : (rawX > maxX ? maxX + F.rubberband(rawX - maxX, 200, 0.5) : rawX)) : clamp(rawX, minX, maxX);
           var dispY = F ? (rawY < minY ? minY - F.rubberband(minY - rawY, 200, 0.5) : (rawY > maxY ? maxY + F.rubberband(rawY - maxY, 200, 0.5) : rawY)) : clamp(rawY, minY, maxY);
           r.x = dispX; r.y = dispY;
@@ -17640,13 +18225,14 @@ window.addEventListener("hashchange", routeFromHash);
           return;
         }
         el.classList.remove("is-dragging");
-        el.style.transform = "rotate(" + (r.rot || 0) + "deg)";
+        el.style.transform = "rotate(" + (state.stacked ? 0 : (r.rot || 0)) + "deg)";
         var rw = (r.style && r.style.paperWidth) || 245;
         var F = window.__appleFluid;
         if (moved && F) {
+          var vw = vpW(), vh = vpH();
           var v = F.calcVelocity(hist);
-          var tx = clamp(r.x + F.project(v.vx, 0.992), -60, window.innerWidth - 60);
-          var ty = clamp(r.y + F.project(v.vy, 0.992), 6, window.innerHeight - 50);
+          var tx = clamp(r.x + F.project(v.vx, 0.992), -60, vw - 60);
+          var ty = clamp(r.y + F.project(v.vy, 0.992), 6, vh - 50);
           sheetSpring = F.animateSpring2D({
             x: r.x, y: r.y, vx: v.vx, vy: v.vy, tx: tx, ty: ty,
             damping: 0.92, response: 0.34,
@@ -17748,18 +18334,19 @@ window.addEventListener("hashchange", routeFromHash);
 
   function toggleStack() {
     var vis = visibleReceipts();
+    var vw = vpW(), vh = vpH();
     if (!state.stacked) {
       if (!vis.length) return;
       if (state.stowed) state.stowed = false;
       var p = machineXY();
       var baseX = p.x + 296;
-      if (baseX + 260 > window.innerWidth - 12) baseX = Math.max(18, p.x - 280);
-      var baseY = clamp(p.y, 24, Math.max(24, window.innerHeight - 280));
+      if (baseX + 260 > vw - 14) baseX = Math.max(18, p.x - 278);
+      var baseY = clamp(p.y, 24, Math.max(24, vh - 280));
       state.stackPos = { x: baseX, y: baseY };
       vis.forEach(function (r, i) {
         if (!r._savedPos) r._savedPos = { x: r.x, y: r.y, rot: r.rot || 0 };
         r.x = baseX;
-        r.y = Math.min(window.innerHeight - 120, baseY + i * 28);
+        r.y = Math.min(vh - 120, baseY + i * 28);
         r.z = 80 + Math.min(i, 4);
       });
       state.stacked = true;
@@ -17843,7 +18430,7 @@ window.addEventListener("hashchange", routeFromHash);
     var stackBtn = machineEl.querySelector("[data-stack]");
     if (stackBtn) {
       stackBtn.classList.toggle("active", !!state.stacked);
-      stackBtn.title = state.stacked ? "取消叠放（恢复位置）" : "一键叠放（可整体移动）";
+      stackBtn.title = state.stacked ? "取消叠放（单张可直接拖出，按住 Shift 整叠拖动）" : "一键整理叠放（单张可直接拖出）";
     }
     var setBtn = machineEl.querySelector("[data-open-pop=settings]");
     if (setBtn) setBtn.classList.toggle("active", activePop === "settings");
@@ -17985,8 +18572,8 @@ window.addEventListener("hashchange", routeFromHash);
         if (state.stowed) state.stowed = false;
         var p = machineXY();
         var rw = (r.style && r.style.paperWidth) || 245;
-        r.x = clamp(p.x - rw - 24, 16, window.innerWidth - rw - 16);
-        r.y = clamp(p.y, 16, window.innerHeight - 240);
+        r.x = clamp(p.x - rw - 24, 16, vpW() - rw - 16);
+        r.y = clamp(p.y, 16, vpH() - 240);
         bringFront(r, null);
         save(); updateMachineUi(); renderReceipts(); renderPopover();
       }
@@ -18049,6 +18636,10 @@ window.addEventListener("hashchange", routeFromHash);
     out.className = "rcpt-paper-feed";
     out.style.width = w + "px";
     out.style.height = "0px";
+    var seam = document.createElement("div");
+    seam.className = "rcpt-tear-seam";
+    seam.setAttribute("aria-hidden", "true");
+    out.appendChild(seam);
     out.appendChild(sheet);
     root.appendChild(out);
     var fullH = sheet.offsetHeight + 18;
@@ -18060,7 +18651,7 @@ window.addEventListener("hashchange", routeFromHash);
     hint.style.display = "none";
     root.appendChild(hint);
 
-    printing = { r: r, out: out, sheet: sheet, hint: hint, w: w, fullH: fullH, curH: 0, done: false, tearing: false };
+    printing = { r: r, out: out, seam: seam, sheet: sheet, hint: hint, w: w, fullH: fullH, curH: 0, cutRatio: 0, tickStep: 0, done: false, tearing: false };
     positionFeed();
 
     var pBtn = machineEl.querySelector("[data-print]");
@@ -18107,25 +18698,93 @@ window.addEventListener("hashchange", routeFromHash);
     })();
   }
 
-  function triggerTearWithCutter() {
+  function applyCutProgress(ratio) {
+    var r = clamp(Number(ratio) || 0, 0, 1);
+    var knob = machineEl && machineEl.querySelector(".rcpt-cutter-knob");
+    var slot = machineEl && machineEl.querySelector(".rcpt-slot");
+    var cutLine = machineEl && machineEl.querySelector(".rcpt-cut-line");
+    if (knob && slot) {
+      var maxSlide = Math.max(1, slot.clientWidth - knob.offsetWidth);
+      var pos = maxSlide * r;
+      knob.style.transform = "translate(" + pos.toFixed(1) + "px, -50%)";
+      knob.style.setProperty("--blade-rot", (r * 540).toFixed(0) + "deg");
+    }
+    if (cutLine) {
+      cutLine.style.width = (r * 100).toFixed(1) + "%";
+      cutLine.classList.toggle("is-active", r > 0.015);
+    }
+    if (printing && printing.done) {
+      printing.cutRatio = r;
+      if (printing.seam) printing.seam.style.width = (r * 100).toFixed(1) + "%";
+      if (printing.sheet) {
+        if (r > 0.01) {
+          var dropY = (r * 7.5).toFixed(2);
+          var tiltDeg = (-r * 4.4).toFixed(2);
+          printing.sheet.style.transform = "rotate(" + tiltDeg + "deg) translateY(" + dropY + "px)";
+        } else {
+          printing.sheet.style.transform = "";
+        }
+      }
+      if (printing.hint && !printing.tearing) {
+        printing.hint.textContent = r > 0.05 ? ("✂ 正在裁切 " + Math.round(r * 100) + "%") : "✂ 滑动切刀或点击取下";
+      }
+      var step = Math.floor(r * 4);
+      if (step > (printing.tickStep || 0) && step < 4) {
+        printing.tickStep = step;
+        tickSound();
+      } else if (step < (printing.tickStep || 0)) {
+        printing.tickStep = step;
+      }
+    }
+  }
+
+  function spawnCutterGlint() {
+    if (!root || !machineEl || reduced.matches) return;
+    var slot = machineEl.querySelector(".rcpt-slot");
+    if (!slot) return;
+    var sr = slot.getBoundingClientRect();
+    var cx = sr.right - 8, cy = sr.top + sr.height / 2;
+    for (var k = 0; k < 5; k++) {
+      var ang = -Math.PI * 0.75 + k * 0.38;
+      var dist = 14 + Math.random() * 14;
+      var g = document.createElement("span");
+      g.className = "rcpt-cut-glint";
+      g.style.left = cx + "px";
+      g.style.top = cy + "px";
+      g.style.setProperty("--gx", Math.round(Math.cos(ang) * dist) + "px");
+      g.style.setProperty("--gy", Math.round(Math.sin(ang) * dist) + "px");
+      root.appendChild(g);
+      setTimeout(function (node) { if (node.parentNode) node.remove(); }, 450, g);
+    }
+  }
+
+  function triggerTearWithCutter(fromRatio) {
     if (!printing || !printing.done || printing.tearing) return;
     printing.tearing = true;
     var knob = machineEl && machineEl.querySelector(".rcpt-cutter-knob");
     var slot = machineEl && machineEl.querySelector(".rcpt-slot");
+    var startR = clamp(typeof fromRatio === "number" ? fromRatio : (printing.cutRatio || 0), 0, 0.98);
     if (knob && slot && !reduced.matches) {
-      var maxSlide = Math.max(0, slot.clientWidth - knob.offsetWidth);
       knob.classList.remove("is-ready");
       knob.classList.add("is-sliding");
-      var anim = knob.animate(
-        [{ transform: "translate(0px, -50%)" }, { transform: "translate(" + maxSlide + "px, -50%)" }],
-        { duration: 220, easing: "cubic-bezier(.22, 1, .36, 1)" }
-      );
-      anim.onfinish = function () {
-        knob.classList.remove("is-sliding");
-        knob.style.transform = "translate(0px, -50%)";
-        finalizeTear();
-      };
+      var dur = Math.max(110, Math.round(270 * (1 - startR * 0.65)));
+      var t0 = performance.now();
+      (function stepCut(now) {
+        if (!printing) return;
+        var p = Math.min(1, (now - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        applyCutProgress(startR + (1 - startR) * eased);
+        if (p < 1) {
+          requestAnimationFrame(stepCut);
+        } else {
+          spawnCutterGlint();
+          knob.classList.remove("is-sliding");
+          applyCutProgress(0);
+          finalizeTear();
+        }
+      })(t0);
     } else {
+      applyCutProgress(0);
       finalizeTear();
     }
   }
@@ -18133,18 +18792,42 @@ window.addEventListener("hashchange", routeFromHash);
   function finalizeTear() {
     if (!printing) return;
     tearSound();
+    var vw = vpW(), vh = vpH();
     var p = printing;
     var rect = p.sheet.getBoundingClientRect();
     var r = p.r;
     var nx = rect.left;
     var ny = rect.top + 8;
-    if (ny + p.fullH > window.innerHeight - 16) {
+    if (ny + p.fullH > vh - 16) {
       var mp = machineXY();
-      nx = clamp(mp.x - p.w - 28, 16, window.innerWidth - p.w - 16);
-      ny = clamp(mp.y + 12, 16, Math.max(16, window.innerHeight - p.fullH - 20));
+      nx = clamp(mp.x - p.w - 28, 16, Math.max(16, vw - p.w - 16));
+      ny = clamp(mp.y + 12, 16, Math.max(16, vh - p.fullH - 20));
     }
-    r.x = clamp(nx, 12, Math.max(12, window.innerWidth - p.w - 12));
-    r.y = clamp(ny, 12, Math.max(12, window.innerHeight - 90));
+    /* Smart Cascade Offset: prevent consecutive printed receipts from stacking on the exact same pixel */
+    if (state.stacked) state.stacked = false;
+    var existing = visibleReceipts();
+    var baseX = clamp(nx, 14, Math.max(14, vw - p.w - 14));
+    var baseY = clamp(ny, 14, Math.max(14, vh - 110));
+    var chosenX = baseX, chosenY = baseY;
+    for (var slotIdx = 0; slotIdx < 8; slotIdx++) {
+      var dir = (baseX + slotIdx * 20 + p.w <= vw - 14) ? 1 : -1;
+      var candX = clamp(baseX + dir * slotIdx * 20, 14, Math.max(14, vw - p.w - 14));
+      var candY = clamp(baseY + slotIdx * 26, 14, Math.max(14, vh - 104));
+      var hasOverlap = existing.some(function (o) {
+        return Math.abs((o.x || 0) - candX) < 18 && Math.abs((o.y || 0) - candY) < 22;
+      });
+      if (!hasOverlap) {
+        chosenX = candX;
+        chosenY = candY;
+        if (slotIdx > 0) {
+          var sign = (slotIdx % 2 === 1) ? 1 : -1;
+          r.rot = Math.round((sign * (1.2 + (slotIdx % 3) * 0.6)) * 10) / 10;
+        }
+        break;
+      }
+    }
+    r.x = chosenX;
+    r.y = chosenY;
     if (state.stowed) state.stowed = false;
     state.receipts.push(r);
     bringFront(r, null);
@@ -18157,7 +18840,13 @@ window.addEventListener("hashchange", routeFromHash);
     var ta = machineEl && machineEl.querySelector(".rcpt-lcd-input");
     if (ta) ta.value = "";
     var knob = machineEl && machineEl.querySelector(".rcpt-cutter-knob");
-    if (knob) { knob.classList.remove("is-ready", "is-sliding"); knob.style.transform = "translate(0px, -50%)"; }
+    if (knob) {
+      knob.classList.remove("is-ready", "is-sliding");
+      knob.style.transform = "translate(0px, -50%)";
+      knob.style.setProperty("--blade-rot", "0deg");
+    }
+    var cutLine = machineEl && machineEl.querySelector(".rcpt-cut-line");
+    if (cutLine) { cutLine.style.width = "0%"; cutLine.classList.remove("is-active"); }
     updateMachineUi();
     renderReceipts();
 
@@ -18219,7 +18908,7 @@ window.addEventListener("hashchange", routeFromHash);
           '<button type="button" class="rcpt-print-btn" data-print>' + SVG.printer + " PRINT</button>" +
         "</div>" +
       "</div>" +
-      '<div class="rcpt-slot-wrap"><div class="rcpt-slot"><button type="button" class="rcpt-cutter-knob" aria-label="滑动切刀取下小票" title="滑动切刀取下小票"></button></div></div>';
+      '<div class="rcpt-slot-wrap"><div class="rcpt-slot"><span class="rcpt-cut-line" aria-hidden="true"></span><button type="button" class="rcpt-cutter-knob" aria-label="滑动切刀取下小票" title="滑动切刀取下小票"></button></div></div>';
 
     root.appendChild(machineEl);
     var ta = machineEl.querySelector(".rcpt-lcd-input");
@@ -18253,9 +18942,10 @@ window.addEventListener("hashchange", routeFromHash);
         if (!moved) return;
         hist.push({ x: ev.clientX, y: ev.clientY, t: performance.now() });
         if (hist.length > 6) hist.shift();
-        var mw = 276, mh = state.collapsed ? 46 : 210;
-        var minX = 10, maxX = Math.max(10, window.innerWidth - mw - 10);
-        var minY = 10, maxY = Math.max(10, window.innerHeight - mh - 10);
+        var vw = vpW(), vh = vpH();
+        var mw = machineEl.offsetWidth || 276, mh = machineEl.offsetHeight || (state.collapsed ? 44 : 210);
+        var minX = 16, maxX = Math.max(16, vw - mw - 16);
+        var minY = vw < 961 ? 84 : 16, maxY = Math.max(minY, vh - mh - 16);
         var rawX = ox + dx, rawY = oy + dy;
         var F = window.__appleFluid;
         state.printerPos = {
@@ -18272,22 +18962,33 @@ window.addEventListener("hashchange", routeFromHash);
         if (moved) {
           var F = window.__appleFluid;
           if (F) {
+            var vw = vpW(), vh = vpH();
             var cur = machineXY();
             var v = F.calcVelocity(hist);
-            var mw = 276, mh = state.collapsed ? 46 : 210;
-            var maxX = Math.max(10, window.innerWidth - mw - 10);
-            var maxY = Math.max(10, window.innerHeight - mh - 10);
+            var mw = machineEl.offsetWidth || 276, mh = machineEl.offsetHeight || (state.collapsed ? 44 : 210);
+            var minY = vw < 961 ? 84 : 16;
+            var maxX = Math.max(16, vw - mw - 16);
+            var maxY = Math.max(minY, vh - mh - 16);
             var projX = cur.x + F.project(v.vx, 0.992);
             var projY = cur.y + F.project(v.vy, 0.992);
-            var tx = Math.abs(v.vx) > 700 ? (projX < window.innerWidth / 2 - mw / 2 ? 18 : Math.max(18, maxX - 10)) : clamp(projX, 10, maxX);
-            var ty = clamp(projY, 10, maxY);
+            var tx = Math.abs(v.vx) > 700 ? (projX < vw / 2 - mw / 2 ? 20 : Math.max(20, maxX - 6)) : clamp(projX, 16, maxX);
+            var ty = clamp(projY, minY, maxY);
             printerSpring = F.animateSpring2D({
               x: cur.x, y: cur.y, vx: v.vx, vy: v.vy, tx: tx, ty: ty,
               damping: 0.86, response: 0.36,
               onUpdate: function (x, y) { state.printerPos = { x: x, y: y }; placeMachine(); },
-              onComplete: function () { printerSpring = null; save(); }
+              onComplete: function () {
+                printerSpring = null;
+                state.printerPos = machineXY();
+                placeMachine();
+                save();
+              }
             });
-          } else { save(); }
+          } else {
+            state.printerPos = machineXY();
+            placeMachine();
+            save();
+          }
         }
       }
       bezel.addEventListener("pointermove", move);
@@ -18324,7 +19025,7 @@ window.addEventListener("hashchange", routeFromHash);
         if (Math.abs(dx) > 4) dragged = true;
         var pos = clamp(dx, 0, maxSlide);
         lastRatio = pos / maxSlide;
-        knob.style.transform = "translate(" + pos.toFixed(1) + "px, -50%)";
+        applyCutProgress(lastRatio);
       }
       function up() {
         knob.classList.remove("is-sliding");
@@ -18332,13 +19033,19 @@ window.addEventListener("hashchange", routeFromHash);
         knob.removeEventListener("pointerup", up);
         knob.removeEventListener("pointercancel", up);
         if (printing && printing.done) {
-          if (!dragged || lastRatio >= 0.55) {
-            triggerTearWithCutter();
+          if (!dragged || lastRatio >= 0.52) {
+            triggerTearWithCutter(dragged ? lastRatio : 0);
           } else {
-            knob.style.transform = "translate(0px, -50%)";
+            var snapFrom = lastRatio, st0 = performance.now();
+            (function springBack(now) {
+              if (!printing || printing.tearing) return;
+              var p = Math.min(1, (now - st0) / 180);
+              applyCutProgress(snapFrom * (1 - p));
+              if (p < 1) requestAnimationFrame(springBack);
+            })(st0);
           }
         } else {
-          knob.style.transform = "translate(0px, -50%)";
+          applyCutProgress(0);
         }
       }
       knob.addEventListener("pointermove", move);
