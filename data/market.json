@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T01:18:18.916Z",
+  "updatedAt": "2027-01-01T20:58:39.909Z",
   "quotes": {
     "VTI": {
-      "price": 356.39,
+      "price": 356.43,
       "previousClose": 359.52,
-      "change": -3.13,
-      "changePct": -0.8706,
+      "change": -3.09,
+      "changePct": -0.8595,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
@@ -28,19 +28,19 @@
       "quoteTime": "2026-12-31T21:00:00.000Z"
     },
     "QQQM": {
-      "price": 272.84,
+      "price": 272.88,
       "previousClose": 275.75,
-      "change": -2.91,
-      "changePct": -1.0553,
+      "change": -2.87,
+      "changePct": -1.0408,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
     },
     "DRAM": {
-      "price": 37.32,
+      "price": 37.33,
       "previousClose": 37.69,
-      "change": -0.37,
-      "changePct": -0.9817,
+      "change": -0.36,
+      "changePct": -0.9552,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
@@ -54,46 +54,46 @@
       "source": "Nasdaq"
     },
     "NVDA": {
-      "price": 134.85,
+      "price": 134.88,
       "previousClose": 136.67,
-      "change": -1.82,
-      "changePct": -1.3317,
+      "change": -1.79,
+      "changePct": -1.3097,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
     },
     "AAPL": {
-      "price": 337.33,
+      "price": 337.37,
       "previousClose": 339.98,
-      "change": -2.65,
-      "changePct": -0.7795,
+      "change": -2.61,
+      "changePct": -0.7677,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
     },
     "MSFT": {
-      "price": 457.31,
+      "price": 457.35,
       "previousClose": 462.17,
-      "change": -4.86,
-      "changePct": -1.0516,
+      "change": -4.82,
+      "changePct": -1.0429,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
     },
     "ORCL": {
-      "price": 111.04,
+      "price": 111.07,
       "previousClose": 113.42,
-      "change": -2.38,
-      "changePct": -2.0984,
+      "change": -2.35,
+      "changePct": -2.0719,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
     },
     "KO": {
-      "price": 93.24,
+      "price": 93.26,
       "previousClose": 94.11,
-      "change": -0.87,
-      "changePct": -0.9245,
+      "change": -0.85,
+      "changePct": -0.9032,
       "changeAvailable": true,
       "source": "Finnhub",
       "quoteTime": "2026-12-31T21:00:00.000Z"
@@ -339,7 +339,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 356.3900146484375
       }
     ],
     "VXUS": [
@@ -823,7 +823,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 100.45999908447266
       }
     ],
     "QQQM": [
@@ -1065,7 +1065,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 272.8399963378906
       }
     ],
     "DRAM": [
@@ -1307,7 +1307,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 37.31999969482422
       }
     ],
     "TQQQ": [
@@ -1791,7 +1791,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 134.85000610351562
       }
     ],
     "AAPL": [
@@ -2033,7 +2033,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 337.3299865722656
       }
     ],
     "MSFT": [
@@ -2275,7 +2275,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 457.30999755859375
       }
     ],
     "ORCL": [
@@ -2517,7 +2517,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 111.04000091552734
       }
     ],
     "KO": [
@@ -2759,7 +2759,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 0
+        "close": 93.23999786376953
       }
     ]
   },
